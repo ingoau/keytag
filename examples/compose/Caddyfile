@@ -4,17 +4,17 @@
 #      tls { dns cloudflare {env.CLOUDFLARE_API_TOKEN} }
 #  - or uncomment `tls internal` below: Caddy's own CA. Install its root certificate
 #    (docker compose cp caddy:/data/caddy/pki/authorities/local/root.crt .) on your devices and
-#    in apps that call idp, or they won't trust it.
+#    in apps that call keytag, or they won't trust it.
 
 id.home.example {
 	# tls internal
-	reverse_proxy idp:8080
+	reverse_proxy keytag:8080
 }
 
-# Any app without OIDC: idp decides on every request.
+# Any app without OIDC: keytag decides on every request.
 whoami.home.example {
 	# tls internal
-	forward_auth idp:8080 {
+	forward_auth keytag:8080 {
 		uri /verify
 		copy_headers Remote-User Remote-Groups Remote-Email Remote-Name Remote-User-Id
 	}

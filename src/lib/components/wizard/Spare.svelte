@@ -43,6 +43,6 @@
 	<Button href="/security?add=recovery" size="lg" block class="mt-3">
 		Save recovery codes instead
 	</Button>
-	<div class="mt-4 text-center text-sm"><a class="idp-link" href={next}>Skip for now</a></div>
+	<div class="mt-4 text-center text-sm"><a class="keytag-link" href={next}>Skip for now</a></div>
 	{#snippet footer()}<SignedInAs {username} />{/snippet}
 </AuthShell>

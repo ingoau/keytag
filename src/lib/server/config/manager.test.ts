@@ -16,7 +16,7 @@ afterEach(async () => {
 });
 
 function setup(text: string) {
-	const root = fs.mkdtempSync(path.join(os.tmpdir(), 'idp-mgr-'));
+	const root = fs.mkdtempSync(path.join(os.tmpdir(), 'keytag-mgr-'));
 	dirs.push(root);
 	const configDir = path.join(root, 'config.d');
 	fs.mkdirSync(configDir);

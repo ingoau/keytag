@@ -14,6 +14,6 @@ describe('migrate', () => {
 		migrate(db);
 		const v = db.pragma('user_version', { simple: true }) as number;
 		db.pragma(`user_version = ${v + 1}`);
-		expect(() => migrate(db)).toThrow(/newer version of idp/);
+		expect(() => migrate(db)).toThrow(/newer version of keytag/);
 	});
 });

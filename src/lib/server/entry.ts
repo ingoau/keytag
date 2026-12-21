@@ -9,9 +9,9 @@ export function optionsFromEnv(): RuntimeOptions {
 	const dev = process.env.NODE_ENV !== 'production';
 	const o = defaultOptions();
 	if (dev) {
-		o.configDir = path.resolve(process.env.IDP_CONFIG_DIR ?? 'dev/config.d');
-		o.dataDir = path.resolve(process.env.IDP_DATA_DIR ?? 'dev/data');
-		o.devUrl = process.env.IDP_DEV_URL ?? 'http://localhost:5173';
+		o.configDir = path.resolve(process.env.KEYTAG_CONFIG_DIR ?? 'dev/config.d');
+		o.dataDir = path.resolve(process.env.KEYTAG_DATA_DIR ?? 'dev/data');
+		o.devUrl = process.env.KEYTAG_DEV_URL ?? 'http://localhost:5173';
 		o.dev = true;
 	}
 	return o;

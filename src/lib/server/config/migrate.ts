@@ -1,7 +1,7 @@
 // Config schema version migration, with the yaml Document API so comments and layout survive.
 // Each step takes a document at version N to N+1. v1 is the first version, so there are no
 // steps yet; the plumbing is here (and unit-tested with a made-up step) for when v2 arrives.
-// The loader migrates older files in memory (with a warning); `idp config migrate` rewrites them.
+// The loader migrates older files in memory (with a warning); `keytag config migrate` rewrites them.
 import { isScalar, parseDocument, type Document } from 'yaml';
 
 export const CURRENT_VERSION = 1;
@@ -67,7 +67,7 @@ export function migrateText(
 			applied: [],
 			before: text,
 			after: text,
-			error: `version ${from} is newer than this idp understands (${current}); upgrade idp`
+			error: `version ${from} is newer than this keytag understands (${current}); upgrade keytag`
 		};
 	const applied: string[] = [];
 	let v = from;

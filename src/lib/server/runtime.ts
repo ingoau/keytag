@@ -10,7 +10,7 @@ import { log } from './log.ts';
 import type { Config } from './config/resolve.ts';
 import type { Problem } from './config/load.ts';
 import { ConfigManager } from './config/manager.ts';
-import { idpVersion } from './version.ts';
+import { keytagVersion } from './version.ts';
 
 export interface RuntimeOptions {
 	configDir: string;
@@ -39,7 +39,7 @@ export class Runtime {
 	readonly configs: ConfigManager;
 	readonly hooks: ServiceHooks = { onConfig: [], stop: [] };
 	readonly startedAt = Date.now();
-	readonly version = idpVersion();
+	readonly version = keytagVersion();
 	/** Per-process secret for headers the raw HTTP layer passes to SvelteKit. */
 	readonly internalNonce = crypto.randomUUID();
 	/** Free-form per-feature state (caches etc.), keyed by feature. */
@@ -47,7 +47,7 @@ export class Runtime {
 
 	constructor(opts: RuntimeOptions) {
 		this.opts = opts;
-		const { db, sqlite } = openDb(path.join(opts.dataDir, 'idp.db'));
+		const { db, sqlite } = openDb(path.join(opts.dataDir, 'keytag.db'));
 		this.db = db;
 		this.sqlite = sqlite;
 		this.keys = loadKeys(opts.dataDir);
@@ -90,17 +90,17 @@ export class Runtime {
 }
 
 declare global {
-	var __idp: Runtime | undefined;
-	var __idpStarting: Promise<Runtime> | undefined;
+	var __keytag: Runtime | undefined;
+	var __keytagStarting: Promise<Runtime> | undefined;
 }
 
 export function runtime(): Runtime {
-	if (!globalThis.__idp) throw new Error('idp runtime not started');
-	return globalThis.__idp;
+	if (!globalThis.__keytag) throw new Error('keytag runtime not started');
+	return globalThis.__keytag;
 }
 
 export function hasRuntime(): boolean {
-	return !!globalThis.__idp;
+	return !!globalThis.__keytag;
 }
 
 /** Start (once) and return the runtime. Feature modules are wired in boot.ts. */
@@ -108,28 +108,28 @@ export async function startRuntime(
 	opts: RuntimeOptions,
 	boot?: (rt: Runtime) => Promise<void>
 ): Promise<Runtime> {
-	if (globalThis.__idp) return globalThis.__idp;
-	globalThis.__idpStarting ??= (async () => {
+	if (globalThis.__keytag) return globalThis.__keytag;
+	globalThis.__keytagStarting ??= (async () => {
 		const rt = new Runtime(opts);
 		try {
 			await rt.configs.init();
 			if (boot) await boot(rt);
 		} catch (e) {
 			// Don't cache a failed start: the next request tries again.
-			globalThis.__idpStarting = undefined;
+			globalThis.__keytagStarting = undefined;
 			await rt.stop().catch(() => {});
 			throw e;
 		}
-		globalThis.__idp = rt;
+		globalThis.__keytag = rt;
 		return rt;
 	})();
-	return globalThis.__idpStarting;
+	return globalThis.__keytagStarting;
 }
 
 export function defaultOptions(env = process.env): RuntimeOptions {
 	return {
-		configDir: path.resolve(env.IDP_CONFIG_DIR ?? '/config/config.d'),
-		dataDir: path.resolve(env.IDP_DATA_DIR ?? '/data'),
+		configDir: path.resolve(env.KEYTAG_CONFIG_DIR ?? '/config/config.d'),
+		dataDir: path.resolve(env.KEYTAG_DATA_DIR ?? '/data'),
 		services: true,
 		watch: true
 	};

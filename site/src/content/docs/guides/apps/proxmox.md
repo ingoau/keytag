@@ -4,7 +4,7 @@ description: Example — an OpenID Connect realm in Proxmox VE.
 ---
 
 :::note[Example]
-This page shows one working way to connect the app. The idp side is generic (see
+This page shows one working way to connect the app. The keytag side is generic (see
 [Any OIDC app](/guides/apps/oidc/)); app settings change between versions, so check the app's own
 documentation if something doesn't match.
 :::
@@ -12,7 +12,7 @@ documentation if something doesn't match.
 Proxmox VE redirects back to the address you opened the web UI on (scheme, host and port), so that's the
 redirect URI.
 
-## idp
+## keytag
 
 ```yaml title="config.d/apps.yaml"
 clients:
@@ -34,12 +34,12 @@ suits a hypervisor.
 | Field | Value |
 | --- | --- |
 | Issuer URL | `https://id.home.example` |
-| Realm | `idp` |
+| Realm | `keytag` |
 | Client ID | `proxmox` |
-| Client key | `docker exec idp idp secret show proxmox` |
+| Client key | `docker exec keytag keytag secret show proxmox` |
 | Username claim | `username` (uses `preferred_username`) |
 | Autocreate users | on |
 | Scopes | `openid email profile` |
 
 Autocreated users have no permissions in Proxmox until you grant them (**Datacenter → Permissions**),
-e.g. to `alice@idp`. Keep a local `root@pam` login for emergencies.
+e.g. to `alice@keytag`. Keep a local `root@pam` login for emergencies.

@@ -8,9 +8,9 @@ Webhooks tell other systems what happened: post to a chat, provision accounts, a
 ```yaml title="config.d/webhooks.yaml"
 webhooks:
   alerts:
-    url: https://ntfy.home.example/idp
+    url: https://ntfy.home.example/keytag
     events: [user.created, group.join_requested, factor.added]
-    secret: { file: /run/secrets/idp-webhook }
+    secret: { file: /run/secrets/keytag-webhook }
 ```
 
 Leave `events` out (or use `["*"]`) to receive everything.
@@ -43,26 +43,26 @@ and these headers:
 
 | Header | Value |
 | --- | --- |
-| `X-Idp-Event` | the event name |
-| `X-Idp-Delivery` | the delivery ID (same as `id`; use it to de-duplicate) |
-| `X-Idp-Timestamp` | Unix seconds |
-| `X-Idp-Signature` | `sha256=` + hex HMAC-SHA256 of `<timestamp>.<body>` with the webhook's secret |
+| `X-Keytag-Event` | the event name |
+| `X-Keytag-Delivery` | the delivery ID (same as `id`; use it to de-duplicate) |
+| `X-Keytag-Timestamp` | Unix seconds |
+| `X-Keytag-Signature` | `sha256=` + hex HMAC-SHA256 of `<timestamp>.<body>` with the webhook's secret |
 
 Deliveries are queued in the database and retried with exponential backoff for up to 24 hours. The admin
 **Activity → Webhook deliveries** page shows each attempt.
 
 ## Verifying signatures
 
-Without `secret`, idp signs with a secret derived from the master key that isn't shown anywhere yet, so
+Without `secret`, keytag signs with a secret derived from the master key that isn't shown anywhere yet, so
 set your own (`{ file: … }` or `{ env: … }`) if the receiver checks signatures:
 
 ```js
 import crypto from 'node:crypto';
 
 function verify(req, rawBody, secret) {
-	const ts = req.headers['x-idp-timestamp'];
+	const ts = req.headers['x-keytag-timestamp'];
 	const expected = 'sha256=' + crypto.createHmac('sha256', secret).update(`${ts}.${rawBody}`).digest('hex');
-	const given = req.headers['x-idp-signature'] ?? '';
+	const given = req.headers['x-keytag-signature'] ?? '';
 	const fresh = Math.abs(Date.now() / 1000 - Number(ts)) < 300;
 	return fresh && given.length === expected.length && crypto.timingSafeEqual(Buffer.from(given), Buffer.from(expected));
 }

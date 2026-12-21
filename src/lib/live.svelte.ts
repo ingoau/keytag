@@ -23,7 +23,7 @@ export function connectLive(onSignedOut?: () => void) {
 		// Activity that changes someone (not sign-ins and app traffic) also refreshes what lists
 		// people: the admin layout's index and badge depend on `live:people`, not every activity.
 		const quiet =
-			/^(signin\.|oidc\.error|consent\.|_idp_|client\.secret_revealed|migration\.handoff)/;
+			/^(signin\.|oidc\.error|consent\.|_keytag_|client\.secret_revealed|migration\.handoff)/;
 		source.addEventListener('activity', (e) => {
 			let action = '';
 			try {

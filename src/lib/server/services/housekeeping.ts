@@ -22,7 +22,7 @@ export const RETENTION = {
 export async function pruneRetained(rt: Runtime, now = Date.now()) {
 	const db = rt.db;
 	const steps: [string, () => Promise<unknown>][] = [
-		// Sign-ins to apps whose idp session is gone (no FK: sessions are deleted on their own).
+		// Sign-ins to apps whose keytag session is gone (no FK: sessions are deleted on their own).
 		[
 			'client_logins',
 			() =>

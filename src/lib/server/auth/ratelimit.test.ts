@@ -113,9 +113,9 @@ describe('rate limits', () => {
 	});
 
 	it('survives a restart', async () => {
-		const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'idp-rl-'));
+		const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'keytag-rl-'));
 		try {
-			const file = path.join(dir, 'idp.db');
+			const file = path.join(dir, 'keytag.db');
 			const a = fakeRt(file);
 			for (let i = 0; i < FREE_TRIES; i++) await fail(a, 'password', 'alice', IP);
 			a.sqlite.close();

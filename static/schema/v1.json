@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
-	"title": "idp config file (version 1)",
+	"title": "keytag config file (version 1)",
 	"description": "One file in config.d. Every key is optional; files are merged. Start each file with `version: 1`.",
 	"type": "object",
 	"properties": {
@@ -275,6 +275,9 @@
 				},
 				"css": {
 					"type": "string"
+				},
+				"powered_by": {
+					"type": "boolean"
 				}
 			},
 			"additionalProperties": false

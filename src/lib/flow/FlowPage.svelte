@@ -169,7 +169,7 @@
 {#snippet footerPending()}
 	Signing in as <span class="font-semibold text-ink-2">@{data.user?.username ?? data.login}</span> ·
 	<form method="POST" action={act('notyou')} class="inline">
-		<button class="idp-link hover:underline">Not you?</button>
+		<button class="keytag-link hover:underline">Not you?</button>
 	</form>
 {/snippet}
 
@@ -192,12 +192,12 @@
 		{#if !data.passkeysOnly}
 			<Divider label="or" />
 			<form method="POST" action={act('continue')} use:enhance>
-				<label class="idp-label" for="login">Username or email</label>
+				<label class="keytag-label" for="login">Username or email</label>
 				<!-- svelte-ignore a11y_autofocus -->
 				<input
 					id="login"
 					name="login"
-					class="idp-input !py-3"
+					class="keytag-input !py-3"
 					placeholder="sam or sam@example.com"
 					autocomplete="username webauthn"
 					autocapitalize="none"
@@ -255,13 +255,13 @@
 					class="hidden"
 					readonly
 				/>
-				<label class="idp-label" for="password">Password</label>
+				<label class="keytag-label" for="password">Password</label>
 				<!-- svelte-ignore a11y_autofocus -->
 				<input
 					id="password"
 					name="password"
 					type="password"
-					class="idp-input !py-3"
+					class="keytag-input !py-3"
 					autocomplete="current-password"
 					required
 					autofocus
@@ -303,16 +303,16 @@
 		<div class="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-muted">
 			{#if data.methods.email}
 				<form method="POST" action={act('emailSend')} class="contents">
-					<button class="idp-link">Email me a code instead</button>
+					<button class="keytag-link">Email me a code instead</button>
 				</form>
 				<span>·</span>
 			{/if}
 			{#if data.methods.recovery}
-				<a class="idp-link" href="?stage=recovery">Use a recovery code</a>
+				<a class="keytag-link" href="?stage=recovery">Use a recovery code</a>
 				<span>·</span>
 			{/if}
 			<a
-				class="idp-link"
+				class="keytag-link"
 				href="/forgot{data.login ? `?login=${encodeURIComponent(data.login)}` : ''}"
 			>
 				Forgot password?
@@ -345,10 +345,10 @@
 				<span>Send another in {fmt(resendLeft * 1000)}</span>
 			{:else}
 				<form method="POST" action={act('emailSend')} class="contents">
-					<button class="idp-link">Send another</button>
+					<button class="keytag-link">Send another</button>
 				</form>
 			{/if}
-			{#if data.methods.password}<span>·</span><a class="idp-link" href="?">
+			{#if data.methods.password}<span>·</span><a class="keytag-link" href="?">
 					Use password instead
 				</a>{/if}
 		</div>
@@ -358,12 +358,12 @@
 	<AuthShell title="Use a recovery code" context={ctx}>
 		{#snippet lead()}Each code works once. You saved them when you set up your account.{/snippet}
 		<form method="POST" action={act('recovery')} use:enhance>
-			<label class="idp-label" for="rc">Recovery code</label>
+			<label class="keytag-label" for="rc">Recovery code</label>
 			<!-- svelte-ignore a11y_autofocus -->
 			<input
 				id="rc"
 				name="code"
-				class="idp-input !py-3 font-mono tracking-widest uppercase"
+				class="keytag-input !py-3 font-mono tracking-widest uppercase"
 				placeholder="7KQ2-M8XA"
 				autocomplete="off"
 				required
@@ -372,7 +372,7 @@
 			{@render error(formError)}
 			<Button type="submit" variant="primary" size="lg" block class="mt-4">Continue</Button>
 		</form>
-		<div class="mt-4 text-center text-sm"><a class="idp-link" href="?">Back</a></div>
+		<div class="mt-4 text-center text-sm"><a class="keytag-link" href="?">Back</a></div>
 		{#snippet footer()}{#if data.user && !page.data.me}{@render footerPending()}{:else}{@render footerSignedIn()}{/if}{/snippet}
 	</AuthShell>
 {:else if stage === 'wait'}
@@ -396,10 +396,10 @@
 		{/if}
 		<div class="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-muted">
 			{#if data.methods.email}<form method="POST" action={act('emailSend')} class="contents">
-					<button class="idp-link">Email me a code instead</button>
+					<button class="keytag-link">Email me a code instead</button>
 				</form>
 				<span>·</span>{/if}
-			<a class="idp-link" href="/forgot">Forgot password?</a>
+			<a class="keytag-link" href="/forgot">Forgot password?</a>
 		</div>
 		{#snippet footer()}{@render footerPending()}{/snippet}
 	</AuthShell>
@@ -470,13 +470,13 @@
 			</form>
 		{:else if pwFirst}
 			<form method="POST" action={act('password')} use:enhance>
-				<label class="idp-label" for="password">Password</label>
+				<label class="keytag-label" for="password">Password</label>
 				<!-- svelte-ignore a11y_autofocus -->
 				<input
 					id="password"
 					name="password"
 					type="password"
-					class="idp-input !py-3"
+					class="keytag-input !py-3"
 					autocomplete="current-password"
 					required
 					autofocus
@@ -501,16 +501,16 @@
 			</Button>
 		{/each}
 		<div class="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-muted">
-			{#if su.recovery}<a class="idp-link" href="?stage=recovery">Use a recovery code</a><span>
+			{#if su.recovery}<a class="keytag-link" href="?stage=recovery">Use a recovery code</a><span>
 					·
 				</span>{/if}
 			{#if su.email}<form method="POST" action={act('emailSend')} class="contents">
-					<button class="idp-link">Email me a code</button>
+					<button class="keytag-link">Email me a code</button>
 				</form>
 				<span>·</span>{/if}
 			{#if su.password && !pwFirst}
 				<a
-					class="idp-link"
+					class="keytag-link"
 					href="#pw"
 					onclick={(e) => {
 						e.preventDefault();
@@ -520,7 +520,7 @@
 					Use password instead
 				</a><span>·</span>
 			{/if}
-			<a class="idp-link" href="/">Back to your apps</a>
+			<a class="keytag-link" href="/">Back to your apps</a>
 		</div>
 		{#if su.password && !pwFirst}
 			<form
@@ -534,7 +534,7 @@
 					id="password"
 					name="password"
 					type="password"
-					class="idp-input !py-3"
+					class="keytag-input !py-3"
 					placeholder="Password"
 					autocomplete="current-password"
 					required
@@ -554,10 +554,10 @@
 			context={{ kind: 'chip', label: 'Setting up', title: 'Security', glyph: 'shield' }}
 		>
 			{#snippet lead()}Your device saved it. Give it a name so you can tell it apart later.{/snippet}
-			<label class="idp-label" for="pkname">Name</label>
+			<label class="keytag-label" for="pkname">Name</label>
 			<!-- svelte-ignore a11y_autofocus -->
-			<input id="pkname" class="idp-input !py-3" bind:value={passkeyName} autofocus />
-			{#if created.synced}<p class="idp-hint">
+			<input id="pkname" class="keytag-input !py-3" bind:value={passkeyName} autofocus />
+			{#if created.synced}<p class="keytag-hint">
 					It’s synced, so it’s on your other devices too.
 				</p>{/if}
 			<Button variant="primary" size="lg" block class="mt-4" onclick={saveName}>Save</Button>
@@ -595,7 +595,7 @@
 				</Mark>
 			</p>
 			{#if en.needsMfaFirst}
-				<p class="idp-card p-4 text-sm text-ink-2">
+				<p class="keytag-card p-4 text-sm text-ink-2">
 					Before you add a new way to sign in, confirm it’s you with the sign-in you already have.
 					<a
 						class="font-semibold underline-offset-4 hover:underline"
@@ -693,7 +693,7 @@
 					: 'a few more things'}.
 			{/if}
 		{/snippet}
-		<div class="idp-card idp-list text-left">
+		<div class="keytag-card keytag-list text-left">
 			{#if cs.firstTime}
 				<div class="grid grid-cols-2 gap-4 px-4 py-3">
 					<div>
@@ -757,7 +757,7 @@
 						name="remember"
 						value="on"
 						checked
-						class="size-5 accent-[var(--idp-ink)]"
+						class="size-5 accent-[var(--keytag-ink)]"
 					/>
 					Don’t ask again unless {appName} wants more
 				</label>
@@ -765,8 +765,8 @@
 			<Button type="submit" variant="primary" size="lg" block>Continue to {appName}</Button>
 		</form>
 		<div class="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-muted">
-			<a class="idp-link" href={abortHref}>Cancel</a><span>·</span><a
-				class="idp-link"
+			<a class="keytag-link" href={abortHref}>Cancel</a><span>·</span><a
+				class="keytag-link"
 				href="/security#allowed"
 			>
 				Manage allowed apps

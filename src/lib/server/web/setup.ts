@@ -9,7 +9,7 @@ import { enrolled } from '../auth/enrolment.ts';
 import { adminUsers, getUser } from '../services/directory.ts';
 import { bootstrapRecord } from './wizard.ts';
 
-export const SETUP_COOKIE = 'idp_setup';
+export const SETUP_COOKIE = 'keytag_setup';
 
 /**
  * Who this browser may register a passkey for, and why. Every claim names its origin and is

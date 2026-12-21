@@ -13,7 +13,7 @@ Signed in as <span class="font-semibold text-ink-2">
 	</span>{/if}
 · Not you?
 {#if signOut}<form method="POST" action="/signout" class="inline">
-		<button class="idp-link -my-2 inline-block min-h-6 py-2 underline-offset-2 hover:underline">
+		<button class="keytag-link -my-2 inline-block min-h-6 py-2 underline-offset-2 hover:underline">
 			Sign out
 		</button>
 	</form>{/if}

@@ -135,7 +135,7 @@ export async function oldHostAuthenticationOptions(rt: Runtime, origin: string) 
 	const c = rt.config;
 	const info = migrationInfo(c);
 	const old = info.oldUrls.find((u) => originOf(u) === origin);
-	if (!old) throw new PasskeyError('This address isn’t one idp is moving from.');
+	if (!old) throw new PasskeyError('This address isn’t one keytag is moving from.');
 	const rpId = rpIdFor(c, old);
 	const options = await generateAuthenticationOptions({
 		rpID: rpId,

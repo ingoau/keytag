@@ -1,5 +1,5 @@
 // What CLI commands run against: the same config dir and data dir as the server.
-// Defaults are the container's (/config/config.d, /data) unless IDP_CONFIG_DIR / IDP_DATA_DIR
+// Defaults are the container's (/config/config.d, /data) unless KEYTAG_CONFIG_DIR / KEYTAG_DATA_DIR
 // say otherwise, whatever NODE_ENV is.
 import os from 'node:os';
 import path from 'node:path';
@@ -17,7 +17,7 @@ import type { Actor } from '../lib/server/services/audit.ts';
 
 export function cliOptions(env = process.env): RuntimeOptions {
 	const o = defaultOptions(env);
-	return { ...o, devUrl: env.IDP_DEV_URL, services: false, watch: false };
+	return { ...o, devUrl: env.KEYTAG_DEV_URL, services: false, watch: false };
 }
 
 export function cliActor(): Actor {
@@ -57,7 +57,7 @@ export async function appliedConfig(
 }
 
 export function openData(opts = cliOptions()) {
-	return openDb(path.join(opts.dataDir, 'idp.db'));
+	return openDb(path.join(opts.dataDir, 'keytag.db'));
 }
 
 let rt: Runtime | undefined;

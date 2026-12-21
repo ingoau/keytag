@@ -5,7 +5,7 @@ import Doodle from '../Doodle.astro';
 const { entry } = Astro.locals.starlightRoute;
 const splash = entry.data.template === 'splash';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const repo = 'https://github.com/ingoau/idp';
+const repo = 'https://github.com/ingoau/keytag';
 ---
 
 {
@@ -14,7 +14,7 @@ const repo = 'https://github.com/ingoau/idp';
 			<div class="brand">
 				<Doodle kind="wave" size={44} />
 				<div>
-					<p class="name">idp</p>
+					<p class="name">keytag</p>
 					<p class="small">A self-hosted identity provider for homelabs and small communities. Pre-1.0.</p>
 				</div>
 			</div>
@@ -48,7 +48,7 @@ const repo = 'https://github.com/ingoau/idp';
 	.site-footer {
 		margin-top: 5rem;
 		padding: 2.5rem 0 1rem;
-		border-top: 1px solid var(--idp-border);
+		border-top: 1px solid var(--keytag-border);
 		display: grid;
 		gap: 2rem;
 	}
@@ -64,13 +64,13 @@ const repo = 'https://github.com/ingoau/idp';
 	}
 	.name {
 		font-weight: 600;
-		color: var(--idp-ink);
+		color: var(--keytag-ink);
 		margin: 0;
 	}
 	.small {
 		margin: 0.2rem 0 0;
 		font-size: 0.85rem;
-		color: var(--idp-muted);
+		color: var(--keytag-muted);
 		max-width: 22rem;
 	}
 	nav {
@@ -89,16 +89,16 @@ const repo = 'https://github.com/ingoau/idp';
 		font-weight: 600;
 		text-transform: uppercase;
 		letter-spacing: 0.08em;
-		color: var(--idp-faint);
+		color: var(--keytag-faint);
 	}
 	nav a {
-		color: var(--idp-ink-2);
+		color: var(--keytag-ink-2);
 		text-decoration: none;
 		font-size: 0.9rem;
 	}
 	nav a:hover {
-		color: var(--idp-ink);
-		text-decoration: underline 3px var(--idp-highlight);
+		color: var(--keytag-ink);
+		text-decoration: underline 3px var(--keytag-highlight);
 		text-underline-offset: 2px;
 	}
 </style>

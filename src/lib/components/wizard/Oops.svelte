@@ -15,7 +15,7 @@
 		app?: { name: string; icon?: string; iconUrl?: string } | null;
 		activityHref?: string | null;
 	} = $props();
-	const brand = $derived((page.data as { brand?: { name: string } }).brand?.name ?? 'idp');
+	const brand = $derived((page.data as { brand?: { name: string } }).brand?.name ?? 'keytag');
 	const me = $derived((page.data as { me?: { username: string; admin: boolean } | null }).me);
 </script>
 
@@ -42,9 +42,9 @@
 	{/if}
 	<Button href="/" variant="primary" size="lg" block>Back to your apps</Button>
 	{#snippet footer()}
-		{#if activityHref}<a class="idp-link" href={activityHref}>View in Activity</a> ·{/if}
+		{#if activityHref}<a class="keytag-link" href={activityHref}>View in Activity</a> ·{/if}
 		{#if me}<SignedInAs username={me.username} admin={me.admin} />{:else}<a
-				class="idp-link"
+				class="keytag-link"
 				href="/signin"
 			>
 				Sign in

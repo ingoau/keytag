@@ -1,9 +1,9 @@
 ---
 title: HTTP endpoints
-description: The protocol, forward-auth, health, metrics and event endpoints idp serves.
+description: The protocol, forward-auth, health, metrics and event endpoints keytag serves.
 ---
 
-idp listens on plain HTTP (`HOST`:`PORT`, default `0.0.0.0:8080`) behind your HTTPS proxy. All URLs
+keytag listens on plain HTTP (`HOST`:`PORT`, default `0.0.0.0:8080`) behind your HTTPS proxy. All URLs
 below are relative to `server.url`.
 
 ## OpenID Connect
@@ -42,7 +42,7 @@ See [Forward auth](/guides/forward-auth/).
 | Path | |
 | --- | --- |
 | `/health` | `{"status":"ok","config":"ok" \| "last-good","version":"…"}`; used by the container health check |
-| `/metrics` | Prometheus metrics (when `ops.metrics` is on): `idp_http_request_duration_seconds`, `idp_signins_total`, `idp_forward_auth_total`, `idp_active_sessions`, `idp_users`, `idp_config_ok`, `idp_email_*` (see [Email](/guides/email/#delivery-and-retries)) |
+| `/metrics` | Prometheus metrics (when `ops.metrics` is on): `keytag_http_request_duration_seconds`, `keytag_signins_total`, `keytag_forward_auth_total`, `keytag_active_sessions`, `keytag_users`, `keytag_config_ok`, `keytag_email_*` (see [Email](/guides/email/#delivery-and-retries)) |
 | `/schema/v1.json` | The config JSON Schema, for editor completion |
 | `/.well-known/webauthn` | WebAuthn related origins (current, next and previous addresses) during a domain move |
 

@@ -20,8 +20,8 @@ export interface CookieJar {
 	delete(name: string, opts: { path: string }): void;
 }
 
-const FLOW_COOKIE = 'idp_upstream';
-const RESULT_COOKIE = 'idp_upstream_result';
+const FLOW_COOKIE = 'keytag_upstream';
+const RESULT_COOKIE = 'keytag_upstream_result';
 const FLOW_TTL = 10 * 60e3;
 const RESULT_TTL = 15 * 60e3;
 

@@ -1,4 +1,4 @@
-// One person for the conformance suite to sign in as. Run with IDP_CONFIG_DIR / IDP_DATA_DIR set.
+// One person for the conformance suite to sign in as. Run with KEYTAG_CONFIG_DIR / KEYTAG_DATA_DIR set.
 import { startRuntime } from '../../src/lib/server/runtime.ts';
 import { optionsFromEnv } from '../../src/lib/server/entry.ts';
 import { hashPassword } from '../../src/lib/server/auth/factors.ts';

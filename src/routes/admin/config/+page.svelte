@@ -73,7 +73,7 @@
 <p class="mt-1 font-mono text-xs break-all text-muted sm:hidden">{data.dir}</p>
 
 <!-- Mode banner -->
-<div class="idp-card mt-5 flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:px-5">
+<div class="keytag-card mt-5 flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:px-5">
 	<p class="flex-1 text-sm leading-relaxed">
 		{#if data.writable}
 			<b>Writable mode.</b> Changes you make here are written into the file that defines them, keeping
@@ -85,7 +85,10 @@
 	</p>
 	{#if !data.writable}
 		<div class="flex items-center gap-2">
-			<code class="text-[0.8rem]">idp plan</code><Button size="sm" onclick={() => copy('idp plan')}>
+			<code class="text-[0.8rem]">keytag plan</code><Button
+				size="sm"
+				onclick={() => copy('keytag plan')}
+			>
 				Copy
 			</Button>
 		</div>
@@ -97,18 +100,18 @@
 	>
 		<TriangleAlert class="mt-0.5 size-4 shrink-0" />
 		<span>
-			<b>config.writable is on, but idp can’t write to {data.dir}.</b> Mount it read-write, or turn writable
-			mode off.
+			<b>config.writable is on, but keytag can’t write to {data.dir}.</b> Mount it read-write, or turn
+			writable mode off.
 		</span>
 	</div>
 {/if}
 
 <!-- Latest change -->
 <section class="mt-7">
-	<h2 class="idp-section-title">Latest change</h2>
-	<div class="idp-card overflow-hidden">
+	<h2 class="keytag-section-title">Latest change</h2>
+	<div class="keytag-card overflow-hidden">
 		{#if !l}
-			<p class="px-5 py-5 text-sm text-muted">No changes since idp started.</p>
+			<p class="px-5 py-5 text-sm text-muted">No changes since keytag started.</p>
 		{:else}
 			<div
 				class="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line-soft px-4 py-3 sm:px-5"
@@ -165,7 +168,7 @@
 						'\n'
 					)}</pre>
 			{:else if l.ok && !l.diffs.length}
-				<p class="px-5 py-4 text-sm text-muted">Nothing that idp acts on changed.</p>
+				<p class="px-5 py-4 text-sm text-muted">Nothing that keytag acts on changed.</p>
 			{/if}
 		{/if}
 		{#if data.currentWarnings.length}
@@ -186,8 +189,8 @@
 
 <div class="mt-8 grid gap-8 md:grid-cols-2 md:gap-5">
 	<section class="min-w-0">
-		<h2 class="idp-section-title">Files</h2>
-		<div class="idp-card idp-list">
+		<h2 class="keytag-section-title">Files</h2>
+		<div class="keytag-card keytag-list">
 			{#each data.files as f (f.rel)}
 				<div class="flex items-start gap-3 px-4 py-3 sm:px-5">
 					<FileText class="mt-0.5 size-4 shrink-0 text-faint" />
@@ -201,14 +204,14 @@
 				</div>
 			{:else}
 				<p class="px-5 py-5 text-sm text-muted">
-					No YAML files in {data.dir} yet. idp is running on defaults.
+					No YAML files in {data.dir} yet. keytag is running on defaults.
 				</p>
 			{/each}
 		</div>
 	</section>
 	<section class="min-w-0">
-		<h2 class="idp-section-title">Recently applied</h2>
-		<div class="idp-card idp-list">
+		<h2 class="keytag-section-title">Recently applied</h2>
+		<div class="keytag-card keytag-list">
 			{#each data.events as e (e.id)}
 				<div class="flex items-start gap-3 px-4 py-3 sm:px-5">
 					<span class="mt-1.5 size-2 shrink-0 rounded-full {e.ok ? 'bg-ok' : 'bg-danger'}"></span>
@@ -228,12 +231,12 @@
 
 <section class="mt-8">
 	<div class="flex flex-wrap items-baseline justify-between gap-x-3">
-		<h2 class="idp-section-title">
-			<code class="text-[0.95rem] whitespace-nowrap">idp plan</code>
+		<h2 class="keytag-section-title">
+			<code class="text-[0.95rem] whitespace-nowrap">keytag plan</code>
 		</h2>
 		<span class="mb-2 text-xs text-muted">What applying the files on disk would change now</span>
 	</div>
-	<div class="idp-card overflow-hidden">
+	<div class="keytag-card overflow-hidden">
 		<pre
 			class="max-h-72 overflow-auto px-4 py-3 font-mono text-[0.78rem] leading-relaxed sm:px-5 {data.planOk
 				? ''
@@ -245,7 +248,7 @@
 </section>
 
 <section class="mt-8">
-	<h2 class="idp-section-title">Edit from here</h2>
+	<h2 class="keytag-section-title">Edit from here</h2>
 	{#if !data.writable}
 		<div class="rounded-card border border-dashed border-line px-5 py-4 text-sm text-ink-2">
 			Apps and groups are edited in their YAML files. With <code>config.writable: true</code> you could
@@ -263,7 +266,7 @@
 					</Tabs.Trigger>
 				{/each}
 			</Tabs.List>
-			<Tabs.Content value="clients" class="idp-card idp-list overflow-hidden">
+			<Tabs.Content value="clients" class="keytag-card keytag-list overflow-hidden">
 				{#each data.clients as cl (cl.key)}
 					{@const id = `c:${cl.key}`}
 					<div>
@@ -284,7 +287,7 @@
 							<SourceRef source={cl.source} class="max-sm:hidden" />
 						</button>
 						{#if open === id}
-							<div class="idp-list border-t border-line-soft bg-field/30">
+							<div class="keytag-list border-t border-line-soft bg-field/30">
 								<ConfigEditor
 									section="clients"
 									key={cl.key}
@@ -320,7 +323,7 @@
 					</div>
 				{/each}
 			</Tabs.Content>
-			<Tabs.Content value="groups" class="idp-card idp-list overflow-hidden">
+			<Tabs.Content value="groups" class="keytag-card keytag-list overflow-hidden">
 				{#each data.groups as g (g.key)}
 					{@const id = `g:${g.key}`}
 					<div>
@@ -341,7 +344,7 @@
 							<SourceRef source={g.source} class="max-sm:hidden" />
 						</button>
 						{#if open === id}
-							<div class="idp-list border-t border-line-soft bg-field/30">
+							<div class="keytag-list border-t border-line-soft bg-field/30">
 								<ConfigEditor
 									section="groups"
 									key={g.key}
@@ -393,7 +396,7 @@
 <section class="mt-8 grid gap-3 sm:grid-cols-2">
 	<a
 		href="/admin/activity/webhooks"
-		class="idp-card flex items-center gap-3 px-5 py-4 hover:border-faint"
+		class="keytag-card flex items-center gap-3 px-5 py-4 hover:border-faint"
 	>
 		<Webhook class="size-5 text-muted" />
 		<span class="flex-1">
@@ -406,7 +409,7 @@
 	{#if data.migration}
 		<a
 			href="/admin/migration"
-			class="idp-card flex items-center gap-3 px-5 py-4 hover:border-faint"
+			class="keytag-card flex items-center gap-3 px-5 py-4 hover:border-faint"
 		>
 			<Globe class="size-5 text-muted" />
 			<span class="flex-1">

@@ -1,4 +1,4 @@
-// Shared import pipeline: people, emails and memberships from another IdP. No password
+// Shared import pipeline: people, emails and memberships from another identity provider. No password
 // hashes or passkeys come across; every imported person gets a setup link instead.
 // Groups that don't exist yet are written to config.d/imported-groups.yaml (or printed
 // when config is read-only); memberships of not-yet-declared groups are kept and start
@@ -70,7 +70,7 @@ export interface ImportReport {
 	groupsError?: string;
 }
 
-/** Group names from other systems → idp group keys (`Home Lab` → `home-lab`). */
+/** Group names from other systems → keytag group keys (`Home Lab` → `home-lab`). */
 export function groupKey(name: string): string {
 	return name
 		.normalize('NFKD')
@@ -81,7 +81,7 @@ export function groupKey(name: string): string {
 		.slice(0, 64);
 }
 
-/** Usernames → idp usernames; null when it can't be made valid. */
+/** Usernames → keytag usernames; null when it can't be made valid. */
 export function normaliseUsername(u: string): string | null {
 	const v = u.trim().toLowerCase();
 	return validateUsername(v) ? null : v;
@@ -134,7 +134,7 @@ export function groupsYaml(
 ): string {
 	const doc = parseDocument(
 		existing ??
-			`${schemaLine(baseUrl)}\n# Groups created by \`idp import\`. Edit freely.\nversion: 1\n`
+			`${schemaLine(baseUrl)}\n# Groups created by \`keytag import\`. Edit freely.\nversion: 1\n`
 	);
 	if (!doc.has('version')) doc.set('version', 1);
 	let map = doc.get('groups', true);

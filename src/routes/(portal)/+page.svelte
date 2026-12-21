@@ -85,7 +85,7 @@
 	<div class="flex items-start justify-between gap-6">
 		<h1
 			class="text-[2.6rem] md:text-[2.9rem] {data.greeting.script
-				? 'idp-script'
+				? 'keytag-script'
 				: 'font-semibold tracking-tight'}"
 		>
 			{greeting}
@@ -107,7 +107,7 @@
 				aria-hidden="true"
 			/>
 			<input
-				class="idp-input !rounded-2xl !py-3.5 !pl-11"
+				class="keytag-input !rounded-2xl !py-3.5 !pl-11"
 				placeholder="Search apps"
 				bind:value={q}
 				type="search"
@@ -213,9 +213,9 @@
 
 <Dialog.Root bind:open={palette}>
 	<Dialog.Portal>
-		<Dialog.Overlay class="idp-overlay fixed inset-0 z-40 bg-black/25" />
+		<Dialog.Overlay class="keytag-overlay fixed inset-0 z-40 bg-black/25" />
 		<Dialog.Content
-			class="idp-dialog fixed top-[14vh] left-1/2 z-50 w-[min(560px,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-[18px] border border-line bg-card shadow-2xl"
+			class="keytag-dialog fixed top-[14vh] left-1/2 z-50 w-[min(560px,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-[18px] border border-line bg-card shadow-2xl"
 		>
 			<Dialog.Title class="sr-only">Search apps and actions</Dialog.Title>
 			<Command.Root>

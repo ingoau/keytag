@@ -28,17 +28,17 @@ groups:
   family:
     permissions: [{ manage_members: [family] }]`;
 
-const validateOut = `$ docker exec idp idp validate
+const validateOut = `$ docker exec keytag keytag validate
 config.d/apps.yaml:4: Unknown group "famly" (Did you mean family?)
 1 error
 
-$ docker exec idp idp plan
+$ docker exec keytag keytag plan
 + client immich
 ~ group family (permissions)
 ! client grafana (now releases quota)`;
 
 const caddy = `app.home.example {
-	forward_auth idp:8080 {
+	forward_auth keytag:8080 {
 		uri /verify
 		copy_headers Remote-User Remote-Groups Remote-Email Remote-Name Remote-User-Id
 	}
@@ -58,9 +58,9 @@ const upstream = `upstreams:
         - { team: example-org/organisers, group: organisers }
         - { org: example-org, group: members }`;
 
-const quick = `git clone https://github.com/ingoau/idp
-cd idp/examples/compose
-$EDITOR config/config.d/idp.yaml Caddyfile   # replace home.example`;
+const quick = `git clone https://github.com/ingoau/keytag
+cd keytag/examples/compose
+$EDITOR config/config.d/keytag.yaml Caddyfile   # replace home.example`;
 
 const more = [
 	{ d: 'envelope', t: 'Email is optional', b: 'Codes, invites and setup links by email when SMTP is set; every flow also works with links shown in the UI.', h: 'guides/email/' },
@@ -74,7 +74,7 @@ const more = [
 
 <div class="landing not-content">
 	<!-- The pitch -->
-	<section class="pitch" aria-label="What idp is">
+	<section class="pitch" aria-label="What keytag is">
 		<div class="card">
 			<p class="k">Config as code</p>
 			<p>
@@ -112,8 +112,8 @@ const more = [
 				<span>basic</span><i>&lt;</i><span>mfa</span><i>&lt;</i><span>strong</span>
 			</div>
 			<p>
-				Each app gets a security level. idp enforces it before any login, so apps need no changes. If a session
-				isn't strong enough, idp asks only for the missing step. People without a second factor get a short
+				Each app gets a security level. keytag enforces it before any login, so apps need no changes. If a session
+				isn't strong enough, keytag asks only for the missing step. People without a second factor get a short
 				setup step, with a grace period you choose.
 			</p>
 			<a class="more" href={link('concepts/security-levels/')}>How security levels work →</a>
@@ -156,7 +156,7 @@ const more = [
 				keeps running.
 			</p>
 			<p>
-				<code>idp plan</code> shows what would change, including apps that would start receiving new attributes.
+				<code>keytag plan</code> shows what would change, including apps that would start receiving new attributes.
 				Prefer clicking? Turn on writable mode and the admin edits your files in place, comments and all.
 			</p>
 			<a class="more" href={link('concepts/config-as-code/')}>Config as code →</a>
@@ -173,7 +173,7 @@ const more = [
 			<p class="label">Apps without OIDC</p>
 			<h2>Forward auth and LDAP for everything else</h2>
 			<p>
-				Put any app behind Caddy, Traefik, nginx or Nginx Proxy Manager and idp decides on every request: groups,
+				Put any app behind Caddy, Traefik, nginx or Nginx Proxy Manager and keytag decides on every request: groups,
 				security level and freshness, with per-path rules and bypasses for APIs. Identity arrives as
 				<code>Remote-User</code>, <code>Remote-Groups</code> and friends.
 			</p>
@@ -186,7 +186,7 @@ const more = [
 		<div class="visual code">
 			<Code code={caddy} lang="txt" title="Caddyfile" />
 			<div class="headers">
-				<p class="k">idp answers</p>
+				<p class="k">keytag answers</p>
 				<p><b>200</b> with <code>Remote-User</code> · <code>Remote-Groups</code> · <code>Remote-Email</code> · <code>Remote-Name</code> · <code>Remote-User-Id</code></p>
 				<p><b>302</b> to sign in &nbsp;·&nbsp; <b>403</b> no access</p>
 			</div>
@@ -236,18 +236,18 @@ const more = [
 			<ol class="steps">
 				<li>
 					<p class="k">Grab the example stack</p>
-					<p>idp behind Caddy, plus a demo app protected by forward auth.</p>
+					<p>keytag behind Caddy, plus a demo app protected by forward auth.</p>
 				</li>
 				<li>
 					<p class="k">Start it and open the setup link</p>
 					<p>
-						<Mark type="box"><code class="copy">docker compose up -d && docker logs idp</code></Mark>
+						<Mark type="box"><code class="copy">docker compose up -d && docker logs keytag</code></Mark>
 					</p>
 					<p>The log prints a one-time link to the first-run wizard: name, first admin with a passkey, checks for your proxy and DNS, and your first app.</p>
 				</li>
 				<li>
 					<p class="k"><Mark type="underline">Back up /data</Mark></p>
-					<p>It holds the database and the master key. <code>idp backup</code> writes a consistent snapshot.</p>
+					<p>It holds the database and the master key. <code>keytag backup</code> writes a consistent snapshot.</p>
 				</li>
 			</ol>
 			<div class="actions">
@@ -268,7 +268,7 @@ const more = [
 		<div>
 			<p class="k">Honest status: pre-1.0</p>
 			<p>
-				idp is young. It has unit tests and Playwright end-to-end tests (passkeys through Chrome's virtual
+				keytag is young. It has unit tests and Playwright end-to-end tests (passkeys through Chrome's virtual
 				authenticator, OIDC sign-in, forward auth, domain moves), but it hasn't had a security audit or much
 				real-world use yet. The config format is versioned (<code>version: 1</code>); read the release notes before
 				upgrading. No SAML, no multi-instance high availability.
@@ -283,29 +283,29 @@ const more = [
 		flex-direction: column;
 		gap: 7rem;
 		padding-bottom: 2rem;
-		color: var(--idp-ink-2);
+		color: var(--keytag-ink-2);
 	}
 	.landing p {
 		margin: 0;
 	}
 	.landing code {
-		font-family: var(--idp-mono);
+		font-family: var(--keytag-mono);
 		font-size: 0.84em;
-		background: var(--idp-field);
+		background: var(--keytag-field);
 		border-radius: 5px;
 		padding: 0.05em 0.32em;
-		color: var(--idp-ink);
+		color: var(--keytag-ink);
 		white-space: nowrap;
 	}
 	.k {
 		font-weight: 600;
-		color: var(--idp-ink);
+		color: var(--keytag-ink);
 	}
 	.card,
 	.tile {
-		border: 1px solid var(--idp-border);
-		border-radius: var(--idp-radius);
-		background: var(--idp-card);
+		border: 1px solid var(--keytag-border);
+		border-radius: var(--keytag-radius);
+		background: var(--keytag-card);
 		padding: 1.4rem 1.5rem;
 	}
 
@@ -356,18 +356,18 @@ const more = [
 		font-weight: 600;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
-		color: var(--idp-accent);
+		color: var(--keytag-accent);
 	}
 	.landing h2 {
 		font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
 		line-height: 1.2;
 		letter-spacing: -0.02em;
 		font-weight: 600;
-		color: var(--idp-ink);
+		color: var(--keytag-ink);
 		margin: 0;
 	}
 	.script-h {
-		font-family: var(--idp-script);
+		font-family: var(--keytag-script);
 		font-weight: 700;
 		font-size: clamp(2.4rem, 2rem + 1.6vw, 3.2rem);
 		letter-spacing: 0;
@@ -375,9 +375,9 @@ const more = [
 	}
 	.more {
 		text-decoration-skip-ink: none;
-		color: var(--idp-ink);
+		color: var(--keytag-ink);
 		font-weight: 600;
-		text-decoration: underline 3px var(--idp-highlight);
+		text-decoration: underline 3px var(--keytag-highlight);
 		text-underline-offset: 3px;
 		align-self: flex-start;
 	}
@@ -403,40 +403,40 @@ const more = [
 		top: 0.45rem;
 		width: 0.7rem;
 		height: 0.38rem;
-		border-left: 2px solid var(--idp-accent);
-		border-bottom: 2px solid var(--idp-accent);
+		border-left: 2px solid var(--keytag-accent);
+		border-bottom: 2px solid var(--keytag-accent);
 		transform: rotate(-48deg);
 	}
 	kbd {
-		font-family: var(--idp-font);
+		font-family: var(--keytag-font);
 		font-size: 0.75em;
 		padding: 0.05em 0.4em;
-		border: 1px solid var(--idp-border);
+		border: 1px solid var(--keytag-border);
 		border-bottom-width: 2px;
 		border-radius: 6px;
-		background: var(--idp-card);
+		background: var(--keytag-card);
 	}
 	.ladder {
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
-		font-family: var(--idp-mono);
+		font-family: var(--keytag-mono);
 		font-size: 0.85rem;
 	}
 	.ladder span {
-		border: 1px solid var(--idp-border);
-		background: var(--idp-card);
+		border: 1px solid var(--keytag-border);
+		background: var(--keytag-card);
 		border-radius: 999px;
 		padding: 0.2rem 0.8rem;
-		color: var(--idp-ink);
+		color: var(--keytag-ink);
 	}
 	.ladder span:last-child {
-		background: var(--idp-tint);
-		border-color: var(--idp-ring);
+		background: var(--keytag-tint);
+		border-color: var(--keytag-ring);
 	}
 	.ladder i {
 		font-style: normal;
-		color: var(--idp-faint);
+		color: var(--keytag-faint);
 	}
 
 	/* overlapping screenshots */
@@ -481,17 +481,17 @@ const more = [
 		font-size: 0.78rem;
 	}
 	.headers {
-		border: 1px solid var(--idp-border);
+		border: 1px solid var(--keytag-border);
 		border-radius: 12px;
-		background: var(--idp-card);
+		background: var(--keytag-card);
 		padding: 1rem 1.2rem;
 		display: grid;
 		gap: 0.4rem;
 		font-size: 0.88rem;
 	}
 	.headers b {
-		font-family: var(--idp-mono);
-		color: var(--idp-ink);
+		font-family: var(--keytag-mono);
+		color: var(--keytag-ink);
 	}
 
 	/* more grid */
@@ -523,7 +523,7 @@ const more = [
 		transition: border-color 0.15s, transform 0.15s;
 	}
 	.tile:hover {
-		border-color: var(--idp-ink-2);
+		border-color: var(--keytag-ink-2);
 		transform: translateY(-2px);
 	}
 	.tile :global(.doodle) {
@@ -532,7 +532,7 @@ const more = [
 	.tile p:not(.k) {
 		font-size: 0.88rem;
 		line-height: 1.6;
-		color: var(--idp-muted);
+		color: var(--keytag-muted);
 	}
 
 	/* quick start */
@@ -540,9 +540,9 @@ const more = [
 		display: grid;
 		gap: 3rem;
 		align-items: start;
-		border: 1px solid var(--idp-border);
+		border: 1px solid var(--keytag-border);
 		border-radius: 22px;
-		background: var(--idp-card);
+		background: var(--keytag-card);
 		padding: clamp(1.5rem, 1rem + 3vw, 3.5rem);
 	}
 	@media (min-width: 64rem) {
@@ -573,10 +573,10 @@ const more = [
 		position: absolute;
 		left: 0;
 		top: -0.35rem;
-		font-family: var(--idp-script);
+		font-family: var(--keytag-script);
 		font-weight: 700;
 		font-size: 2rem;
-		color: var(--idp-accent);
+		color: var(--keytag-accent);
 	}
 	.quick .text {
 		min-width: 0;
@@ -598,9 +598,9 @@ const more = [
 	.btn {
 		display: inline-flex;
 		align-items: center;
-		border: 1px solid var(--idp-border);
-		background: var(--idp-card);
-		color: var(--idp-ink);
+		border: 1px solid var(--keytag-border);
+		background: var(--keytag-card);
+		color: var(--keytag-ink);
 		border-radius: 12px;
 		padding: 0.65rem 1.2rem;
 		font-weight: 600;
@@ -608,9 +608,9 @@ const more = [
 		text-decoration: none;
 	}
 	.btn.primary {
-		background: var(--idp-btn);
-		border-color: var(--idp-btn);
-		color: var(--idp-btn-ink);
+		background: var(--keytag-btn);
+		border-color: var(--keytag-btn);
+		color: var(--keytag-btn-ink);
 	}
 	.quick .visual {
 		position: relative;
@@ -622,10 +622,10 @@ const more = [
 	.phone {
 		width: 190px;
 		margin: 1.5rem 0 0 auto;
-		border: 1px solid var(--idp-border);
+		border: 1px solid var(--keytag-border);
 		border-radius: 26px;
 		overflow: hidden;
-		box-shadow: var(--idp-shot-shadow);
+		box-shadow: var(--keytag-shot-shadow);
 		line-height: 0;
 		transform: rotate(3deg);
 	}
@@ -644,8 +644,8 @@ const more = [
 		display: flex;
 		gap: 1.2rem;
 		align-items: flex-start;
-		border: 1px dashed var(--idp-border);
-		border-radius: var(--idp-radius);
+		border: 1px dashed var(--keytag-border);
+		border-radius: var(--keytag-radius);
 		padding: 1.4rem 1.5rem;
 		font-size: 0.9rem;
 		line-height: 1.65;

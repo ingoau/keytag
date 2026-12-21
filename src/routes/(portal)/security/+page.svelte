@@ -131,7 +131,7 @@
 	<h1 class="mb-8 text-[1.9rem] font-bold tracking-tight">Security</h1>
 
 	{#if data.notices.length}
-		<div class="idp-card mb-5 px-4 py-3.5">
+		<div class="keytag-card mb-5 px-4 py-3.5">
 			<div class="flex items-start gap-3">
 				<div class="min-w-0 flex-1">
 					{#each data.notices as n, i (n.id)}
@@ -162,7 +162,7 @@
 	{/if}
 
 	{#if nudge}
-		<div class="idp-card mb-5 flex flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center">
+		<div class="keytag-card mb-5 flex flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center">
 			<p class="flex-1 text-sm leading-relaxed text-ink-2">
 				{nudge.app ?? 'One of your apps'} needs
 				<Mark type="underline">
@@ -184,11 +184,11 @@
 
 	{#if data.backupPrompt && !backupHidden}
 		<div
-			class="idp-card relative mb-5 flex flex-col items-center px-5 pt-6 pb-5 text-center sm:flex-row sm:gap-5 sm:text-left"
+			class="keytag-card relative mb-5 flex flex-col items-center px-5 pt-6 pb-5 text-center sm:flex-row sm:gap-5 sm:text-left"
 		>
 			<Doodle kind="keys" size={72} />
 			<div class="mt-3 flex-1 sm:mt-0">
-				<h2 class="idp-script text-[1.9rem]">Got a spare?</h2>
+				<h2 class="keytag-script text-[1.9rem]">Got a spare?</h2>
 				<p class="mt-1 text-sm leading-relaxed text-ink-2">
 					If you lose this device, a second passkey or a set of recovery codes gets you back in on
 					your own.
@@ -223,13 +223,13 @@
 
 	<Section title="Passkeys" id="passkeys">
 		{#snippet action()}<Button size="sm" href="/security/passkey">Add passkey</Button>{/snippet}
-		<div class="idp-card idp-list">
+		<div class="keytag-card keytag-list">
 			{#each passkeys as p (p.id)}
 				<div class="flex min-h-[62px] items-center gap-3 px-4 py-3">
 					<div class="min-w-0 flex-1">
 						{#if renaming === p.id}
 							<input
-								class="idp-input !py-1.5 text-sm"
+								class="keytag-input !py-1.5 text-sm"
 								bind:value={newName}
 								maxlength="60"
 								aria-label="Passkey name"
@@ -274,7 +274,7 @@
 	</Section>
 
 	<Section title="Backup methods" id="backup">
-		<div class="idp-card idp-list">
+		<div class="keytag-card keytag-list">
 			<div class="flex min-h-[62px] items-center gap-3 px-4 py-3">
 				<div class="min-w-0 flex-1">
 					<div class="text-sm font-semibold">Authenticator app</div>
@@ -329,7 +329,7 @@
 
 	{#if data.password}
 		<Section title="Password" id="password">
-			<div class="idp-card">
+			<div class="keytag-card">
 				<div class="flex min-h-[62px] items-center gap-3 px-4 py-3">
 					<div class="min-w-0 flex-1">
 						<div class="text-sm font-semibold">Password</div>
@@ -345,7 +345,7 @@
 						<div class="flex items-center gap-4">
 							{#if confirming !== 'password'}<a
 									href="/security/password"
-									class="idp-tap text-sm text-muted hover:text-ink"
+									class="keytag-tap text-sm text-muted hover:text-ink"
 								>
 									Change
 								</a>{/if}
@@ -386,7 +386,7 @@
 					>
 						New app password
 					</Button>{/if}{/snippet}
-			<div class="idp-card idp-list">
+			<div class="keytag-card keytag-list">
 				{#each data.appPasswords.filter((a) => !gone[a.id]) as a (a.id)}
 					<div class="flex min-h-[62px] items-center gap-3 px-4 py-3">
 						<div class="min-w-0 flex-1">
@@ -422,7 +422,7 @@
 			id="allowed"
 			note="Removing one means it asks again next time"
 		>
-			<div class="idp-card idp-list">
+			<div class="keytag-card keytag-list">
 				{#each data.consents.filter((x) => !gone[`c:${x.client}`]) as x (x.client)}
 					<div class="flex min-h-[62px] items-center gap-3 px-4 py-3">
 						<AppIcon icon={x.icon} url={x.iconUrl} name={x.name} size={26} />
@@ -455,7 +455,7 @@
 				</form>
 			{/if}
 		{/snippet}
-		<div class="idp-card idp-list">
+		<div class="keytag-card keytag-list">
 			{#each allDevices ? data.sessions : data.sessions.slice(0, 5) as x (x.id)}
 				<div class="flex min-h-[62px] items-center gap-3 px-4 py-3">
 					<div class="min-w-0 flex-1">
@@ -473,7 +473,7 @@
 					{#if !x.current && !x.revokedAt}
 						<form method="POST" action="?/signOut" use:enhance={act()}>
 							<input type="hidden" name="id" value={x.id} />
-							<button class="idp-tap text-sm text-muted hover:text-ink">Sign out</button>
+							<button class="keytag-tap text-sm text-muted hover:text-ink">Sign out</button>
 						</form>
 					{/if}
 				</div>

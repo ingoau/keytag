@@ -8,7 +8,7 @@ export class StartupError extends Error {
 	readonly friendly = true;
 }
 
-const PRIVATE_FILES = ['idp.db', 'idp.db-wal', 'idp.db-shm', 'master.key'];
+const PRIVATE_FILES = ['keytag.db', 'keytag.db-wal', 'keytag.db-shm', 'master.key'];
 
 function ours(st: fs.Stats) {
 	return typeof process.getuid !== 'function' || st.uid === process.getuid();
@@ -25,15 +25,15 @@ function unwritable(dir: string, what: string): StartupError {
 	const owner = me ? `${me.uid}:${me.gid}` : '1000:1000';
 	return new StartupError(
 		[
-			`idp can't write to ${what}.`,
+			`keytag can't write to ${what}.`,
 			'',
-			`idp runs as uid ${me?.uid ?? 1000} and keeps its database and master key in ${dir}.`,
+			`keytag runs as uid ${me?.uid ?? 1000} and keeps its database and master key in ${dir}.`,
 			'Give that user the directory, on the host (for a bind mount, the host directory you',
 			`mount at ${dir}):`,
 			'',
 			`  chown -R ${owner} ${dir}`,
 			'',
-			'or point IDP_DATA_DIR somewhere idp can write.'
+			'or point KEYTAG_DATA_DIR somewhere keytag can write.'
 		].join('\n')
 	);
 }

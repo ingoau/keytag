@@ -3,7 +3,7 @@ import { app, http, signInWithPassword, ID } from './helpers';
 
 const WHOAMI = app('whoami');
 
-test('signed out: browser goes to idp sign-in, API clients get 401', async ({ page }) => {
+test('signed out: browser goes to keytag sign-in, API clients get 401', async ({ page }) => {
 	const api = await http(`${WHOAMI}/`, { headers: { accept: 'application/json' } });
 	expect(api.status).toBe(401);
 	const nav = await http(`${WHOAMI}/some/path?x=1`, { headers: { accept: 'text/html' } });
@@ -12,7 +12,7 @@ test('signed out: browser goes to idp sign-in, API clients get 401', async ({ pa
 	expect(decodeURIComponent(String(nav.headers.location))).toContain(`${WHOAMI}/some/path?x=1`);
 
 	await page.goto(`${WHOAMI}/some/path?x=1`);
-	await expect(page).toHaveURL(/id\.idp\.localhost:18443\/fa\/start/);
+	await expect(page).toHaveURL(/id\.keytag\.localhost:18443\/fa\/start/);
 });
 
 test('signed in: whoami sees the identity headers', async ({ page }) => {

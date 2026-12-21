@@ -166,7 +166,7 @@ export function typing(e: KeyboardEvent): boolean {
 	);
 }
 
-/** The viewer's time zone (idp_tz cookie via page data), so SSR and the browser agree. */
+/** The viewer's time zone (keytag_tz cookie via page data), so SSR and the browser agree. */
 function viewerZone(): string | undefined {
 	try {
 		return zone((page.data as { tz?: string | null }).tz);

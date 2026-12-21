@@ -38,7 +38,7 @@ clients:
   envy:
     redirect_uris: [https://envy.example/cb]
     allowed_groups: [family]
-    secret: { env: IDP_TEST_MISSING_SECRET }
+    secret: { env: KEYTAG_TEST_MISSING_SECRET }
 webhooks:
   slow:
     url: https://slow.example/hook
@@ -47,7 +47,7 @@ webhooks:
 `;
 
 async function make() {
-	const root = fs.mkdtempSync(path.join(os.tmpdir(), 'idp-svc-'));
+	const root = fs.mkdtempSync(path.join(os.tmpdir(), 'keytag-svc-'));
 	dirs.push(root);
 	const configDir = path.join(root, 'config.d');
 	fs.mkdirSync(configDir);
@@ -181,7 +181,7 @@ describe('grants and access', () => {
 
 	it('fails closed when a configured secret env var is missing', async () => {
 		const rt = await make();
-		delete process.env.IDP_TEST_MISSING_SECRET;
+		delete process.env.KEYTAG_TEST_MISSING_SECRET;
 		const envy = rt.config.clients.get('envy')!;
 		const { deriveClientSecret } = await import('../crypto.ts');
 		const s = await clientSecret(rt, envy);
@@ -368,7 +368,7 @@ describe('icons', () => {
 describe('restore', () => {
 	it('sees a database another connection holds', async () => {
 		const rt = await make();
-		const file = path.join(rt.opts.dataDir, 'idp.db');
+		const file = path.join(rt.opts.dataDir, 'keytag.db');
 		expect(dbInUse(file)).toBe(true);
 		await rt.stop();
 		expect(dbInUse(file)).toBe(false);

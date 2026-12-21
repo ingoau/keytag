@@ -53,7 +53,7 @@
 						: undefined
 		})
 	);
-	const stat = 'idp-card px-5 py-4';
+	const stat = 'keytag-card px-5 py-4';
 </script>
 
 <svelte:head><title>Overview · Admin</title></svelte:head>
@@ -73,7 +73,7 @@
 	>
 		<ShieldAlert class="mt-0.5 size-4 shrink-0" />
 		<div>
-			<b>Requests are arriving with forwarding headers from an address idp doesn’t trust.</b>
+			<b>Requests are arriving with forwarding headers from an address keytag doesn’t trust.</b>
 			{#if data.untrustedProxy}
 				{data.untrustedProxy.header} came from <code>{data.untrustedProxy.peer}</code>
 				({data.untrustedProxy.count} request{data.untrustedProxy.count === 1 ? '' : 's'}), so client
@@ -139,7 +139,7 @@
 </section>
 
 <section class="mt-8">
-	<h2 class="idp-section-title flex items-center gap-2">
+	<h2 class="keytag-section-title flex items-center gap-2">
 		Needs you
 		{#if needs.length}<Mark type="circle" padding={[3, 5]}>
 				<span class="inline-block min-w-4 text-center text-sm font-bold">{needs.length}</span>
@@ -221,7 +221,7 @@
 			more days · <kbd>Enter</kbd> open
 		</p>
 	{:else}
-		<div class="idp-card px-5 py-6 text-sm text-muted">
+		<div class="keytag-card px-5 py-6 text-sm text-muted">
 			Nothing waiting on you. Requests, people stuck on setup and blocked sign-ins show up here.
 		</div>
 	{/if}
@@ -229,8 +229,8 @@
 
 <div class="mt-8 grid gap-8 md:grid-cols-2 md:gap-5">
 	<section class="min-w-0">
-		<h2 class="idp-section-title">System</h2>
-		<div class="idp-card idp-list">
+		<h2 class="keytag-section-title">System</h2>
+		<div class="keytag-card keytag-list">
 			<a href="/admin/config" class="flex items-center gap-3 px-5 py-3.5 hover:bg-field/40">
 				<span class="size-2 shrink-0 rounded-full {sys.ok ? 'bg-ok' : 'bg-danger'}"></span>
 				<div class="min-w-0 flex-1">
@@ -301,10 +301,10 @@
 	</section>
 	<section class="min-w-0">
 		<div class="flex items-baseline justify-between">
-			<h2 class="idp-section-title">Recent</h2>
+			<h2 class="keytag-section-title">Recent</h2>
 			<a href="/admin/activity" class="text-sm text-muted hover:text-ink">All activity</a>
 		</div>
-		<div class="idp-card idp-list">
+		<div class="keytag-card keytag-list">
 			{#each data.recent as a (a.id)}
 				<a
 					href="/admin/activity?open={a.id}"

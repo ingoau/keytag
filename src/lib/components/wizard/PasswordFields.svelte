@@ -47,13 +47,13 @@
 	</li>
 {/snippet}
 
-<label class="idp-label" for="pw">New password</label>
+<label class="keytag-label" for="pw">New password</label>
 <!-- svelte-ignore a11y_autofocus -->
 <input
 	id="pw"
 	name="password"
 	type="password"
-	class="idp-input !py-3"
+	class="keytag-input !py-3"
 	autocomplete="new-password"
 	bind:value={pw}
 	oninput={() => (changedSinceBreach = true)}
@@ -61,12 +61,12 @@
 	{autofocus}
 	aria-invalid={!!error}
 />
-<label class="idp-label mt-4" for="pw2">Type it again</label>
+<label class="keytag-label mt-4" for="pw2">Type it again</label>
 <input
 	id="pw2"
 	name="confirm"
 	type="password"
-	class="idp-input !py-3"
+	class="keytag-input !py-3"
 	autocomplete="new-password"
 	bind:value={again}
 	required

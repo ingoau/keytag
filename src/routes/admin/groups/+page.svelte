@@ -52,7 +52,7 @@
 
 <h1 class="text-[2rem] font-bold tracking-tight md:text-[2.1rem]">Groups</h1>
 
-<div class="idp-card mt-6 hidden overflow-hidden md:block">
+<div class="keytag-card mt-6 hidden overflow-hidden md:block">
 	<table class="w-full text-sm">
 		<thead>
 			<tr class="border-b border-line text-left text-xs text-muted">
@@ -69,7 +69,7 @@
 					data-row={i}
 					class="cursor-pointer border-b border-line-soft last:border-0 hover:bg-field/40 {focus ===
 					i
-						? 'bg-field/60 shadow-[inset_3px_0_0_var(--idp-ink)]'
+						? 'bg-field/60 shadow-[inset_3px_0_0_var(--keytag-ink)]'
 						: ''}"
 					onclick={() => goto(`/admin/groups/${g.key}`)}
 				>
@@ -108,7 +108,7 @@
 	</table>
 </div>
 
-<div class="idp-card idp-list mt-5 md:hidden">
+<div class="keytag-card keytag-list mt-5 md:hidden">
 	{#each groups as g (g.key)}
 		<a href="/admin/groups/{g.key}" class="flex items-center gap-3 px-4 py-3.5">
 			<div class="min-w-0 flex-1">

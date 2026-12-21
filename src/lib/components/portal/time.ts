@@ -1,5 +1,5 @@
 // Friendly times for portal lists: "just now", "2 hours ago", "Tuesday", "12 Sep".
-// Day boundaries use the viewer's time zone: pass `tz` (the idp_tz cookie, via page data) so
+// Day boundaries use the viewer's time zone: pass `tz` (the keytag_tz cookie, via page data) so
 // the server renders the same "today" the browser would. Without it, the runtime's own zone.
 const MIN = 60e3;
 const HOUR = 60 * MIN;

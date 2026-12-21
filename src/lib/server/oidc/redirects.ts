@@ -32,7 +32,7 @@ export async function recordRedirectBlock(
 	const now = Date.now();
 	// Who was it? Look the session up from the cookie, if any.
 	let userId: string | null = null;
-	const m = /(?:^|;\s*)(?:__Host-)?idp_session=([^;]+)/.exec(cookieHeader ?? '');
+	const m = /(?:^|;\s*)(?:__Host-)?keytag_session=([^;]+)/.exec(cookieHeader ?? '');
 	if (m) {
 		const s = await rt.db
 			.selectFrom('sessions')

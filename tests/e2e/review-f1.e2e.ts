@@ -11,7 +11,7 @@ const vaultAuth = () =>
 /** A throwaway account in `family` with the seeded password (copied from sam). */
 async function freshUser(): Promise<string> {
 	const { default: Database } = await import('better-sqlite3');
-	const db = new Database('dev/data/idp.db');
+	const db = new Database('dev/data/keytag.db');
 	try {
 		const name = `f1${Date.now().toString(36)}`;
 		const sam = db.prepare('SELECT password_hash FROM users WHERE username = ?').get('sam') as {

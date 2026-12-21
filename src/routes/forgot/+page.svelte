@@ -42,7 +42,7 @@
 				<form method="POST" use:enhance={submit} class="inline">
 					<input type="hidden" name="login" value={form.login} />
 					Didn’t get it?
-					<button class="idp-link underline-offset-2 hover:underline" disabled={busy}>
+					<button class="keytag-link underline-offset-2 hover:underline" disabled={busy}>
 						Send again
 					</button>
 				</form>
@@ -65,12 +65,12 @@
 		{/snippet}
 		{#if data.email}
 			<form method="POST" use:enhance={submit}>
-				<label class="idp-label" for="login">Username or email</label>
+				<label class="keytag-label" for="login">Username or email</label>
 				<!-- svelte-ignore a11y_autofocus -->
 				<input
 					id="login"
 					name="login"
-					class="idp-input !py-3"
+					class="keytag-input !py-3"
 					value={data.login}
 					autocomplete="username"
 					autocapitalize="none"
@@ -87,8 +87,8 @@
 			<Button href="/signin" variant="primary" size="lg" block>Back to sign in</Button>
 		{/if}
 		<div class="mt-4 flex justify-center gap-2 text-sm text-muted">
-			{#if data.email}<a class="idp-link" href="/signin">Back to sign in</a><span>·</span>{/if}
-			<a class="idp-link" href="/signin">Use a passkey instead</a>
+			{#if data.email}<a class="keytag-link" href="/signin">Back to sign in</a><span>·</span>{/if}
+			<a class="keytag-link" href="/signin">Use a passkey instead</a>
 		</div>
 		{#snippet footer()}New here? Ask whoever runs {brand} for an invite.{/snippet}
 	</AuthShell>

@@ -16,7 +16,7 @@ function hkdf(master: Buffer, info: string): Buffer {
 	return Buffer.from(crypto.hkdfSync('sha256', master, Buffer.alloc(0), info, 32));
 }
 
-/** Master key: IDP_MASTER_KEY_FILE, then IDP_MASTER_KEY, else /data/master.key (created if missing). */
+/** Master key: KEYTAG_MASTER_KEY_FILE, then KEYTAG_MASTER_KEY, else /data/master.key (created if missing). */
 export function loadKeys(dataDir: string, env = process.env): Keys {
 	let master: Buffer;
 	let origin: Keys['origin'];
@@ -27,11 +27,11 @@ export function loadKeys(dataDir: string, env = process.env): Keys {
 			throw new Error('The master key must be at least 32 bytes (64 hex characters)');
 		return b;
 	};
-	if (env.IDP_MASTER_KEY_FILE) {
-		master = decode(fs.readFileSync(env.IDP_MASTER_KEY_FILE, 'utf8'));
+	if (env.KEYTAG_MASTER_KEY_FILE) {
+		master = decode(fs.readFileSync(env.KEYTAG_MASTER_KEY_FILE, 'utf8'));
 		origin = 'file-env';
-	} else if (env.IDP_MASTER_KEY) {
-		master = decode(env.IDP_MASTER_KEY);
+	} else if (env.KEYTAG_MASTER_KEY) {
+		master = decode(env.KEYTAG_MASTER_KEY);
 		origin = 'env';
 	} else {
 		const file = path.join(dataDir, 'master.key');
@@ -48,10 +48,10 @@ export function loadKeys(dataDir: string, env = process.env): Keys {
 	return {
 		master,
 		origin,
-		secrets: hkdf(master, 'idp:secrets:v1'),
-		encryption: hkdf(master, 'idp:encryption:v1'),
-		cookies: hkdf(master, 'idp:cookies:v1'),
-		tokens: hkdf(master, 'idp:tokens:v1')
+		secrets: hkdf(master, 'keytag:secrets:v1'),
+		encryption: hkdf(master, 'keytag:encryption:v1'),
+		cookies: hkdf(master, 'keytag:cookies:v1'),
+		tokens: hkdf(master, 'keytag:tokens:v1')
 	};
 }
 
@@ -66,7 +66,7 @@ export function deriveClientSecret(
 		.createHmac('sha256', keys.secrets)
 		.update(`client-secret:v1:${clientId}:${generation}`)
 		.digest('base64url');
-	return (prefix ? 'idp_' : '') + mac;
+	return (prefix ? 'keytag_' : '') + mac;
 }
 
 export function deriveSecret(keys: Keys, purpose: string): string {
@@ -163,7 +163,7 @@ function tokenKey(keys: Keys, typ: TokenType): Buffer {
 	let m = subkeys.get(keys.tokens);
 	if (!m) subkeys.set(keys.tokens, (m = new Map()));
 	let k = m.get(typ);
-	if (!k) m.set(typ, (k = hkdf(keys.tokens, `idp:token:${typ}:v1`)));
+	if (!k) m.set(typ, (k = hkdf(keys.tokens, `keytag:token:${typ}:v1`)));
 	return k;
 }
 

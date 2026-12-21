@@ -85,12 +85,12 @@
 	}}
 >
 	<Dialog.Portal>
-		<Dialog.Overlay class="idp-overlay fixed inset-0 z-40 bg-black/25" />
+		<Dialog.Overlay class="keytag-overlay fixed inset-0 z-40 bg-black/25" />
 		<Dialog.Content
-			class="idp-dialog fixed top-1/2 left-1/2 z-50 max-h-[92vh] w-[min(480px,calc(100vw-1.5rem))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[20px] border border-line bg-card p-6 shadow-2xl"
+			class="keytag-dialog fixed top-1/2 left-1/2 z-50 max-h-[92vh] w-[min(480px,calc(100vw-1.5rem))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[20px] border border-line bg-card p-6 shadow-2xl"
 		>
 			{#if done}
-				<Dialog.Title class="idp-script text-[2.1rem]">
+				<Dialog.Title class="keytag-script text-[2.1rem]">
 					{done.name.split(' ')[0]}’s invited
 				</Dialog.Title>
 				<Dialog.Description class="mt-1 text-sm leading-relaxed text-ink-2">
@@ -120,16 +120,16 @@
 					<Button variant="primary" onclick={() => (ui.invite = false)}>Done</Button>
 				</div>
 			{:else}
-				<Dialog.Title class="idp-script text-[2.1rem]">Invite someone</Dialog.Title>
+				<Dialog.Title class="keytag-script text-[2.1rem]">Invite someone</Dialog.Title>
 				<Dialog.Description class="mt-1 text-sm text-ink-2">
 					They get a one-time link to set up a passkey or password.
 				</Dialog.Description>
 				<form class="mt-5 space-y-4" onsubmit={submit}>
 					<div>
-						<label class="idp-label" for="inv-name">Name</label>
+						<label class="keytag-label" for="inv-name">Name</label>
 						<input
 							id="inv-name"
-							class="idp-input"
+							class="keytag-input"
 							bind:value={name}
 							placeholder="Mia Kowalski"
 							autocomplete="off"
@@ -137,10 +137,10 @@
 						/>
 					</div>
 					<div>
-						<label class="idp-label" for="inv-user">Username</label>
+						<label class="keytag-label" for="inv-user">Username</label>
 						<input
 							id="inv-user"
-							class="idp-input font-mono"
+							class="keytag-input font-mono"
 							bind:value={username}
 							oninput={() => (touchedUser = true)}
 							placeholder="mia"
@@ -150,23 +150,23 @@
 							required
 							aria-describedby="inv-user-hint"
 						/>
-						<p id="inv-user-hint" class="idp-hint">{USERNAME_HINT}</p>
+						<p id="inv-user-hint" class="keytag-hint">{USERNAME_HINT}</p>
 					</div>
 					<div>
-						<label class="idp-label" for="inv-email">Email</label>
+						<label class="keytag-label" for="inv-email">Email</label>
 						<input
 							id="inv-email"
-							class="idp-input"
+							class="keytag-input"
 							type="email"
 							bind:value={email}
 							placeholder="mia@example.com"
 							autocomplete="off"
 							aria-describedby="inv-email-hint"
 						/>
-						<p id="inv-email-hint" class="idp-hint">{EMAIL_HINT}</p>
+						<p id="inv-email-hint" class="keytag-hint">{EMAIL_HINT}</p>
 					</div>
 					<fieldset>
-						<legend class="idp-label">Groups</legend>
+						<legend class="keytag-label">Groups</legend>
 						<div class="flex flex-wrap gap-2">
 							{#each groups as g (g.key)}
 								<button

@@ -92,8 +92,8 @@ function checkReach(publicUrl: string, origin: string): Check {
 		key: 'reach',
 		state: 'warn',
 		title: 'Not opened at the public address',
-		detail: `You’re on ${origin}, but idp expects ${publicUrl}`,
-		help: `Apps and passkeys use ${publicUrl}. Point your proxy at idp, then open this page there to check it end to end.`
+		detail: `You’re on ${origin}, but keytag expects ${publicUrl}`,
+		help: `Apps and passkeys use ${publicUrl}. Point your proxy at keytag, then open this page there to check it end to end.`
 	};
 }
 
@@ -149,7 +149,7 @@ async function checkHttps(url: URL, local: boolean): Promise<Check> {
 				state: 'warn',
 				title: 'Certificate isn’t trusted',
 				detail: cert.reason ?? 'The certificate didn’t check out',
-				help: 'Apps will refuse to talk to idp over a certificate they don’t trust. Check your proxy’s certificate setup (Let’s Encrypt or similar).'
+				help: 'Apps will refuse to talk to keytag over a certificate they don’t trust. Check your proxy’s certificate setup (Let’s Encrypt or similar).'
 			};
 		// Short-lived certificates (Let’s Encrypt's 6-day profile, Caddy's internal CA: 12 h) are
 		// always "about to expire"; only warn once a third of the lifetime is left.
@@ -175,7 +175,7 @@ async function checkHttps(url: URL, local: boolean): Promise<Check> {
 			state: 'warn',
 			title: 'Couldn’t check the certificate',
 			detail: `${url.host}: ${(e as Error).message}`,
-			help: 'idp couldn’t open a secure connection to its own public address. The hairpin check below often explains why.'
+			help: 'keytag couldn’t open a secure connection to its own public address. The hairpin check below often explains why.'
 		};
 	}
 }
@@ -193,7 +193,7 @@ function checkClientIp(rt: Runtime, input: CheckInput): Check {
 			state: 'warn',
 			title: 'Your proxy isn’t trusted yet',
 			detail: `${un?.header ?? 'Forwarding headers'} came from ${un?.peer ?? peer ?? 'an address'}, which isn’t in trusted_proxies${un ? ` (${un.count} request${un.count === 1 ? '' : 's'})` : ''}`,
-			help: `idp trusts no proxy until you say so, and ignores X-Forwarded-For from anyone else, so every request looks like it comes from the proxy. If that address is your reverse proxy, add it to server.trusted_proxies${s.wider ? ` (or ${s.wider.entry}: ${s.wider.why})` : ''}.`,
+			help: `keytag trusts no proxy until you say so, and ignores X-Forwarded-For from anyone else, so every request looks like it comes from the proxy. If that address is your reverse proxy, add it to server.trusted_proxies${s.wider ? ` (or ${s.wider.entry}: ${s.wider.why})` : ''}.`,
 			code: s.snippet
 		};
 	}
@@ -211,19 +211,19 @@ function checkClientIp(rt: Runtime, input: CheckInput): Check {
 			key: 'ip',
 			state: 'off',
 			title: 'No proxy in front yet',
-			detail: `You’re connecting straight to idp from ${input.ip}. We’ll see real addresses once a proxy forwards them.`
+			detail: `You’re connecting straight to keytag from ${input.ip}. We’ll see real addresses once a proxy forwards them.`
 		};
 	return {
 		key: 'ip',
 		state: 'warn',
 		title: 'Requests skip the proxy',
 		detail: `Requests from ${input.ip} arrive without forwarding headers`,
-		help: 'idp should sit behind a reverse proxy that sets X-Forwarded-For and X-Forwarded-Proto. Without one, rate limits and the activity log can’t tell people apart.'
+		help: 'keytag should sit behind a reverse proxy that sets X-Forwarded-For and X-Forwarded-Proto. Without one, rate limits and the activity log can’t tell people apart.'
 	};
 }
 
 async function checkHairpin(publicUrl: string, host: string, local: boolean): Promise<Check> {
-	const title = 'Apps can reach idp from this server';
+	const title = 'Apps can reach keytag from this server';
 	const disco = `${publicUrl}/.well-known/openid-configuration`;
 	let resolved: string[] = [];
 	try {
@@ -250,7 +250,7 @@ async function checkHairpin(publicUrl: string, host: string, local: boolean): Pr
 			state: 'warn',
 			title: 'Something else answers at that address',
 			detail: `${disco} returned ${res.status}`,
-			help: `From inside the container, ${host} reaches something that isn’t idp. Check the proxy route for ${host} points at idp.`
+			help: `From inside the container, ${host} reaches something that isn’t keytag. Check the proxy route for ${host} points at keytag.`
 		};
 	} catch (e) {
 		const pub = resolved.find((a) => !isPrivate(a));
@@ -258,15 +258,15 @@ async function checkHairpin(publicUrl: string, host: string, local: boolean): Pr
 			return {
 				key: 'hairpin',
 				state: 'warn',
-				title: 'Apps can’t find idp from this server',
+				title: 'Apps can’t find keytag from this server',
 				detail: `${host} doesn’t resolve inside the container`,
-				help: `Apps that run next to idp look up ${host} to fetch keys and tokens. Add a DNS record for it, or add it to your compose file:`,
+				help: `Apps that run next to keytag look up ${host} to fetch keys and tokens. Add a DNS record for it, or add it to your compose file:`,
 				code: `extra_hosts: ["${host}:host-gateway"]`
 			};
 		return {
 			key: 'hairpin',
 			state: 'warn',
-			title: 'Apps can’t reach idp from this server',
+			title: 'Apps can’t reach keytag from this server',
 			detail: 'Hairpin DNS',
 			help: pub
 				? `From inside the container, ${host} resolves to your public IP (${pub}) and the router won’t loop it back. Apps on this server will fail to sign in. Fix it with a local DNS record pointing at your proxy, or add to your compose file:`
@@ -332,7 +332,7 @@ async function checkEmail(rt: Runtime): Promise<Check> {
 			key: 'email',
 			state: 'off',
 			title: 'Email',
-			detail: 'Not set up. Optional; add smtp to idp.yaml when you want invites by email.'
+			detail: 'Not set up. Optional; add smtp to keytag.yaml when you want invites by email.'
 		};
 	const port = smtp.port ?? 587;
 	try {

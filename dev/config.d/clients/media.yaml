@@ -9,7 +9,7 @@ clients:
     attributes: [quota_gb]
   jellyfin:
     url: http://jellyfin.localhost:5174
-    redirect_uris: [http://jellyfin.localhost:5174/sso/OID/redirect/idp]
+    redirect_uris: [http://jellyfin.localhost:5174/sso/OID/redirect/keytag]
     allowed_groups: [family, admins]
     category: Media
     consent: false

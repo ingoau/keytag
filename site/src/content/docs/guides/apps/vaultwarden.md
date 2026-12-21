@@ -1,10 +1,10 @@
 ---
 title: Vaultwarden
-description: Example — Vaultwarden's SSO with idp. The master password still decrypts the vault.
+description: Example — Vaultwarden's SSO with keytag. The master password still decrypts the vault.
 ---
 
 :::note[Example]
-This page shows one working way to connect the app. The idp side is generic (see
+This page shows one working way to connect the app. The keytag side is generic (see
 [Any OIDC app](/guides/apps/oidc/)); app settings change between versions, so check the app's own
 documentation if something doesn't match.
 :::
@@ -12,7 +12,7 @@ documentation if something doesn't match.
 Recent Vaultwarden releases support signing in with OpenID Connect. SSO replaces the login step only:
 people still unlock their vault with their master password, because that's what encrypts it.
 
-## idp
+## keytag
 
 ```yaml title="config.d/apps.yaml"
 clients:
@@ -37,5 +37,5 @@ environment:
   SSO_PKCE: 'true'
 ```
 
-Vaultwarden links accounts by email, so people need a verified email in idp that matches their
+Vaultwarden links accounts by email, so people need a verified email in keytag that matches their
 Vaultwarden account. Keep `SSO_ONLY` off until everyone has signed in once with SSO.

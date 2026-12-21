@@ -11,7 +11,7 @@ async function step2(request: APIRequestContext, login: string) {
 	expect(res.status()).toBeLessThan(500);
 	const data = await (await request.get('/signin/__data.json')).text();
 	const cookie =
-		(await request.storageState()).cookies.find((c) => c.name === 'idp_login')?.value ?? '';
+		(await request.storageState()).cookies.find((c) => c.name === 'keytag_login')?.value ?? '';
 	return { data, cookie };
 }
 
@@ -33,14 +33,14 @@ test('step 2 of sign-in shows nothing about the account (no name, email, methods
 	await b.dispose();
 });
 
-test('the idp_login cookie replayed as idp_setup cannot register a passkey', async ({
+test('the keytag_login cookie replayed as keytag_setup cannot register a passkey', async ({
 	playwright
 }) => {
 	const ctx = await playwright.request.newContext({ baseURL: ORIGIN });
 	const { cookie } = await step2(ctx, 'ingo');
 	const res = await ctx.post('/api/webauthn', {
 		data: { action: 'register-options' },
-		headers: { cookie: `idp_setup=${cookie}`, origin: ORIGIN }
+		headers: { cookie: `keytag_setup=${cookie}`, origin: ORIGIN }
 	});
 	expect(res.status()).toBe(401);
 	await ctx.dispose();

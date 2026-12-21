@@ -29,7 +29,7 @@ upstreams:
         - { org: example-org, group: members }
 ```
 
-Org and team rules need the `read:org` scope, which idp requests automatically when you use them. If the
+Org and team rules need the `read:org` scope, which keytag requests automatically when you use them. If the
 organisation restricts third-party access, an owner has to approve the OAuth app.
 
 ## Any OpenID Connect provider
@@ -43,7 +43,7 @@ upstreams:
     type: oidc
     name: School account
     issuer: https://login.example.edu
-    client_id: idp
+    client_id: keytag
     client_secret: { env: SCHOOL_OIDC_SECRET }
     allow: { email_domains: [example.edu] }
     claims: { username: preferred_username, groups: groups }
@@ -74,7 +74,7 @@ you set `trust_level`; apps that need `mfa` still ask for a passkey or second fa
 recalculated at each upstream sign-in, marked as synced, read-only in the UI, and removed when upstream
 removes them or you delete the mapping. Unlinking a provider drops the memberships it synced.
 
-With `resync_after`, idp re-checks after that long: the next page load bounces silently through the
+With `resync_after`, keytag re-checks after that long: the next page load bounces silently through the
 provider (GitHub redirects instantly once authorised); if the provider needs interaction, people see a
 "Re-confirm with GitHub" page. Background requests keep the current memberships for an hour past
 `resync_after`, then get `401`. Failing the allow rule at resync ends the session and signs the person out

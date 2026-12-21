@@ -4,21 +4,21 @@ description: Example — an OpenID Connect authentication source in Forgejo or G
 ---
 
 :::note[Example]
-This page shows one working way to connect the app. The idp side is generic (see
+This page shows one working way to connect the app. The keytag side is generic (see
 [Any OIDC app](/guides/apps/oidc/)); app settings change between versions, so check the app's own
 documentation if something doesn't match.
 :::
 
 Forgejo and Gitea add OpenID Connect as an *authentication source*. Its name becomes part of the
-callback URL, so pick it first; here it's `idp`.
+callback URL, so pick it first; here it's `keytag`.
 
-## idp
+## keytag
 
 ```yaml title="config.d/apps.yaml"
 clients:
   forgejo:
     url: https://git.home.example
-    redirect_uris: [https://git.home.example/user/oauth2/idp/callback]
+    redirect_uris: [https://git.home.example/user/oauth2/keytag/callback]
     allowed_groups: [admins, developers]
     level: mfa
     icon: forgejo
@@ -31,10 +31,10 @@ clients:
 | Field | Value |
 | --- | --- |
 | Authentication type | OAuth2 |
-| Authentication name | `idp` |
+| Authentication name | `keytag` |
 | OAuth2 provider | OpenID Connect |
 | Client ID (key) | `forgejo` |
-| Client secret | `docker exec idp idp secret show forgejo` |
+| Client secret | `docker exec keytag keytag secret show forgejo` |
 | OpenID Connect auto discovery URL | `https://id.home.example/.well-known/openid-configuration` |
 | Additional scopes | `groups` |
 | Claim name providing group names | `groups` |
@@ -43,7 +43,7 @@ clients:
 Or from the shell (Forgejo shown; Gitea's command is the same with `gitea`):
 
 ```sh
-forgejo admin auth add-oauth --name idp --provider openidConnect \
+forgejo admin auth add-oauth --name keytag --provider openidConnect \
   --key forgejo --secret "$SECRET" \
   --auto-discover-url https://id.home.example/.well-known/openid-configuration \
   --scopes "openid profile email groups" \

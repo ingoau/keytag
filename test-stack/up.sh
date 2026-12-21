@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start the test stack in order: proxy → idp (seeded) → apps wired with idp's derived client secrets.
+# Start the test stack in order: proxy → keytag (seeded) → apps wired with keytag's derived client secrets.
 set -euo pipefail
 cd "$(dirname "$0")"
 dc() { docker compose "$@"; }
@@ -22,12 +22,12 @@ wait_for "Caddy's CA" dc exec -T caddy test -s /data/caddy/pki/authorities/local
 dc exec -T caddy cat /data/caddy/pki/authorities/local/root.crt > .state/ca.crt.new
 mv .state/ca.crt.new .state/ca.crt
 
-echo "→ idp (production image)"
-dc up -d --build idp
-wait_for "idp" ok id.idp.localhost /health
-dc exec -T idp node --import tsx /stack/seed.mts
+echo "→ keytag (production image)"
+dc up -d --build keytag
+wait_for "keytag" ok id.keytag.localhost /health
+dc exec -T keytag node --import tsx /stack/seed.mts
 
-secret() { dc exec -T idp idp secret show "$1" | awk '$1 == "client_secret" { print $2 }'; }
+secret() { dc exec -T keytag keytag secret show "$1" | awk '$1 == "client_secret" { print $2 }'; }
 GRAFANA=$(secret grafana)
 FORGEJO=$(secret forgejo)
 BCL=$(secret bcl)
@@ -39,12 +39,12 @@ ENV
 echo "→ apps"
 dc --profile apps up -d grafana forgejo bcl
 dc --profile tools build -q ldap
-wait_for "Forgejo" ok git.idp.localhost /api/healthz
-if ! dc exec -T -u git forgejo forgejo admin auth list | grep -qw idp; then
-	dc exec -T -u git forgejo forgejo admin auth add-oauth --name idp --provider openidConnect \
+wait_for "Forgejo" ok git.keytag.localhost /api/healthz
+if ! dc exec -T -u git forgejo forgejo admin auth list | grep -qw keytag; then
+	dc exec -T -u git forgejo forgejo admin auth add-oauth --name keytag --provider openidConnect \
 		--key forgejo --secret "$FORGEJO" --scopes openid --scopes profile --scopes email \
-		--auto-discover-url "https://id.idp.localhost:$PORT/.well-known/openid-configuration"
+		--auto-discover-url "https://id.keytag.localhost:$PORT/.well-known/openid-configuration"
 fi
-wait_for "Grafana" ok grafana.idp.localhost /api/health
-wait_for "bcl" ok bcl.idp.localhost /events
-echo "✓ stack is up: https://id.idp.localhost:$PORT (Chrome resolves *.localhost to this machine)"
+wait_for "Grafana" ok grafana.keytag.localhost /api/health
+wait_for "bcl" ok bcl.keytag.localhost /events
+echo "✓ stack is up: https://id.keytag.localhost:$PORT (Chrome resolves *.localhost to this machine)"

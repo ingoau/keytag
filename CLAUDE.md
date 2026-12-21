@@ -1,4 +1,4 @@
-# idp — notes for contributors (human or agent)
+# keytag — notes for contributors (human or agent)
 
 Self-hosted identity provider: config-as-code (YAML in `config.d`) + people/memberships in SQLite,
 passkey-first UI. The full design plan is the source of truth for behaviour; UI follows the
@@ -24,7 +24,7 @@ prototype PDF (hand-drawn marks, Lexend + Caveat, off-white page, white bordered
 - Marks mean the same thing everywhere: highlight = you are here; amber underline = needs doing; box = copy this (shown once);
   circle = new; strike = gone; bracket = these belong together. Use `<Mark type=…>`.
 - Colours via Tailwind tokens from `layout.css`: `bg-page bg-card border-line text-ink text-ink-2 text-muted text-faint bg-field bg-highlight text-accent bg-todo`.
-  Cards: `idp-card` (+ `idp-list` for divided rows). Inputs: `idp-input`, labels `idp-label`, hints `idp-hint`. Headline greetings/titles: `idp-script` (Caveat).
+  Cards: `keytag-card` (+ `keytag-list` for divided rows). Inputs: `keytag-input`, labels `keytag-label`, hints `keytag-hint`. Headline greetings/titles: `keytag-script` (Caveat).
 - Copy: friendly, plain, short; never name internals to non-admins. Errors to non-admins show a reference code.
 - Every state-changing action writes `audit()`; publish bus events so SSE clients refresh (`depends('live:<event>')` in loads).
 - Sensitive admin actions: check `needsSudo(event)`; return `fail(403, { sudo: true })` so the UI shows the passkey "Quick check" modal.

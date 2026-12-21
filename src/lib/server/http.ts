@@ -11,13 +11,13 @@ import { metricsText, observeRequest } from './metrics.ts';
 import { handoffRaw, graceRedirect } from './migration/handoff.ts';
 
 export const INTERNAL = {
-	ip: 'x-idp-client-ip',
-	interaction: 'x-idp-interaction',
-	interactionError: 'x-idp-interaction-error',
-	untrusted: 'x-idp-untrusted-forward',
+	ip: 'x-keytag-client-ip',
+	interaction: 'x-keytag-interaction',
+	interactionError: 'x-keytag-interaction-error',
+	untrusted: 'x-keytag-untrusted-forward',
 	/** The configured origin this request was made to; adapter-node reads these (server/index.js). */
-	proto: 'x-idp-proto',
-	host: 'x-idp-host'
+	proto: 'x-keytag-proto',
+	host: 'x-keytag-host'
 };
 
 export interface InteractionResultEntry {
@@ -193,7 +193,7 @@ export async function handleRaw(
 		res.end(await metricsText(rt));
 		return true;
 	}
-	// Forward auth first: proxies call it on whatever idp address they were given, and a
+	// Forward auth first: proxies call it on whatever keytag address they were given, and a
 	// domain move must not turn their checks into redirects.
 	if (path === '/verify' || path.startsWith('/verify/')) {
 		if (!addr.viaProxy) noteUntrusted(rt, req, addr, 'A forward-auth check (/verify)');
@@ -219,7 +219,7 @@ export async function handleRaw(
 	if (!o) return false;
 	if (isOidcPath(path)) {
 		if (path === '/oidc/logout/confirm' && req.method === 'POST') {
-			// RP-initiated logout also ends the idp session (and tells the other apps), but only
+			// RP-initiated logout also ends the keytag session (and tells the other apps), but only
 			// once oidc-provider has finished with its own session: it needs the logout state
 			// stored there, and it notifies the apps in it itself.
 			const uid = await oidcSessionUid(o.provider, req);
@@ -289,7 +289,7 @@ async function oidcSessionUid(
 	provider: NonNullable<ReturnType<typeof oidc>>['provider'],
 	req: IncomingMessage
 ): Promise<string | null> {
-	const m = /(?:^|;\s*)_idp_oidc_session=([^;]+)/.exec(req.headers.cookie ?? '');
+	const m = /(?:^|;\s*)_keytag_oidc_session=([^;]+)/.exec(req.headers.cookie ?? '');
 	if (!m) return null;
 	try {
 		return (await provider.Session.find(decodeURIComponent(m[1])))?.uid ?? null;
@@ -299,7 +299,7 @@ async function oidcSessionUid(
 }
 
 async function endOwnSession(rt: Runtime, req: IncomingMessage, oidcSession: string | null) {
-	const m = /(?:^|;\s*)(?:__Host-)?idp_session=([^;]+)/.exec(req.headers.cookie ?? '');
+	const m = /(?:^|;\s*)(?:__Host-)?keytag_session=([^;]+)/.exec(req.headers.cookie ?? '');
 	if (!m) return;
 	const { sha256 } = await import('./crypto.ts');
 	const { revokeSession } = await import('./auth/sessions.ts');

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
-import { ID, PASSWORD, idp, signInWithPassword } from './helpers';
+import { ID, PASSWORD, keytag, signInWithPassword } from './helpers';
 
 const BASE = 'dc=test,dc=example';
 const STACK = path.resolve(import.meta.dirname, '..');
@@ -22,7 +22,7 @@ function ldap(tool: string, ...args: string[]): { code: number; out: string } {
 				tool,
 				'-x',
 				'-H',
-				'ldap://idp:3890',
+				'ldap://keytag:3890',
 				...args
 			],
 			{ cwd: STACK, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }
@@ -35,7 +35,7 @@ function ldap(tool: string, ...args: string[]): { code: number; out: string } {
 }
 
 test('LDAP: the service account sees the people and groups its client may see', async () => {
-	const shown = idp('secret', 'show', 'jellyfin');
+	const shown = keytag('secret', 'show', 'jellyfin');
 	const dn = /bind_dn\s+(\S+)/.exec(shown)![1];
 	const pw = /password\s+(\S+)/.exec(shown)![1];
 	expect(dn).toBe(`uid=jellyfin,ou=service,${BASE}`);

@@ -11,7 +11,7 @@ export const GET: RequestHandler = async (event) => {
 	return new Response(activityCsv(lines), {
 		headers: {
 			'content-type': 'text/csv; charset=utf-8',
-			'content-disposition': `attachment; filename="idp-activity-${day}.csv"`,
+			'content-disposition': `attachment; filename="keytag-activity-${day}.csv"`,
 			'cache-control': 'no-store'
 		}
 	});

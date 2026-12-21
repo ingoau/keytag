@@ -26,7 +26,7 @@ afterAll(() => new Promise<void>((r) => server.close(() => r())));
 
 function rtWith(pathname: string): Runtime {
 	const rt = testRt({
-		'idp.yaml': `
+		'keytag.yaml': `
 version: 1
 groups:
   admins: { permissions: [admin] }

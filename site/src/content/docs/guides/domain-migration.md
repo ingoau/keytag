@@ -1,9 +1,9 @@
 ---
 title: Moving to a new domain
-description: Change idp's address without stranding passkeys or breaking apps.
+description: Change keytag's address without stranding passkeys or breaking apps.
 ---
 
-Passkeys are bound to a domain, and apps are bound to idp's issuer URL, so moving idp to a new address is
+Passkeys are bound to a domain, and apps are bound to keytag's issuer URL, so moving keytag to a new address is
 a **hard cutover for apps and a guided migration for passkeys**.
 
 :::tip[Maybe you don't need this]
@@ -14,7 +14,7 @@ need the new issuer.
 
 ## 1. Prepare
 
-Point the new hostname at idp in your proxy, then set `next_url`:
+Point the new hostname at keytag in your proxy, then set `next_url`:
 
 ```yaml
 server:

@@ -65,7 +65,7 @@
 	<!-- svelte-ignore a11y_autofocus -->
 	<input
 		{name}
-		class="idp-input text-center font-mono text-xl tracking-[0.5em]"
+		class="keytag-input text-center font-mono text-xl tracking-[0.5em]"
 		inputmode="numeric"
 		autocomplete="one-time-code"
 		maxlength="6"
@@ -82,7 +82,7 @@
 	<PinInput.Cell
 		{cell}
 		class="relative flex aspect-square max-w-12 min-w-0 flex-1 items-center justify-center rounded-[12px] border bg-card text-xl font-semibold transition-all {cell.isActive
-			? 'border-[var(--idp-focus)] ring-3 ring-ring/35'
+			? 'border-[var(--keytag-focus)] ring-3 ring-ring/35'
 			: invalid
 				? 'border-danger'
 				: 'border-line'}"

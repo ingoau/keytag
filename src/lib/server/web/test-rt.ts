@@ -18,7 +18,7 @@ export function testRt(files: Record<string, string> = { 'groups.yaml': ADMINS }
 	return {
 		db,
 		config,
-		keys: loadKeys('/nonexistent', { IDP_MASTER_KEY: MASTER }),
+		keys: loadKeys('/nonexistent', { KEYTAG_MASTER_KEY: MASTER }),
 		bus: new Bus(),
 		log,
 		hooks: { onConfig: [], stop: [] },

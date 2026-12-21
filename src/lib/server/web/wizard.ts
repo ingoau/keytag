@@ -1,5 +1,5 @@
 // First-run wizard: bootstrap-token checks, the wizard cookie, and the one-time write of
-// config.d/idp.yaml. The wizard runs before any admin exists; once the admin has a
+// config.d/keytag.yaml. The wizard runs before any admin exists; once the admin has a
 // passkey it carries on with their normal session.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,14 +8,14 @@ import type { Runtime } from '../runtime.ts';
 import { sha256, safeEqual, signToken, verifyToken } from '../crypto.ts';
 import { adminUsers } from '../services/directory.ts';
 
-export const WIZARD_COOKIE = 'idp_wizard';
+export const WIZARD_COOKIE = 'keytag_wizard';
 
 export interface WizardClaim {
 	/** The raw bootstrap token, so the wizard can move to the public URL and keep going. */
 	t: string;
 	/** Started without server.url, so it asks the config questions. */
 	full: boolean;
-	/** We wrote config.d/idp.yaml. */
+	/** We wrote config.d/keytag.yaml. */
 	wrote?: boolean;
 	/** The admin account being set up. */
 	uid?: string;
@@ -176,17 +176,17 @@ export function validateWelcome(raw: { name?: unknown; url?: unknown; hue?: unkn
 	return { input: { name, url, hue: Math.round(hue) } };
 }
 
-/** The one time idp writes config by itself: an empty, writable config.d. */
+/** The one time keytag writes config by itself: an empty, writable config.d. */
 export async function writeWelcome(
 	rt: Runtime,
 	i: WelcomeInput
 ): Promise<{ ok: boolean; problems: string[] }> {
-	const abs = path.join(rt.configs.dir, 'idp.yaml');
+	const abs = path.join(rt.configs.dir, 'keytag.yaml');
 	fs.mkdirSync(path.dirname(abs), { recursive: true });
-	const tmp = path.join(path.dirname(abs), `.idp.yaml.${process.pid}.tmp`);
+	const tmp = path.join(path.dirname(abs), `.keytag.yaml.${process.pid}.tmp`);
 	fs.writeFileSync(tmp, welcomeYaml(i));
 	fs.renameSync(tmp, abs);
-	const st = await rt.configs.reload(['idp.yaml']);
+	const st = await rt.configs.reload(['keytag.yaml']);
 	return {
 		ok: st.ok,
 		problems: st.problems.filter((p) => p.severity === 'error').map((p) => p.message)
@@ -211,16 +211,16 @@ export function clientKeyFor(name: string): string {
 const CALLBACKS: Record<string, (u: string) => string[]> = {
 	immich: (u) => [`${u}/auth/login`, `${u}/user-settings`, 'app.immich:///oauth-callback'],
 	grafana: (u) => [`${u}/login/generic_oauth`],
-	jellyfin: (u) => [`${u}/sso/OID/redirect/idp`],
+	jellyfin: (u) => [`${u}/sso/OID/redirect/keytag`],
 	nextcloud: (u) => [`${u}/apps/user_oidc/code`],
-	gitea: (u) => [`${u}/user/oauth2/idp/callback`],
-	forgejo: (u) => [`${u}/user/oauth2/idp/callback`],
+	gitea: (u) => [`${u}/user/oauth2/keytag/callback`],
+	forgejo: (u) => [`${u}/user/oauth2/keytag/callback`],
 	outline: (u) => [`${u}/auth/oidc.callback`],
 	portainer: (u) => [`${u}/`],
 	audiobookshelf: (u) => [`${u}/auth/openid/callback`, `${u}/auth/openid/mobile-redirect`],
 	mealie: (u) => [`${u}/login`],
-	paperless: (u) => [`${u}/accounts/oidc/idp/login/callback/`],
-	'paperless-ngx': (u) => [`${u}/accounts/oidc/idp/login/callback/`],
+	paperless: (u) => [`${u}/accounts/oidc/keytag/login/callback/`],
+	'paperless-ngx': (u) => [`${u}/accounts/oidc/keytag/login/callback/`],
 	proxmox: (u) => [`${u}`],
 	vaultwarden: (u) => [`${u}/identity/connect/oidc-signin`]
 };

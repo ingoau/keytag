@@ -119,7 +119,7 @@ function zodProblems(file: LoadedFile, err: z.ZodError): Problem[] {
 				value === undefined
 					? 'Every file starts with `version: 1`'
 					: Number.isInteger(v) && v > CURRENT_VERSION
-						? `version ${v} is newer than this idp understands (${CURRENT_VERSION}); upgrade idp`
+						? `version ${v} is newer than this keytag understands (${CURRENT_VERSION}); upgrade keytag`
 						: `version must be ${CURRENT_VERSION}`;
 			hint = value === undefined ? 'Add `version: 1` as the first line' : undefined;
 		} else if (iss.code === 'invalid_value' && 'values' in iss) {
@@ -171,7 +171,7 @@ export function parseFile(
 				line: 1,
 				path: 'version',
 				message: `${rel} is written for version ${v}; read as version ${m.to}`,
-				hint: 'Run `idp config migrate` to update the file',
+				hint: 'Run `keytag config migrate` to update the file',
 				severity: 'warning'
 			});
 		} else if (m?.error)

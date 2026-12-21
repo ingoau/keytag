@@ -7,9 +7,9 @@ import http from 'node:http';
 import Database from 'better-sqlite3';
 import os from 'node:os';
 import path from 'node:path';
-import { gotoOk, idpWith, virtualAuthenticator, stopServer } from './helpers';
+import { gotoOk, keytagWith, virtualAuthenticator, stopServer } from './helpers';
 
-const PORT = Number(process.env.IDP_E2E_MIGRATION_PORT ?? 5193);
+const PORT = Number(process.env.KEYTAG_E2E_MIGRATION_PORT ?? 5193);
 const OLD = `http://old.localhost:${PORT}`;
 const NEW = `http://new.localhost:${PORT}`;
 
@@ -17,7 +17,7 @@ let dir: string;
 let server: ChildProcess | undefined;
 let env: Record<string, string>;
 
-const idpYaml = (server: string) => `version: 1
+const keytagYaml = (server: string) => `version: 1
 server:
 ${server}
 groups:
@@ -50,7 +50,7 @@ function get(host: string, p: string): Promise<{ status: number; location?: stri
 }
 
 function passkeyRps(username: string): string[] {
-	const db = new Database(path.join(env.IDP_DATA_DIR, 'idp.db'), { readonly: true });
+	const db = new Database(path.join(env.KEYTAG_DATA_DIR, 'keytag.db'), { readonly: true });
 	try {
 		return (
 			db
@@ -69,21 +69,24 @@ test.describe.configure({ mode: 'serial', retries: 1 });
 
 test.beforeAll(async () => {
 	test.setTimeout(120_000);
-	dir = fs.mkdtempSync(path.join(os.tmpdir(), 'idp-e2e-migration-'));
+	dir = fs.mkdtempSync(path.join(os.tmpdir(), 'keytag-e2e-migration-'));
 	const config = path.join(dir, 'config.d');
 	const data = path.join(dir, 'data');
 	fs.mkdirSync(config);
-	fs.writeFileSync(path.join(config, 'idp.yaml'), idpYaml(`  url: ${OLD}\n  next_url: ${NEW}`));
-	env = { IDP_CONFIG_DIR: config, IDP_DATA_DIR: data };
-	idpWith(env, 'validate');
+	fs.writeFileSync(
+		path.join(config, 'keytag.yaml'),
+		keytagYaml(`  url: ${OLD}\n  next_url: ${NEW}`)
+	);
+	env = { KEYTAG_CONFIG_DIR: config, KEYTAG_DATA_DIR: data };
+	keytagWith(env, 'validate');
 	// A person who can sign in: the bootstrap flow is tested elsewhere, so import one.
 	fs.writeFileSync(
 		path.join(dir, 'users.yml'),
 		'users:\n  robin:\n    displayname: Robin Hill\n    email: robin@example.com\n    password: "$argon2id$v=19$m=65536,t=3,p=4$c29tZXNhbHQ$c29tZWhhc2g"\n    groups: [admins]\n'
 	);
-	idpWith(env, 'import', 'authelia', path.join(dir, 'users.yml'));
+	keytagWith(env, 'import', 'authelia', path.join(dir, 'users.yml'));
 	server = spawn('npx', ['vite', 'dev', '--bypass-lock', '--port', String(PORT)], {
-		env: { ...process.env, ...env, IDP_DEV_URL: OLD },
+		env: { ...process.env, ...env, KEYTAG_DEV_URL: OLD },
 		stdio: [
 			'ignore',
 			fs.openSync(path.join(dir, 'server.log'), 'a'),
@@ -105,8 +108,8 @@ test('prepare: handoff from the old host, passkey on the new one; cutover: grace
 }) => {
 	test.setTimeout(120_000);
 	// Start in the prepare phase (a retry may find the cutover config).
-	const prepareYaml = idpYaml(`  url: ${OLD}\n  next_url: ${NEW}`);
-	const file = path.join(env.IDP_CONFIG_DIR, 'idp.yaml');
+	const prepareYaml = keytagYaml(`  url: ${OLD}\n  next_url: ${NEW}`);
+	const file = path.join(env.KEYTAG_CONFIG_DIR, 'keytag.yaml');
 	if (fs.readFileSync(file, 'utf8') !== prepareYaml) {
 		fs.writeFileSync(file, prepareYaml);
 		await waitFor(
@@ -117,7 +120,9 @@ test('prepare: handoff from the old host, passkey on the new one; cutover: grace
 	await virtualAuthenticator(context, page);
 
 	// On the old address: a setup link gives Robin a passkey there (and a session).
-	const link = /(https?:\/\/\S+\/setup\/\S+)/.exec(idpWith(env, 'admin', 'recover', 'robin'))![1];
+	const link = /(https?:\/\/\S+\/setup\/\S+)/.exec(
+		keytagWith(env, 'admin', 'recover', 'robin')
+	)![1];
 	expect(link.startsWith(OLD)).toBe(true);
 	await gotoOk(page, link);
 	await page.waitForLoadState('networkidle');
@@ -146,8 +151,8 @@ test('prepare: handoff from the old host, passkey on the new one; cutover: grace
 
 	// Cutover: the new address becomes the main one, the old one is a previous URL.
 	fs.writeFileSync(
-		path.join(env.IDP_CONFIG_DIR, 'idp.yaml'),
-		idpYaml(`  url: ${NEW}\n  previous_urls: [${OLD}]`)
+		path.join(env.KEYTAG_CONFIG_DIR, 'keytag.yaml'),
+		keytagYaml(`  url: ${NEW}\n  previous_urls: [${OLD}]`)
 	);
 	await waitFor(
 		async () => ((await get('old.localhost', '/apps')).location ?? '').startsWith(NEW),

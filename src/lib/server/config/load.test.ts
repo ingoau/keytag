@@ -137,7 +137,7 @@ describe('config resolver', () => {
 	it('errors when declared groups leave nobody admin', () => {
 		const { problems } = load({ 'a.yaml': 'version: 1\ngroups:\n  family: {}\n' });
 		expect(errors(problems).map((p) => p.message)).toContain(
-			'No group has the admin permission, so nobody could run idp'
+			'No group has the admin permission, so nobody could run keytag'
 		);
 	});
 

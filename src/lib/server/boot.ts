@@ -70,12 +70,12 @@ async function banner(rt: Runtime) {
 	const dim = (s: string) => (process.stdout.isTTY ? `\x1b[2m${s}\x1b[0m` : s);
 	const yellow = (s: string) => (process.stdout.isTTY ? `\x1b[33;1m${s}\x1b[0m` : s);
 	const keyNote = {
-		generated: `created ${rt.opts.dataDir}/master.key ${dim('(back up /data · or set IDP_MASTER_KEY_FILE)')}`,
+		generated: `created ${rt.opts.dataDir}/master.key ${dim('(back up /data · or set KEYTAG_MASTER_KEY_FILE)')}`,
 		data: `${rt.opts.dataDir}/master.key`,
-		env: 'from IDP_MASTER_KEY',
-		'file-env': `from ${process.env.IDP_MASTER_KEY_FILE}`
+		env: 'from KEYTAG_MASTER_KEY',
+		'file-env': `from ${process.env.KEYTAG_MASTER_KEY_FILE}`
 	}[rt.keys.origin];
-	out(`idp ${rt.version} starting`);
+	out(`keytag ${rt.version} starting`);
 	out(`${dim('·')} data dir      ${rt.opts.dataDir}`);
 	out(`${dim('·')} master key    ${keyNote}`);
 	out(
@@ -86,7 +86,7 @@ async function banner(rt: Runtime) {
 	const token = await ensureBootstrapToken(rt);
 	if (token) {
 		out();
-		out(`  ${yellow('No admin yet. Open this link to set up idp:')}`);
+		out(`  ${yellow('No admin yet. Open this link to set up keytag:')}`);
 		out();
 		out(`  ${c.url}/setup?token=${token}`);
 		out();

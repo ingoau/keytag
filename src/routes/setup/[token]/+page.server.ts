@@ -15,7 +15,7 @@ import { recoveryStatus, useRecoveryCode, verifyUserTotp } from '#lib/server/aut
 import { reserve, failReserved, succeed, formatWait } from '#lib/server/auth/ratelimit.ts';
 import type { FactorUse } from '#lib/server/auth/levels.ts';
 
-const SECOND_COOKIE = 'idp_reset2';
+const SECOND_COOKIE = 'keytag_reset2';
 
 /**
  * A reset email never removes MFA: when the account has a TOTP, passkey or security key, a

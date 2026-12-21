@@ -321,7 +321,7 @@ export async function deleteUser(rt: Runtime, userId: string, actor: Actor) {
 	// Checked up front so a refusal changes nothing.
 	const { isLastAdmin, userGroups } = await import('./directory.ts');
 	if (await isLastAdmin(rt, userId))
-		throw new DirectoryError(`${u.name} is the last admin, so nobody could run idp`);
+		throw new DirectoryError(`${u.name} is the last admin, so nobody could run keytag`);
 	const groups = await userGroups(rt, userId);
 	await revokeAllSessions(rt, userId, 'deleted');
 	const { revokeAllGrants } = await import('../oidc/backchannel.ts');

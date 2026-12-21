@@ -63,7 +63,7 @@
 			<Button size="sm" onclick={() => print()}>Print</Button>
 		</div>
 		<label class="no-print mt-5 flex items-center gap-2.5 text-sm text-ink-2">
-			<input type="checkbox" bind:checked={saved} class="size-4 accent-[var(--idp-ink)]" />
+			<input type="checkbox" bind:checked={saved} class="size-4 accent-[var(--keytag-ink)]" />
 			I’ve put these somewhere safe, like a password manager
 		</label>
 		<Button
@@ -102,6 +102,8 @@
 				{data.existing.total ? 'Make new codes' : 'Make my codes'}
 			</Button>
 		</form>
-		<p class="mt-4 text-center text-sm"><button class="idp-link" onclick={done}>Cancel</button></p>
+		<p class="mt-4 text-center text-sm">
+			<button class="keytag-link" onclick={done}>Cancel</button>
+		</p>
 	</SetupShell>
 {/if}

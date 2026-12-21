@@ -79,7 +79,7 @@
 				a misconfigured app, or someone trying to grab a sign-in, so we won’t offer a one-click fix.
 			{/if}
 		{/snippet}
-		<div class="idp-card idp-list text-[0.85rem]">
+		<div class="keytag-card keytag-list text-[0.85rem]">
 			<div class="px-4 py-3">
 				<div class="text-xs text-muted">{app.name} asked to return to</div>
 				<div class="mt-0.5 font-mono text-[0.8rem] break-all">
@@ -118,12 +118,12 @@
 				<p class="mt-3 text-sm text-ink-2">Config is read-only here, so run this on the server:</p>
 				<div class="mt-3"><CopyField value={data.cli} size="sm" /></div>
 				<Divider label="or edit the file" />
-				<div class="idp-card relative">
+				<div class="keytag-card relative">
 					<pre
 						class="overflow-x-auto px-4 py-3 font-mono text-[0.75rem] leading-relaxed">{data.snippet}</pre>
 					<button
 						type="button"
-						class="idp-link absolute top-2 right-3 text-xs"
+						class="keytag-link absolute top-2 right-3 text-xs"
 						onclick={() => copy(data.snippet)}
 					>
 						Copy
@@ -139,7 +139,7 @@
 			<Button href="/" variant="primary" size="lg" block class="mt-5">Back to your apps</Button>
 		{/if}
 		{#snippet footer()}
-			<a class="idp-link" href={data.activity}>View in Activity</a> · <code>{data.ref}</code> ·
+			<a class="keytag-link" href={data.activity}>View in Activity</a> · <code>{data.ref}</code> ·
 			{#if page.data.me}<SignedInAs
 					username={page.data.me.username}
 					admin={page.data.me.admin}

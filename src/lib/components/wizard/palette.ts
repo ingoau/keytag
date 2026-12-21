@@ -41,16 +41,16 @@ export function palette(hue: number) {
 export function previewHue(hue: number) {
 	const p = palette(hue);
 	const v = (o: typeof p.light) =>
-		`--idp-highlight:${o.highlight};--idp-accent:${o.accent};--idp-ring:${o.ring};--idp-tint:${o.tint};`;
-	let el = document.getElementById('idp-wizard-hue') as HTMLStyleElement | null;
+		`--keytag-highlight:${o.highlight};--keytag-accent:${o.accent};--keytag-ring:${o.ring};--keytag-tint:${o.tint};`;
+	let el = document.getElementById('keytag-wizard-hue') as HTMLStyleElement | null;
 	if (!el) {
 		el = document.createElement('style');
-		el.id = 'idp-wizard-hue';
+		el.id = 'keytag-wizard-hue';
 		document.head.appendChild(el);
 	}
 	el.textContent = `:root{${v(p.light)}}@media (prefers-color-scheme: dark){:root{${v(p.dark)}}}`;
 }
 
 export function clearPreview() {
-	document.getElementById('idp-wizard-hue')?.remove();
+	document.getElementById('keytag-wizard-hue')?.remove();
 }

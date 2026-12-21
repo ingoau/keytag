@@ -7,10 +7,10 @@ import { fileURLToPath } from 'node:url';
 // GitHub Pages serves a project site from /<repo>/. Override with SITE_URL / SITE_BASE
 // (e.g. SITE_BASE=/ for a custom domain).
 const site = process.env.SITE_URL ?? 'https://ingoau.github.io';
-const base = (process.env.SITE_BASE ?? '/idp').replace(/\/$/, '') || '/';
-const repo = 'https://github.com/ingoau/idp';
+const base = (process.env.SITE_BASE ?? '/keytag').replace(/\/$/, '') || '/';
+const repo = 'https://github.com/ingoau/keytag';
 
-/** Markdown links written as "/guides/ldap/" get the base path, so pages work under /idp/. */
+/** Markdown links written as "/guides/ldap/" get the base path, so pages work under /keytag/. */
 function remarkBaseLinks() {
 	const prefix = base === '/' ? '' : base;
 	const walk = (node) => {
@@ -44,10 +44,10 @@ export default defineConfig({
 					exclude: ({ file, link }) => file.endsWith('/docs/index.mdx') && link.startsWith('/getting-started/')
 				})
 			],
-			title: 'idp',
+			title: 'keytag',
 			description:
 				'A self-hosted identity provider for homelabs and small communities: config as code, people in a passkey-first UI.',
-			logo: { src: './src/assets/logo.svg', replacesTitle: false },
+			logo: { light: './src/assets/logo.svg', dark: './src/assets/logo-dark.svg', replacesTitle: false },
 			favicon: '/favicon.svg',
 			social: [{ icon: 'github', label: 'GitHub', href: repo }],
 			editLink: { baseUrl: `${repo}/edit/main/site/` },
@@ -69,17 +69,17 @@ export default defineConfig({
 				themes: ['github-light', 'github-dark'],
 				styleOverrides: {
 					borderRadius: '12px',
-					borderColor: 'var(--idp-border)',
-					codeFontFamily: 'var(--idp-mono)',
-					uiFontFamily: 'var(--idp-font)',
-					codeBackground: 'var(--idp-card)',
+					borderColor: 'var(--keytag-border)',
+					codeFontFamily: 'var(--keytag-mono)',
+					uiFontFamily: 'var(--keytag-font)',
+					codeBackground: 'var(--keytag-card)',
 					frames: {
-						editorTabBarBackground: 'var(--idp-field)',
-						editorActiveTabBackground: 'var(--idp-card)',
+						editorTabBarBackground: 'var(--keytag-field)',
+						editorActiveTabBackground: 'var(--keytag-card)',
 						editorActiveTabIndicatorTopColor: 'transparent',
-						editorActiveTabIndicatorBottomColor: 'var(--idp-highlight)',
-						terminalTitlebarBackground: 'var(--idp-field)',
-						terminalBackground: 'var(--idp-card)',
+						editorActiveTabIndicatorBottomColor: 'var(--keytag-highlight)',
+						terminalTitlebarBackground: 'var(--keytag-field)',
+						terminalBackground: 'var(--keytag-card)',
 						frameBoxShadowCssValue: 'none'
 					}
 				}

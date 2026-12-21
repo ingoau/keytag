@@ -9,7 +9,7 @@ integration (for example [hass-oidc-auth](https://github.com/christiaangoossens/
 with HACS). The integration's own documentation is authoritative; the snippets below are an example.
 :::
 
-## idp
+## keytag
 
 ```yaml title="config.d/apps.yaml"
 clients:
@@ -31,8 +31,8 @@ auth_oidc:
 ```
 
 Check the integration's documentation for the exact callback path, how it maps groups to Home Assistant
-admins, and how the companion apps sign in. Home Assistant must be able to reach idp's public address
-from its container ([hairpin DNS](/reference/troubleshooting/#apps-cant-reach-idp-hairpin-dns)).
+admins, and how the companion apps sign in. Home Assistant must be able to reach keytag's public address
+from its container ([hairpin DNS](/reference/troubleshooting/#apps-cant-reach-keytag-hairpin-dns)).
 
 ## Why not forward auth?
 

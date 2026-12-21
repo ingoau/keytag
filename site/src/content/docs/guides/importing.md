@@ -3,9 +3,9 @@ title: Importing people
 description: Bring people, emails and group memberships over from Authelia, LLDAP or authentik.
 ---
 
-`idp import` copies people, their emails and group memberships from another identity provider. Password
+`keytag import` copies people, their emails and group memberships from another identity provider. Password
 hashes and passkeys are **not** imported: every imported person gets a setup link to create a passkey (or
-password) in idp.
+password) in keytag.
 
 Always start with `--dry-run`.
 
@@ -14,8 +14,8 @@ Always start with `--dry-run`.
 From Authelia's file backend (`users_database.yml`), mounted into the container:
 
 ```sh
-docker exec idp idp import authelia /config/users_database.yml --dry-run
-docker exec idp idp import authelia /config/users_database.yml --csv /data/setup-links.csv
+docker exec keytag keytag import authelia /config/users_database.yml --dry-run
+docker exec keytag keytag import authelia /config/users_database.yml --csv /data/setup-links.csv
 ```
 
 ## LLDAP
@@ -23,7 +23,7 @@ docker exec idp idp import authelia /config/users_database.yml --csv /data/setup
 Over LLDAP's GraphQL API:
 
 ```sh
-docker exec -e LLDAP_PASSWORD=… idp idp import lldap --url http://lldap:17170 --user admin --dry-run
+docker exec -e LLDAP_PASSWORD=… keytag keytag import lldap --url http://lldap:17170 --user admin --dry-run
 ```
 
 ## authentik
@@ -31,7 +31,7 @@ docker exec -e LLDAP_PASSWORD=… idp idp import lldap --url http://lldap:17170 
 Over authentik's REST API, with an API token (**Directory → Tokens**):
 
 ```sh
-docker exec -e AUTHENTIK_TOKEN=… idp idp import authentik --url https://auth.home.example --dry-run
+docker exec -e AUTHENTIK_TOKEN=… keytag keytag import authentik --url https://auth.home.example --dry-run
 ```
 
 ## Options

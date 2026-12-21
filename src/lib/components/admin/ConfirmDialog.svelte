@@ -40,11 +40,11 @@
 
 <AlertDialog.Root bind:open>
 	<AlertDialog.Portal>
-		<AlertDialog.Overlay class="idp-overlay fixed inset-0 z-40 bg-black/25" />
+		<AlertDialog.Overlay class="keytag-overlay fixed inset-0 z-40 bg-black/25" />
 		<AlertDialog.Content
 			bind:ref={content}
 			onOpenAutoFocus={focusFirst}
-			class="idp-dialog fixed top-1/2 left-1/2 z-50 w-[min(440px,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-[20px] border border-line bg-card p-6 shadow-2xl"
+			class="keytag-dialog fixed top-1/2 left-1/2 z-50 w-[min(440px,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-[20px] border border-line bg-card p-6 shadow-2xl"
 		>
 			<AlertDialog.Title class="text-lg font-bold">{title}</AlertDialog.Title>
 			{#if body}<AlertDialog.Description class="mt-1.5 text-sm leading-relaxed text-ink-2">

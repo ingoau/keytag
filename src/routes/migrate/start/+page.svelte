@@ -52,7 +52,7 @@
 				Sign in with a passkey
 			</Button>
 			{#if message}<p class="text-sm text-danger" role="alert">{message}</p>{/if}
-			<p class="idp-hint">Lost your passkey? Ask whoever runs this for a setup link.</p>
+			<p class="keytag-hint">Lost your passkey? Ask whoever runs this for a setup link.</p>
 		</div>
 	</AuthShell>
 {:else}

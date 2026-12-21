@@ -34,12 +34,12 @@
 	} = $props();
 
 	const VAR: Record<MarkKind, string> = {
-		highlight: '--idp-highlight',
-		underline: '--idp-todo',
-		box: '--idp-ink-2',
-		circle: '--idp-accent',
-		strike: '--idp-muted',
-		bracket: '--idp-muted'
+		highlight: '--keytag-highlight',
+		underline: '--keytag-todo',
+		box: '--keytag-ink-2',
+		circle: '--keytag-accent',
+		strike: '--keytag-muted',
+		bracket: '--keytag-muted'
 	};
 
 	const mark = $derived(

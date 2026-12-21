@@ -6,7 +6,7 @@ description: When people are asked to share their details with an app, and how t
 import { Image } from 'astro:assets';
 import consent from '@screenshots/06-consent.png';
 
-The first time someone opens an app, idp shows what the app will receive (name, email, groups,
+The first time someone opens an app, keytag shows what the app will receive (name, email, groups,
 attributes) and asks them to continue.
 
 <Image src={consent} alt="The consent screen: what an app will receive." />
@@ -14,7 +14,7 @@ attributes) and asks them to continue.
 - Consent is **on by default** and configured per client with `consent: false` for apps you run for
   yourself or your household.
 - It's remembered per person per app until the requested scopes or released attributes change. When a
-  config change makes an app receive something new, `idp plan` flags it and people are asked again.
+  config change makes an app receive something new, `keytag plan` flags it and people are asked again.
 - People can see and revoke the apps they've allowed under **Security**.
 
 ```yaml

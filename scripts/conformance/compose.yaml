@@ -1,11 +1,11 @@
-# OpenID Foundation conformance suite + a TLS front for an idp running on the host.
+# OpenID Foundation conformance suite + a TLS front for a keytag running on the host.
 # Used by ./run.sh; see docs/conformance.md.
-name: idp-conformance
+name: keytag-conformance
 x-labels: &labels
-  labels: { owner: idp-conformance }
+  labels: { owner: keytag-conformance }
 networks:
   default:
-    labels: { owner: idp-conformance }
+    labels: { owner: keytag-conformance }
 services:
   mongodb:
     image: mongo:6.0.13
@@ -27,21 +27,21 @@ services:
   nginx:
     image: registry.gitlab.com/openid/conformance-suite/nginx:${SUITE_TAG:-latest}
     <<: *labels
-    # The host-side idp sends back-channel logout tokens here (localhost.emobix.co.uk is 127.0.0.1).
+    # The host-side keytag sends back-channel logout tokens here (localhost.emobix.co.uk is 127.0.0.1).
     ports: ['127.0.0.1:8443:8443']
     networks:
       default:
         aliases: [localhost.emobix.co.uk]
     depends_on: [server]
-  # https://idp.conf.test -> the idp dev server on the host (Caddy's internal CA; the suite
+  # https://keytag.conf.test -> the keytag dev server on the host (Caddy's internal CA; the suite
   # doesn't verify certificates).
-  idp-tls:
+  keytag-tls:
     image: caddy:2-alpine
     <<: *labels
     extra_hosts: ['host.docker.internal:host-gateway']
     environment:
-      IDP_UPSTREAM: ${IDP_UPSTREAM:-host.docker.internal:5190}
+      KEYTAG_UPSTREAM: ${KEYTAG_UPSTREAM:-host.docker.internal:5190}
     volumes: ['./Caddyfile:/etc/caddy/Caddyfile:ro']
     networks:
       default:
-        aliases: [idp.conf.test]
+        aliases: [keytag.conf.test]

@@ -1,8 +1,8 @@
 {
-	"alias": "idp",
-	"description": "idp (scripts/conformance)",
+	"alias": "keytag",
+	"description": "keytag (scripts/conformance)",
 	"server": {
-		"discoveryUrl": "https://idp.conf.test/.well-known/openid-configuration"
+		"discoveryUrl": "https://keytag.conf.test/.well-known/openid-configuration"
 	},
 	"client": {
 		"client_id": "conformance-1",
@@ -18,12 +18,12 @@
 	},
 	"browser": [
 		{
-			"match": "https://idp.conf.test/oidc/auth*",
+			"match": "https://keytag.conf.test/oidc/auth*",
 			"tasks": [
 				{
 					"task": "Username",
 					"optional": true,
-					"match": "https://idp.conf.test/interaction*",
+					"match": "https://keytag.conf.test/interaction*",
 					"commands": [
 						["text", "id", "login", "{USER}", "optional"],
 						[
@@ -37,7 +37,7 @@
 				{
 					"task": "Password",
 					"optional": true,
-					"match": "https://idp.conf.test/interaction*",
+					"match": "https://keytag.conf.test/interaction*",
 					"commands": [
 						["text", "id", "password", "{PASSWORD}", "optional"],
 						[
@@ -51,7 +51,7 @@
 				{
 					"task": "Consent",
 					"optional": true,
-					"match": "https://idp.conf.test/interaction*",
+					"match": "https://keytag.conf.test/interaction*",
 					"commands": [
 						[
 							"click",
@@ -69,12 +69,12 @@
 			]
 		},
 		{
-			"match": "https://idp.conf.test/oidc/logout*",
+			"match": "https://keytag.conf.test/oidc/logout*",
 			"tasks": [
 				{
 					"task": "Confirm sign-out",
 					"optional": true,
-					"match": "https://idp.conf.test/oidc/logout*",
+					"match": "https://keytag.conf.test/oidc/logout*",
 					"commands": [["click", "id", "logout-yes", "optional"]]
 				},
 				{
@@ -88,12 +88,12 @@
 		"oidcc-prompt-login": {
 			"browser": [
 				{
-					"match": "https://idp.conf.test/oidc/auth*",
+					"match": "https://keytag.conf.test/oidc/auth*",
 					"tasks": [
 						{
 							"task": "Username",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								["wait", "xpath", "//*", 10, "Sign", "update-image-placeholder-optional"],
 								["text", "id", "login", "{USER}", "optional"],
@@ -108,7 +108,7 @@
 						{
 							"task": "Password",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								["text", "id", "password", "{PASSWORD}", "optional"],
 								[
@@ -122,7 +122,7 @@
 						{
 							"task": "Consent",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								[
 									"click",
@@ -140,12 +140,12 @@
 					]
 				},
 				{
-					"match": "https://idp.conf.test/oidc/logout*",
+					"match": "https://keytag.conf.test/oidc/logout*",
 					"tasks": [
 						{
 							"task": "Confirm sign-out",
 							"optional": true,
-							"match": "https://idp.conf.test/oidc/logout*",
+							"match": "https://keytag.conf.test/oidc/logout*",
 							"commands": [["click", "id", "logout-yes", "optional"]]
 						},
 						{
@@ -159,12 +159,12 @@
 		"oidcc-max-age-1": {
 			"browser": [
 				{
-					"match": "https://idp.conf.test/oidc/auth*",
+					"match": "https://keytag.conf.test/oidc/auth*",
 					"tasks": [
 						{
 							"task": "Username",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								["wait", "xpath", "//*", 10, "Sign", "update-image-placeholder-optional"],
 								["text", "id", "login", "{USER}", "optional"],
@@ -179,7 +179,7 @@
 						{
 							"task": "Password",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								["text", "id", "password", "{PASSWORD}", "optional"],
 								[
@@ -193,7 +193,7 @@
 						{
 							"task": "Consent",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								[
 									"click",
@@ -211,12 +211,12 @@
 					]
 				},
 				{
-					"match": "https://idp.conf.test/oidc/logout*",
+					"match": "https://keytag.conf.test/oidc/logout*",
 					"tasks": [
 						{
 							"task": "Confirm sign-out",
 							"optional": true,
-							"match": "https://idp.conf.test/oidc/logout*",
+							"match": "https://keytag.conf.test/oidc/logout*",
 							"commands": [["click", "id", "logout-yes", "optional"]]
 						},
 						{
@@ -231,11 +231,11 @@
 			"browser": [
 				{
 					"comment": "expect an error page shown to the user",
-					"match": "https://idp.conf.test/oidc/auth*",
+					"match": "https://keytag.conf.test/oidc/auth*",
 					"tasks": [
 						{
 							"task": "Expect error page",
-							"match": "https://idp.conf.test/error*",
+							"match": "https://keytag.conf.test/error*",
 							"commands": [
 								["wait", "xpath", "//*", 10, "Something went wrong", "update-image-placeholder"]
 							]
@@ -243,12 +243,12 @@
 					]
 				},
 				{
-					"match": "https://idp.conf.test/oidc/logout*",
+					"match": "https://keytag.conf.test/oidc/logout*",
 					"tasks": [
 						{
 							"task": "Confirm sign-out",
 							"optional": true,
-							"match": "https://idp.conf.test/oidc/logout*",
+							"match": "https://keytag.conf.test/oidc/logout*",
 							"commands": [["click", "id", "logout-yes", "optional"]]
 						},
 						{
@@ -263,11 +263,11 @@
 			"browser": [
 				{
 					"comment": "expect an error page shown to the user",
-					"match": "https://idp.conf.test/oidc/auth*",
+					"match": "https://keytag.conf.test/oidc/auth*",
 					"tasks": [
 						{
 							"task": "Expect error page",
-							"match": "https://idp.conf.test/error*",
+							"match": "https://keytag.conf.test/error*",
 							"commands": [
 								["wait", "xpath", "//*", 10, "Something went wrong", "update-image-placeholder"]
 							]
@@ -275,12 +275,12 @@
 					]
 				},
 				{
-					"match": "https://idp.conf.test/oidc/logout*",
+					"match": "https://keytag.conf.test/oidc/logout*",
 					"tasks": [
 						{
 							"task": "Confirm sign-out",
 							"optional": true,
-							"match": "https://idp.conf.test/oidc/logout*",
+							"match": "https://keytag.conf.test/oidc/logout*",
 							"commands": [["click", "id", "logout-yes", "optional"]]
 						},
 						{
@@ -294,12 +294,12 @@
 		"oidcc-rp-initiated-logout-bad-post-logout-redirect-uri": {
 			"browser": [
 				{
-					"match": "https://idp.conf.test/oidc/auth*",
+					"match": "https://keytag.conf.test/oidc/auth*",
 					"tasks": [
 						{
 							"task": "Username",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								["text", "id", "login", "{USER}", "optional"],
 								[
@@ -313,7 +313,7 @@
 						{
 							"task": "Password",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								["text", "id", "password", "{PASSWORD}", "optional"],
 								[
@@ -327,7 +327,7 @@
 						{
 							"task": "Consent",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								[
 									"click",
@@ -346,11 +346,11 @@
 				},
 				{
 					"comment": "expect a page shown to the user",
-					"match": "https://idp.conf.test/oidc/logout*",
+					"match": "https://keytag.conf.test/oidc/logout*",
 					"tasks": [
 						{
 							"task": "Expect page",
-							"match": "https://idp.conf.test/error*",
+							"match": "https://keytag.conf.test/error*",
 							"commands": [
 								["wait", "xpath", "//*", 10, "Something went wrong", "update-image-placeholder"]
 							]
@@ -362,12 +362,12 @@
 		"oidcc-rp-initiated-logout-query-added-to-post-logout-redirect-uri": {
 			"browser": [
 				{
-					"match": "https://idp.conf.test/oidc/auth*",
+					"match": "https://keytag.conf.test/oidc/auth*",
 					"tasks": [
 						{
 							"task": "Username",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								["text", "id", "login", "{USER}", "optional"],
 								[
@@ -381,7 +381,7 @@
 						{
 							"task": "Password",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								["text", "id", "password", "{PASSWORD}", "optional"],
 								[
@@ -395,7 +395,7 @@
 						{
 							"task": "Consent",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								[
 									"click",
@@ -414,11 +414,11 @@
 				},
 				{
 					"comment": "expect a page shown to the user",
-					"match": "https://idp.conf.test/oidc/logout*",
+					"match": "https://keytag.conf.test/oidc/logout*",
 					"tasks": [
 						{
 							"task": "Expect page",
-							"match": "https://idp.conf.test/error*",
+							"match": "https://keytag.conf.test/error*",
 							"commands": [
 								["wait", "xpath", "//*", 10, "Something went wrong", "update-image-placeholder"]
 							]
@@ -430,12 +430,12 @@
 		"oidcc-rp-initiated-logout-modified-id-token-hint": {
 			"browser": [
 				{
-					"match": "https://idp.conf.test/oidc/auth*",
+					"match": "https://keytag.conf.test/oidc/auth*",
 					"tasks": [
 						{
 							"task": "Username",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								["text", "id", "login", "{USER}", "optional"],
 								[
@@ -449,7 +449,7 @@
 						{
 							"task": "Password",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								["text", "id", "password", "{PASSWORD}", "optional"],
 								[
@@ -463,7 +463,7 @@
 						{
 							"task": "Consent",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								[
 									"click",
@@ -482,11 +482,11 @@
 				},
 				{
 					"comment": "expect a page shown to the user",
-					"match": "https://idp.conf.test/oidc/logout*",
+					"match": "https://keytag.conf.test/oidc/logout*",
 					"tasks": [
 						{
 							"task": "Expect page",
-							"match": "https://idp.conf.test/error*",
+							"match": "https://keytag.conf.test/error*",
 							"commands": [
 								["wait", "xpath", "//*", 10, "Something went wrong", "update-image-placeholder"]
 							]
@@ -498,12 +498,12 @@
 		"oidcc-rp-initiated-logout-bad-id-token-hint": {
 			"browser": [
 				{
-					"match": "https://idp.conf.test/oidc/auth*",
+					"match": "https://keytag.conf.test/oidc/auth*",
 					"tasks": [
 						{
 							"task": "Username",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								["text", "id", "login", "{USER}", "optional"],
 								[
@@ -517,7 +517,7 @@
 						{
 							"task": "Password",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								["text", "id", "password", "{PASSWORD}", "optional"],
 								[
@@ -531,7 +531,7 @@
 						{
 							"task": "Consent",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								[
 									"click",
@@ -550,11 +550,11 @@
 				},
 				{
 					"comment": "expect a page shown to the user",
-					"match": "https://idp.conf.test/oidc/logout*",
+					"match": "https://keytag.conf.test/oidc/logout*",
 					"tasks": [
 						{
 							"task": "Expect page",
-							"match": "https://idp.conf.test/error*",
+							"match": "https://keytag.conf.test/error*",
 							"commands": [
 								["wait", "xpath", "//*", 10, "Something went wrong", "update-image-placeholder"]
 							]
@@ -566,12 +566,12 @@
 		"oidcc-rp-initiated-logout-no-id-token-hint": {
 			"browser": [
 				{
-					"match": "https://idp.conf.test/oidc/auth*",
+					"match": "https://keytag.conf.test/oidc/auth*",
 					"tasks": [
 						{
 							"task": "Username",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								["text", "id", "login", "{USER}", "optional"],
 								[
@@ -585,7 +585,7 @@
 						{
 							"task": "Password",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								["text", "id", "password", "{PASSWORD}", "optional"],
 								[
@@ -599,7 +599,7 @@
 						{
 							"task": "Consent",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								[
 									"click",
@@ -618,11 +618,11 @@
 				},
 				{
 					"comment": "expect a page shown to the user",
-					"match": "https://idp.conf.test/oidc/logout*",
+					"match": "https://keytag.conf.test/oidc/logout*",
 					"tasks": [
 						{
 							"task": "Expect page",
-							"match": "https://idp.conf.test/oidc/logout*",
+							"match": "https://keytag.conf.test/oidc/logout*",
 							"commands": [["wait", "xpath", "//*", 10, "Sign out of", "update-image-placeholder"]]
 						}
 					]
@@ -632,12 +632,12 @@
 		"oidcc-rp-initiated-logout-no-params": {
 			"browser": [
 				{
-					"match": "https://idp.conf.test/oidc/auth*",
+					"match": "https://keytag.conf.test/oidc/auth*",
 					"tasks": [
 						{
 							"task": "Username",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								["text", "id", "login", "{USER}", "optional"],
 								[
@@ -651,7 +651,7 @@
 						{
 							"task": "Password",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								["text", "id", "password", "{PASSWORD}", "optional"],
 								[
@@ -665,7 +665,7 @@
 						{
 							"task": "Consent",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								[
 									"click",
@@ -684,17 +684,17 @@
 				},
 				{
 					"comment": "expect a page shown to the user",
-					"match": "https://idp.conf.test/oidc/logout*",
+					"match": "https://keytag.conf.test/oidc/logout*",
 					"tasks": [
 						{
 							"task": "Confirm sign-out",
 							"optional": true,
-							"match": "https://idp.conf.test/oidc/logout*",
+							"match": "https://keytag.conf.test/oidc/logout*",
 							"commands": [["click", "id", "logout-yes", "optional"]]
 						},
 						{
 							"task": "Expect page",
-							"match": "https://idp.conf.test/signed-out*",
+							"match": "https://keytag.conf.test/signed-out*",
 							"commands": [["wait", "xpath", "//*", 10, "signed out", "update-image-placeholder"]]
 						}
 					]
@@ -704,12 +704,12 @@
 		"oidcc-rp-initiated-logout-no-post-logout-redirect-uri": {
 			"browser": [
 				{
-					"match": "https://idp.conf.test/oidc/auth*",
+					"match": "https://keytag.conf.test/oidc/auth*",
 					"tasks": [
 						{
 							"task": "Username",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								["text", "id", "login", "{USER}", "optional"],
 								[
@@ -723,7 +723,7 @@
 						{
 							"task": "Password",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								["text", "id", "password", "{PASSWORD}", "optional"],
 								[
@@ -737,7 +737,7 @@
 						{
 							"task": "Consent",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								[
 									"click",
@@ -756,17 +756,17 @@
 				},
 				{
 					"comment": "expect a page shown to the user",
-					"match": "https://idp.conf.test/oidc/logout*",
+					"match": "https://keytag.conf.test/oidc/logout*",
 					"tasks": [
 						{
 							"task": "Confirm sign-out",
 							"optional": true,
-							"match": "https://idp.conf.test/oidc/logout*",
+							"match": "https://keytag.conf.test/oidc/logout*",
 							"commands": [["click", "id", "logout-yes", "optional"]]
 						},
 						{
 							"task": "Expect page",
-							"match": "https://idp.conf.test/signed-out*",
+							"match": "https://keytag.conf.test/signed-out*",
 							"commands": [["wait", "xpath", "//*", 10, "signed out", "update-image-placeholder"]]
 						}
 					]
@@ -776,12 +776,12 @@
 		"oidcc-rp-initiated-logout-only-state": {
 			"browser": [
 				{
-					"match": "https://idp.conf.test/oidc/auth*",
+					"match": "https://keytag.conf.test/oidc/auth*",
 					"tasks": [
 						{
 							"task": "Username",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								["text", "id", "login", "{USER}", "optional"],
 								[
@@ -795,7 +795,7 @@
 						{
 							"task": "Password",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								["text", "id", "password", "{PASSWORD}", "optional"],
 								[
@@ -809,7 +809,7 @@
 						{
 							"task": "Consent",
 							"optional": true,
-							"match": "https://idp.conf.test/interaction*",
+							"match": "https://keytag.conf.test/interaction*",
 							"commands": [
 								[
 									"click",
@@ -828,17 +828,17 @@
 				},
 				{
 					"comment": "expect a page shown to the user",
-					"match": "https://idp.conf.test/oidc/logout*",
+					"match": "https://keytag.conf.test/oidc/logout*",
 					"tasks": [
 						{
 							"task": "Confirm sign-out",
 							"optional": true,
-							"match": "https://idp.conf.test/oidc/logout*",
+							"match": "https://keytag.conf.test/oidc/logout*",
 							"commands": [["click", "id", "logout-yes", "optional"]]
 						},
 						{
 							"task": "Expect page",
-							"match": "https://idp.conf.test/signed-out*",
+							"match": "https://keytag.conf.test/signed-out*",
 							"commands": [["wait", "xpath", "//*", 10, "signed out", "update-image-placeholder"]]
 						}
 					]

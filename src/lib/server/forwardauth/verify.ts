@@ -12,7 +12,7 @@ import { check as rlCheck, fail as rlFail, succeed as rlSucceed } from '../auth/
 import { verifies } from '../metrics.ts';
 import { upstreamStale } from '../upstreams/service.ts';
 
-export const FA_COOKIE = 'idp_fa';
+export const FA_COOKIE = 'keytag_fa';
 const FA_TTL = 12 * 3600e3;
 
 interface CachedSession {
@@ -95,7 +95,7 @@ export function faToken(rt: Runtime, sessionId: string): string {
 interface FaHandoff {
 	token: string;
 	rd: string;
-	/** idp's host under the target's domain, where /fa/set runs. */
+	/** keytag's host under the target's domain, where /fa/set runs. */
 	base: string;
 	/** sha256 of the nonce cookie set in the browser that finished signing in. */
 	nonce: string;
@@ -108,15 +108,15 @@ interface FaHandoff {
 
 const HANDOFF_TTL = 120_000;
 /** Nonce cookies binding a handoff to the browser (host-only, path /fa). */
-export const FA_NONCE = 'idp_fa_n';
-export const FA_NONCE2 = 'idp_fa_n2';
+export const FA_NONCE = 'keytag_fa_n';
+export const FA_NONCE2 = 'keytag_fa_n2';
 
 function handoffs(rt: Runtime) {
 	return rt.feature('fa.handoffs', () => new Map<string, FaHandoff>());
 }
 
 /**
- * A single-use, short-lived code that lets idp's host under another domain set the
+ * A single-use, short-lived code that lets keytag's host under another domain set the
  * forward-auth cookie there. The cookie value never travels in a URL, and the code is bound
  * to the browser that finished signing in: that browser gets a nonce cookie now, and /fa/set
  * only completes when it can prove it has it (directly when it's the same host, otherwise by
@@ -588,7 +588,7 @@ export async function handleVerify(
 			res.end();
 			return;
 		}
-		if (location) h['x-idp-redirect'] = location;
+		if (location) h['x-keytag-redirect'] = location;
 		res.writeHead(d.status, h);
 		res.end(d.allow ? '' : (d.reason ?? 'denied'));
 	};
@@ -667,7 +667,7 @@ export async function handleVerify(
 	return send({ allow: true, status: 200, headers: identityHeaders(rule, s), userId: s.userId });
 }
 
-/** The idp host that can set cookies for the domain of `host`. */
+/** The keytag host that can set cookies for the domain of `host`. */
 export function faStartBase(rt: Runtime, host: string): string {
 	const d = rt.config.forwardAuth.domains.find(
 		(x) => host === x.domain || host.endsWith('.' + x.domain)

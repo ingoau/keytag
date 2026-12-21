@@ -8,7 +8,7 @@ type Events = {
 };
 const events = async () => (await http(`${BCL}/events`)).json() as Events;
 
-test('signing out of idp sends a back-channel logout token to the app', async ({ page }) => {
+test('signing out of keytag sends a back-channel logout token to the app', async ({ page }) => {
 	await page.goto(`${BCL}/login`);
 	await signInWithPassword(page, 'lee');
 	await expect(page.getByRole('heading', { name: 'Signed in as lee' })).toBeVisible();

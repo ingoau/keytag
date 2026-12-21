@@ -67,7 +67,7 @@ export const load: PageServerLoad = async (event) => {
 		clientUrl: cl.url ?? null,
 		writable: rt.config.writable,
 		fixed: cl.redirectUris.includes(uri),
-		cli: `idp client add-redirect ${cl.key} ${uri}`,
+		cli: `keytag client add-redirect ${cl.key} ${uri}`,
 		snippet: redirectSnippet(cl.key, [...cl.redirectUris, uri]),
 		activity: `/admin/activity?q=${ref}`
 	};

@@ -43,8 +43,8 @@
 </a>
 <h1 class="mt-1 text-[2rem] font-bold tracking-tight md:text-[2.1rem]">Emails</h1>
 <p class="mt-1 text-sm text-muted">
-	Mail is queued and sent in the background. If the mail server doesn’t answer, idp tries again with
-	growing gaps for up to 24 hours. Codes and links that expire first are dropped. Messages with
+	Mail is queued and sent in the background. If the mail server doesn’t answer, keytag tries again
+	with growing gaps for up to 24 hours. Codes and links that expire first are dropped. Messages with
 	codes or links are never shown here, and are deleted once sent.
 </p>
 
@@ -71,7 +71,7 @@
 			</a>
 		{/each}
 	</div>
-	<div class="idp-card idp-list mt-4 overflow-hidden">
+	<div class="keytag-card keytag-list mt-4 overflow-hidden">
 		{#each data.emails as m (m.id)}
 			<div class="flex items-start gap-3 px-4 py-3.5 md:items-center md:px-5">
 				<span class="w-14 shrink-0 pt-0.5 text-xs text-muted md:w-16 md:pt-0">

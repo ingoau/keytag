@@ -1,4 +1,4 @@
-// `idp config migrate`: rewrite config files written for an older schema version, in place.
+// `keytag config migrate`: rewrite config files written for an older schema version, in place.
 import fs from 'node:fs';
 import { listConfigFiles } from '../lib/server/config/load.ts';
 import {

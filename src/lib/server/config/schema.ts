@@ -109,7 +109,8 @@ const brandingSchema = z
 		radius: z.string().optional(),
 		spacing: z.string().optional(),
 		font: z.string().optional(),
-		css: z.string().optional()
+		css: z.string().optional(),
+		powered_by: z.boolean().optional()
 	})
 	.strict();
 

@@ -1,5 +1,5 @@
 // The main host vouches for a forward-auth handoff: only the browser that finished signing in
-// (it holds the nonce cookie set then) can send /fa/set on another domain's idp host onwards.
+// (it holds the nonce cookie set then) can send /fa/set on another domain's keytag host onwards.
 import { error, redirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { FA_NONCE, confirmFaHandoff } from '#lib/server/forwardauth/verify.ts';

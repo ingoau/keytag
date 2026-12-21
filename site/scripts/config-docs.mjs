@@ -6,14 +6,14 @@
 /** One section per top-level key, in the order they appear on the page. */
 export const sections = {
 	version: {
-		intro: 'Every file in `config.d` starts with `version: 1`. Older versions are migrated in memory with a warning; `idp config migrate` rewrites the files.'
+		intro: 'Every file in `config.d` starts with `version: 1`. Older versions are migrated in memory with a warning; `keytag config migrate` rewrites the files.'
 	},
 	server: {
-		intro: 'Where idp is reachable and which proxies it trusts. `server.url` is the OIDC issuer and the base of every link idp sends.',
+		intro: 'Where keytag is reachable and which proxies it trusts. `server.url` is the OIDC issuer and the base of every link keytag sends.',
 		example: `server:\n  url: https://id.home.example\n  trusted_proxies: [private] # proxy on the same Docker network`
 	},
 	config: {
-		intro: 'How idp treats your config files.',
+		intro: 'How keytag treats your config files.',
 		example: `config:\n  writable: true   # let the admin UI edit config.d`
 	},
 	auth: {
@@ -44,6 +44,10 @@ export const sections = {
 		intro: 'Apps that sign in with OpenID Connect (or LDAP, with `type: ldap`). The map key is the client ID; the secret is derived from the master key, so nothing is stored. See [Any OIDC app](/guides/apps/oidc/).',
 		example: `clients:\n  immich:\n    url: https://photos.home.example\n    redirect_uris: [https://photos.home.example/auth/login, app.immich:///oauth-callback]\n    allowed_groups: [family]\n    level: basic\n    attributes: [quota_gb]`
 	},
+	bookmarks: {
+		intro: "Launcher tiles that only link somewhere: a status page, a wiki, the router's admin page. keytag doesn't sign anyone in to these pages and doesn't protect them; `allowed_groups` only decides who sees the tile. Bookmarks never raise the level anyone needs.",
+		example: `bookmarks:\n  wiki:\n    name: Family wiki\n    url: https://wiki.home.example\n    category: Home\n  router:\n    url: http://192.168.1.1\n    icon: openwrt\n    allowed_groups: [admins]`
+	},
 	groups: {
 		intro: 'Groups and what they allow. Who is in them is state in the database, managed in the UI. See [People, groups & permissions](/concepts/people-and-groups/).',
 		example: `groups:\n  admins: { permissions: [admin], hidden: true }\n  organisers:\n    permissions:\n      - manage_members: [members, organisers]\n      - invite: [members]\n      - edit_attributes: { attributes: [jellyfin_admin], users_in: [members] }\n  members:\n    requestable_by: ["*"]\n    leavable: true`
@@ -66,11 +70,11 @@ export const sections = {
 	},
 	smtp: {
 		intro: 'Outgoing email. Optional: without it, every flow works with links shown in the UI. See [Email](/guides/email/).',
-		example: `smtp:\n  host: smtp.example.com\n  port: 587\n  username: idp@home.example\n  password: { file: /run/secrets/smtp }\n  from: idp@home.example`
+		example: `smtp:\n  host: smtp.example.com\n  port: 587\n  username: keytag@home.example\n  password: { file: /run/secrets/smtp }\n  from: keytag@home.example`
 	},
 	webhooks: {
 		intro: 'HTTP callbacks for events, HMAC-signed and retried. See [Webhooks](/guides/webhooks/).',
-		example: `webhooks:\n  alerts:\n    url: https://ntfy.home.example/idp\n    events: [user.created, group.join_requested, factor.added]`
+		example: `webhooks:\n  alerts:\n    url: https://ntfy.home.example/keytag\n    events: [user.created, group.join_requested, factor.added]`
 	},
 	ops: {
 		intro: 'Operational switches.',
@@ -84,7 +88,7 @@ export const options = {
 	$schema: { d: 'Optional. Lets editors that read `$schema` keys find the JSON Schema; the `# yaml-language-server:` comment does the same for VS Code.' },
 	version: { d: 'Config format version. Must be `1`.' },
 
-	'server.url': { d: 'Public HTTPS address of idp, without a trailing slash. Used as the OIDC issuer, the passkey origin and in every link. `localhost` is allowed for development.', def: 'none (required outside development)' },
+	'server.url': { d: 'Public HTTPS address of keytag, without a trailing slash. Used as the OIDC issuer, the passkey origin and in every link. `localhost` is allowed for development.', def: 'none (required outside development)' },
 	'server.next_url': { d: 'During a [domain move](/guides/domain-migration/): the new address. It is live, but `url` is still the issuer, and people are asked to add a passkey for the new host.' },
 	'server.previous_urls': { d: 'After a domain move: old addresses that only serve passkey handoffs and redirects.' },
 	'server.listen': { d: 'Reserved. The listen address comes from the `HOST` and `PORT` [environment variables](/reference/environment/).' },
@@ -115,16 +119,17 @@ export const options = {
 	'sessions.idle': { d: 'A session ends after this long without use.', def: '`14d`' },
 	'sessions.absolute': { d: 'A session ends this long after sign-in, however active.', def: '`90d`' },
 
-	'branding.name': { d: 'Name shown in the sidebar, sign-in pages and emails (max 80 characters).', def: '`idp`' },
+	'branding.name': { d: 'Name shown in the sidebar, sign-in pages and emails (max 80 characters).', def: '`keytag`' },
 	'branding.logo': { d: 'Logo image URL.' },
 	'branding.hue': { d: 'Brand hue, 0–360. A palette is generated from it in OKLCH, with contrast checked for light and dark mode.', def: '`85` (warm yellow)' },
 	'branding.color': { d: 'A hex colour instead of `hue`; its hue is extracted.' },
 	'branding.radius': { d: 'Corner radius token (CSS length), e.g. `10px`.', def: '`14px`' },
 	'branding.spacing': { d: 'Spacing scale token (CSS value).' },
+	'branding.powered_by': { d: 'Show the keytag logo on sign-in and onboarding pages: in the header while `name` is unset, otherwise as a small "Powered by keytag" line at the bottom. Set `false` to hide it.', def: '`true`' },
 	'branding.font': { d: 'Font family to use instead of Lexend. Must be available without external requests.' },
-	'branding.css': { d: 'Custom CSS, applied after the built-in styles. Target stable class names and `--idp-*` variables. The strict CSP blocks external `url()` and `@import`.' },
+	'branding.css': { d: 'Custom CSS, applied after the built-in styles. Target stable class names and `--keytag-*` variables. The strict CSP blocks external `url()` and `@import`.' },
 
-	'portal.categories': { d: 'Order of app categories in the launcher. Apps pick one with `category`; apps without one go into a trailing "Other".' },
+	'portal.categories': { d: 'Order of app categories in the launcher. Apps and [bookmarks](#bookmarks) pick one with `category`; those without one go into a trailing "Other".' },
 
 	'accounts.self_delete': { d: 'Let people delete their own account from Profile, after a `strong` check.', def: '`false`' },
 	'accounts.email_editable': { d: 'Let people change their own email address (the new one is verified).', def: '`true`' },
@@ -136,14 +141,14 @@ export const options = {
 	'clients.<id>.description': { d: 'Short description shown to people.' },
 	'clients.<id>.client_id': { d: 'Use a different client ID than the key, e.g. to keep the ID from a previous identity provider.', def: 'the key' },
 	'clients.<id>.previous_ids': { d: 'Old client IDs that keep working during a change.' },
-	'clients.<id>.renamed_from': { d: 'Old keys this client was renamed from, oldest first. Consents move over, the old keys keep working as client IDs (unless `client_id` is set) and the secret stays the same; `idp plan` shows a rename instead of a delete and an add.' },
+	'clients.<id>.renamed_from': { d: 'Old keys this client was renamed from, oldest first. Consents move over, the old keys keep working as client IDs (unless `client_id` is set) and the secret stays the same; `keytag plan` shows a rename instead of a delete and an add.' },
 	'clients.<id>.url': { d: 'The app\'s address. Used for the launcher, logout redirects and the "Allow this address" fix for redirect mismatches.' },
 	'clients.<id>.redirect_uris': { d: 'Exact redirect URIs the app may use. `javascript:` and `data:` are rejected.' },
 	'clients.<id>.post_logout_redirect_uris': { d: 'Where the app may send people after logout.', def: '`[url]`' },
-	'clients.<id>.backchannel_logout_uri': { d: 'Back-channel logout endpoint of the app. idp calls it on sign-out, when someone is disabled or deleted, loses access, or a session is revoked.' },
+	'clients.<id>.backchannel_logout_uri': { d: 'Back-channel logout endpoint of the app. keytag calls it on sign-out, when someone is disabled or deleted, loses access, or a session is revoked.' },
 	'clients.<id>.public': { d: 'A public client (single-page or mobile app) with no secret; PKCE (S256) is required.', def: '`true` when `token_auth_method: none`' },
 	'clients.<id>.secret': { d: 'Use an external secret instead of the derived one: `{ file: … }`, `{ env: … }` or `{ hash: … }`. The UI then shows "managed externally".' },
-	'clients.<id>.secret_prefix': { d: 'Prefix the derived secret with `idp_` (helps secret scanners).', def: '`false`' },
+	'clients.<id>.secret_prefix': { d: 'Prefix the derived secret with `keytag_` (helps secret scanners).', def: '`false`' },
 	'clients.<id>.token_auth_method': { d: 'How the app authenticates at the token endpoint.', def: '`client_secret_basic`' },
 	'clients.<id>.scopes': { d: 'Scopes the app may request.', def: '`[openid, profile, email, groups]`' },
 	'clients.<id>.claims': { d: 'Extra claims to include.' },
@@ -152,7 +157,7 @@ export const options = {
 	'clients.<id>.level': { d: 'Security level the app needs. Apps can ask for more with `acr_values`, never less.', def: '`auth.default_level`' },
 	'clients.<id>.max_age': { d: 'How recent the sign-in must be for this app; older sessions are asked to verify again.' },
 	'clients.<id>.consent': { d: 'Show a consent screen the first time someone opens the app (and when the requested scopes change).', def: '`true`' },
-	'clients.<id>.attributes': { d: 'Attributes released to the app as claims. `["*"]` releases all; `idp plan` flags newly released ones.', def: 'none' },
+	'clients.<id>.attributes': { d: 'Attributes released to the app as claims. `["*"]` releases all; `keytag plan` flags newly released ones.', def: 'none' },
 	'clients.<id>.app_passwords': { d: 'Allow people to create app passwords for this client.', def: '`true` for `type: ldap`, else `false`' },
 	'clients.<id>.allow_app_passwords_above_basic': { d: 'Accept app passwords even though the client\'s level is above `basic`.', def: '`false`' },
 	'clients.<id>.icon': { d: 'Launcher icon: a [selfh.st icons](https://selfh.st/icons/) reference name such as `home-assistant`.', def: 'the key' },
@@ -160,6 +165,15 @@ export const options = {
 	'clients.<id>.category': { d: 'Launcher category, one of `portal.categories`.' },
 	'clients.<id>.launch_url': { d: 'Where the launcher tile goes.', def: '`url`' },
 	'clients.<id>.hidden': { d: 'Hide the app from the launcher (it still works).', def: '`false`' },
+	'bookmarks.<id>': { d: 'The key names the bookmark: lowercase letters, digits, `-` and `_`.' },
+	'bookmarks.<id>.url': { d: '**Required.** Where the tile goes. Only `http://` and `https://` links.' },
+	'bookmarks.<id>.name': { d: 'Display name in the launcher and admin.', def: 'key in title case' },
+	'bookmarks.<id>.description': { d: "Short description, shown on the bookmark's admin page." },
+	'bookmarks.<id>.allowed_groups': { d: 'Who sees the tile. `["*"]` means anyone with an account. Anyone with the link can still open the page.', def: '`["*"]`' },
+	'bookmarks.<id>.icon': { d: 'Launcher icon: a [selfh.st icons](https://selfh.st/icons/) reference name.', def: 'the key' },
+	'bookmarks.<id>.icon_url': { d: 'Any image URL as the icon instead (fetched and cached by the server).' },
+	'bookmarks.<id>.category': { d: 'Launcher category, one of `portal.categories`.' },
+	'bookmarks.<id>.hidden': { d: 'Hide the tile from the launcher.', def: '`false`' },
 	'clients.<id>.service_account': { d: 'For `type: ldap`: the app\'s LDAP service account. Its bind DN is `uid=<id>,ou=service,<base_dn>` and its password is derived (shown in the admin UI).' },
 	'clients.<id>.service_account.can_see.groups': { d: 'Groups (and their members) the service account can see. `["*"]` for all. Once `service_account` is set, leaving this out means it sees no groups; without `service_account`, LDAP lookups use the client\'s `allowed_groups`.', def: 'none (`[]`)' },
 	'clients.<id>.service_account.can_see.attributes': { d: 'Attributes the service account can read. Once `service_account` is set, leaving this out means none; without `service_account`, the client\'s `attributes`.', def: 'none (`[]`)' },
@@ -211,7 +225,7 @@ export const options = {
 
 	'forward_auth.domains[]': { d: 'Parent domains that receive the forward-auth cookie. Apps must sit under one of them.', def: 'the parent domain of `server.url`' },
 	'forward_auth.domains[].domain': { d: 'Cookie domain, e.g. `home.example`.' },
-	'forward_auth.domains[].host': { d: 'Hostname idp answers on under that domain (needed for domains other than idp\'s own).', def: 'host of `server.url`' },
+	'forward_auth.domains[].host': { d: 'Hostname keytag answers on under that domain (needed for domains other than keytag\'s own).', def: 'host of `server.url`' },
 	'forward_auth.rules[]': { d: 'One rule per protected host. With the list form, `forward_auth:` is this list.' },
 	'forward_auth.rules[].host': { d: 'Host this rule protects, e.g. `sonarr.home.example`. **Required.**' },
 	'forward_auth.rules[].name': { d: 'Display name.', def: 'first label of the host, title case' },

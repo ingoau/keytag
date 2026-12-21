@@ -1,20 +1,23 @@
 // Every email template against a real SMTP server (Mailpit), on a second dev instance with
 // its own config (dev config + smtp) and freshly seeded data.
-// Needs IDP_E2E_SMTP_PORT (Mailpit's SMTP port on 127.0.0.1) and IDP_E2E_MAILPIT_URL (its web/API URL);
+// Needs KEYTAG_E2E_SMTP_PORT (Mailpit's SMTP port on 127.0.0.1) and KEYTAG_E2E_MAILPIT_URL (its web/API URL);
 // skipped otherwise. CI runs Mailpit as a service.
 import { test, expect, type Page } from '@playwright/test';
 import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { gotoOk, idpWith, PASSWORD, virtualAuthenticator, stopServer } from './helpers';
+import { gotoOk, keytagWith, PASSWORD, virtualAuthenticator, stopServer } from './helpers';
 
-const SMTP_PORT = process.env.IDP_E2E_SMTP_PORT;
-const MAILPIT = process.env.IDP_E2E_MAILPIT_URL?.replace(/\/$/, '');
-const PORT = Number(process.env.IDP_E2E_EMAIL_PORT ?? 5194);
+const SMTP_PORT = process.env.KEYTAG_E2E_SMTP_PORT;
+const MAILPIT = process.env.KEYTAG_E2E_MAILPIT_URL?.replace(/\/$/, '');
+const PORT = Number(process.env.KEYTAG_E2E_EMAIL_PORT ?? 5194);
 const BASE = `http://localhost:${PORT}`;
 
-test.skip(!SMTP_PORT || !MAILPIT, 'set IDP_E2E_SMTP_PORT and IDP_E2E_MAILPIT_URL (Mailpit) to run');
+test.skip(
+	!SMTP_PORT || !MAILPIT,
+	'set KEYTAG_E2E_SMTP_PORT and KEYTAG_E2E_MAILPIT_URL (Mailpit) to run'
+);
 test.describe.configure({ mode: 'serial' });
 
 let dir: string;
@@ -68,27 +71,27 @@ async function typeCode(page: Page, value: string) {
 test.beforeAll(async () => {
 	test.setTimeout(120_000);
 	await fetch(`${MAILPIT}/api/v1/messages`, { method: 'DELETE' });
-	dir = fs.mkdtempSync(path.join(os.tmpdir(), 'idp-e2e-email-'));
+	dir = fs.mkdtempSync(path.join(os.tmpdir(), 'keytag-e2e-email-'));
 	const config = path.join(dir, 'config.d');
 	fs.cpSync('dev/config.d', config, { recursive: true });
 	fs.rmSync(path.join(config, 'ldap.yaml')); // the main dev server has the LDAP port
-	const main = path.join(config, 'idp.yaml');
+	const main = path.join(config, 'keytag.yaml');
 	fs.writeFileSync(
 		main,
 		fs.readFileSync(main, 'utf8').replace(/url: http:\/\/localhost:5173/, `url: ${BASE}`)
 	);
 	fs.writeFileSync(
 		path.join(config, 'smtp.yaml'),
-		`version: 1\nsmtp:\n  host: 127.0.0.1\n  port: ${SMTP_PORT}\n  from: Wolf Lab <idp@home.example>\n`
+		`version: 1\nsmtp:\n  host: 127.0.0.1\n  port: ${SMTP_PORT}\n  from: Wolf Lab <keytag@home.example>\n`
 	);
-	env = { IDP_CONFIG_DIR: config, IDP_DATA_DIR: path.join(dir, 'data') };
+	env = { KEYTAG_CONFIG_DIR: config, KEYTAG_DATA_DIR: path.join(dir, 'data') };
 	execFileSync('npx', ['tsx', 'scripts/seed.ts'], {
-		env: { ...process.env, ...env, IDP_DEV_URL: BASE },
+		env: { ...process.env, ...env, KEYTAG_DEV_URL: BASE },
 		stdio: 'ignore'
 	});
 	const log = fs.openSync(path.join(dir, 'server.log'), 'a');
 	server = spawn('npx', ['vite', 'dev', '--bypass-lock', '--port', String(PORT)], {
-		env: { ...process.env, ...env, IDP_DEV_URL: BASE },
+		env: { ...process.env, ...env, KEYTAG_DEV_URL: BASE },
 		stdio: ['ignore', log, log],
 		detached: true
 	});
@@ -176,7 +179,9 @@ test('sign-in code email, then verify-email, factor-added and join-request notic
 
 test('invite email from the admin UI', async ({ page, context }) => {
 	await virtualAuthenticator(context, page);
-	const setup = /(https?:\/\/\S+\/setup\/\S+)/.exec(idpWith(env, 'admin', 'recover', 'ingo'))![1];
+	const setup = /(https?:\/\/\S+\/setup\/\S+)/.exec(
+		keytagWith(env, 'admin', 'recover', 'ingo')
+	)![1];
 	await gotoOk(page, setup);
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('button', { name: /Create passkey/ }).click();

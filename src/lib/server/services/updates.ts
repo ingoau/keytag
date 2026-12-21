@@ -1,7 +1,7 @@
 // Update check against GitHub releases: no identifying data, can be turned off.
 import type { Runtime } from '../runtime.ts';
 
-const REPO = process.env.IDP_UPDATE_REPO ?? 'ingoau/idp';
+const REPO = process.env.KEYTAG_UPDATE_REPO ?? 'ingoau/keytag';
 
 export interface UpdateInfo {
 	latest: string | null;
@@ -17,7 +17,7 @@ export async function checkForUpdate(rt: Runtime) {
 	if (!rt.config.ops.updateCheck) return;
 	try {
 		const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
-			headers: { accept: 'application/vnd.github+json', 'user-agent': 'idp' },
+			headers: { accept: 'application/vnd.github+json', 'user-agent': 'keytag' },
 			signal: AbortSignal.timeout(5000)
 		});
 		if (!res.ok) return;

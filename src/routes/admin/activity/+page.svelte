@@ -96,7 +96,7 @@
 	const chip =
 		'inline-flex h-10 shrink-0 items-center gap-1.5 rounded-[12px] border border-line bg-card px-3.5 text-sm hover:border-faint data-[state=open]:border-faint';
 	const menu =
-		'idp-menu z-50 max-h-[320px] min-w-[200px] overflow-y-auto rounded-[14px] border border-line bg-card p-1.5 shadow-xl';
+		'keytag-menu z-50 max-h-[320px] min-w-[200px] overflow-y-auto rounded-[14px] border border-line bg-card p-1.5 shadow-xl';
 	const mitem =
 		'flex cursor-pointer items-center justify-between gap-3 rounded-[9px] px-2.5 py-2 text-sm data-highlighted:bg-field';
 </script>
@@ -132,7 +132,7 @@
 				} else if (e.key === 'Escape') input?.blur();
 			}}
 			type="search"
-			class="idp-input !h-10 !py-0 !pr-10 !pl-10"
+			class="keytag-input !h-10 !py-0 !pr-10 !pl-10"
 			placeholder="Search or paste a reference code"
 			aria-label="Search activity"
 		/>
@@ -203,7 +203,7 @@
 	Paste a reference code from an error page to jump to it. Kept for {data.retention}.
 </p>
 
-<div class="idp-card idp-list mt-4 overflow-hidden">
+<div class="keytag-card keytag-list mt-4 overflow-hidden">
 	{#each data.lines as l, i (l.id)}
 		{@const open = expanded.includes(l.id)}
 		<div data-row={i} class={focus === i ? 'bg-field/50' : ''}>

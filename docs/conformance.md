@@ -1,6 +1,6 @@
 # OpenID conformance
 
-idp is tested with the [OpenID Foundation conformance suite](https://gitlab.com/openid/conformance-suite)
+keytag is tested with the [OpenID Foundation conformance suite](https://gitlab.com/openid/conformance-suite)
 (the published `latest` images, October 2026) as an OpenID Provider with static clients,
 `client_secret_basic` (and `client_secret_post` for the test that needs it), `response_type=code`
 and discovery.
@@ -23,7 +23,7 @@ automatically; nothing needs fixing.
 
 ### Warnings (accepted)
 
-- **`oidcc-scope-profile` – `VerifyScopesReturnedInUserInfoClaims`.** `profile` releases what idp
+- **`oidcc-scope-profile` – `VerifyScopesReturnedInUserInfoClaims`.** `profile` releases what keytag
   knows: `name`, `preferred_username`, `nickname`, `picture` (when set) and `updated_at`. There is
   no `given_name`, `family_name`, `birthdate`, `locale` etc. to release.
 - **`oidcc-scope-email`, `oidcc-alternate-happy-flow` – `EnsureIdTokenDoesNotContainEmailForScopeEmail`.**
@@ -33,17 +33,17 @@ automatically; nothing needs fixing.
 
 ### Skipped (accepted)
 
-- **`oidcc-scope-address`, `oidcc-scope-phone`, `oidcc-scope-all`.** idp has no address or phone
+- **`oidcc-scope-address`, `oidcc-scope-phone`, `oidcc-scope-all`.** keytag has no address or phone
   data, so those scopes aren't offered.
 - **`oidcc-unsigned-request-object-supported-correctly-or-rejected-as-unsupported`.** Request
-  objects (`request` / `request_uri`) aren't supported; idp answers `request_not_supported`, which
+  objects (`request` / `request_uri`) aren't supported; keytag answers `request_not_supported`, which
   the Basic profile permits. `oidcc-ensure-request-object-with-redirect-uri` then shows the
   redirect-URI error page (a Review result).
 
 ## What the first runs found (fixed)
 
 - **`prompt=none` always failed** with `interaction_required`, because every request is sent through
-  our interaction. It's now decided without UI from the idp session (`oidc/silent.ts`): success
+  our interaction. It's now decided without UI from the keytag session (`oidc/silent.ts`): success
   when nothing needs asking, otherwise `login_required`, `consent_required` or
   `interaction_required` back to the app. This also fixed `oidcc-id-token-hint`.
 - **`prompt=login` / `max_age` for a password-only person** landed on "set up a passkey": the
@@ -53,9 +53,9 @@ automatically; nothing needs fixing.
 - **Claims requested with the `claims` parameter** (e.g. `userinfo.name` without the `profile` scope)
   weren't released.
 - **POST to the authorization endpoint** returned 404 (OIDC Core 3.1.2.1 requires it). Enabled
-  when the issuer is https; oidc-provider then needs its own session cookie `SameSite=None`. idp's
+  when the issuer is https; oidc-provider then needs its own session cookie `SameSite=None`. keytag's
   session cookie, which actually decides sign-ins, stays `Lax`.
-- **RP-initiated logout failed** with "could not find logout details": idp ended its own session
+- **RP-initiated logout failed** with "could not find logout details": keytag ended its own session
   (destroying oidc-provider's) before oidc-provider handled the confirmation. It now ends it
   afterwards and doesn't send a second logout token to apps oidc-provider already notified.
 - **Logout without `id_token_hint`** signed out silently; any site could link to it. It now asks
@@ -72,14 +72,14 @@ scripts/conformance/run.sh down
 
 What it does:
 
-1. Clones the suite into `/tmp/idp-conformance` (only for its Python runner) and starts the
+1. Clones the suite into `/tmp/keytag-conformance` (only for its Python runner) and starts the
    published suite images plus a Caddy container (`tls internal`) that serves
-   `https://idp.conf.test` inside the Docker network (`compose.yaml`, everything labelled
-   `owner=idp-conformance`).
-2. Starts a throwaway idp dev server on `172.17.0.1:5190` with `scripts/conformance/config.d`
+   `https://keytag.conf.test` inside the Docker network (`compose.yaml`, everything labelled
+   `owner=keytag-conformance`).
+2. Starts a throwaway keytag dev server on `172.17.0.1:5190` with `scripts/conformance/config.d`
    (four clients: `conformance-1`, `conformance-2`, `conformance-post`, and `conformance-bc` with a
    back-channel logout URI, used only by the back-channel plan) and a fresh data dir in
-   `/tmp/idp-conf`, seeded with one password user (`seed-user.ts`). File watching is off
+   `/tmp/keytag-conf`, seeded with one password user (`seed-user.ts`). File watching is off
    (`vite.config.ts`) so edits elsewhere don't reload it mid-run; restart it after changing code.
 3. Fills the client secrets into `suite-config.template.json` (the suite's scripted browser types
    the username and password into `/interaction/…`) and runs the plans with
@@ -87,6 +87,6 @@ What it does:
    warnings and skips above occur.
 
 Needs Docker, `uv`, the repo's `node_modules`, and free ports `127.0.0.1:8443` (the suite's
-hostname `localhost.emobix.co.uk` resolves to 127.0.0.1; the idp sends back-channel logout tokens
+hostname `localhost.emobix.co.uk` resolves to 127.0.0.1; the keytag sends back-channel logout tokens
 there) and `172.17.0.1:5190`. The suite's browser is HtmlUnit, which can't run SvelteKit's module
 scripts, so these runs also prove the sign-in pages work as plain HTML forms.

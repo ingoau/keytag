@@ -8,7 +8,7 @@ const [t, r, b, l] = mark.inset;
 const url = `url("data:image/svg+xml,${encodeURIComponent(markSvg(mark, '#000'))}")`;
 const css =
 	`nav.sidebar a[aria-current='page'] > span::before{content:'';position:absolute;` +
-	`inset:${-t}px ${-r}px ${-b}px ${-l}px;background:var(--idp-highlight);` +
+	`inset:${-t}px ${-r}px ${-b}px ${-l}px;background:var(--keytag-highlight);` +
 	`mask:${url} 0 0/100% 100% no-repeat;z-index:-1}`;
 ---
 

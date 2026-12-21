@@ -1,5 +1,5 @@
 // prompt=none: decide without showing anything. Every other authorization request goes
-// through our interaction, but a silent one must either succeed straight away from the idp
+// through our interaction, but a silent one must either succeed straight away from the keytag
 // session or come back to the app with login_required / consent_required /
 // interaction_required (OpenID Connect Core 3.1.2.6).
 import { interactionPolicy, type Configuration, type KoaContextWithOIDC } from 'oidc-provider';
@@ -85,7 +85,7 @@ async function evaluate(
 		actor: {
 			id: s.user.id,
 			name: s.user.name,
-			ip: ctx.get('x-idp-client-ip') || ctx.ip,
+			ip: ctx.get('x-keytag-client-ip') || ctx.ip,
 			userAgent: ctx.get('user-agent') || null,
 			via: 'sign-in'
 		},
@@ -102,11 +102,21 @@ export function silentPrompt(rt: Runtime, findAccount: FindAccount) {
 	const check = (want: Outcome) => async (ctx: KoaContextWithOIDC) =>
 		(await outcome(rt, ctx, findAccount)) === want ? Check.REQUEST_PROMPT : Check.NO_NEED_TO_PROMPT;
 	return new Prompt(
-		{ name: 'idp_silent', requestable: false },
-		new Check('idp_login', 'End-User authentication is required', 'login_required', check('login')),
-		new Check('idp_consent', 'End-User consent is required', 'consent_required', check('consent')),
+		{ name: 'keytag_silent', requestable: false },
 		new Check(
-			'idp_interaction',
+			'keytag_login',
+			'End-User authentication is required',
+			'login_required',
+			check('login')
+		),
+		new Check(
+			'keytag_consent',
+			'End-User consent is required',
+			'consent_required',
+			check('consent')
+		),
+		new Check(
+			'keytag_interaction',
 			'End-User interaction is required',
 			'interaction_required',
 			check('interaction')

@@ -68,7 +68,7 @@
 		</ContextMenu.Trigger>
 		<ContextMenu.Portal>
 			<ContextMenu.Content
-				class="idp-menu z-50 min-w-[190px] rounded-xl border border-line bg-card p-1 shadow-xl"
+				class="keytag-menu z-50 min-w-[190px] rounded-xl border border-line bg-card p-1 shadow-xl"
 			>
 				<ContextMenu.Item class={item} onSelect={onpin}>
 					{pinned ? `Unpin ${app.name}` : `Pin ${app.name}`}

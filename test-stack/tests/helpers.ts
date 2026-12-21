@@ -4,8 +4,8 @@ import path from 'node:path';
 import { expect, type BrowserContext, type Page } from '@playwright/test';
 
 export const PASSWORD = 'correct horse battery';
-export const ID = 'https://id.idp.localhost:18443';
-export const app = (name: string) => `https://${name}.idp.localhost:18443`;
+export const ID = 'https://id.keytag.localhost:18443';
+export const app = (name: string) => `https://${name}.keytag.localhost:18443`;
 const STACK = path.resolve(import.meta.dirname, '..');
 
 /** docker compose … in the test stack. */
@@ -16,8 +16,8 @@ export function dc(...args: string[]): string {
 		stdio: ['ignore', 'pipe', 'pipe']
 	});
 }
-/** The idp CLI inside the running container. */
-export const idp = (...args: string[]) => dc('exec', '-T', 'idp', 'idp', ...args);
+/** The keytag CLI inside the running container. */
+export const keytag = (...args: string[]) => dc('exec', '-T', 'keytag', 'keytag', ...args);
 
 /**
  * HTTPS to the stack from Node. Node doesn't resolve *.localhost on every host, so connect to
@@ -154,7 +154,7 @@ export async function virtualAuthenticator(context: BrowserContext, page: Page) 
 
 /** Setup link from the CLI → create a passkey; leaves the page signed in (strong). */
 export async function enrolPasskey(page: Page, context: BrowserContext, user: string) {
-	const link = /(https:\/\/\S+\/setup\/\S+)/.exec(idp('admin', 'recover', user))![1];
+	const link = /(https:\/\/\S+\/setup\/\S+)/.exec(keytag('admin', 'recover', user))![1];
 	await virtualAuthenticator(context, page);
 	await page.goto(link);
 	await page.waitForLoadState('networkidle');

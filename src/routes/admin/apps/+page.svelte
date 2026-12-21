@@ -22,7 +22,7 @@
 		allowed.includes('*') ? 'everyone' : allowed.join(', ') || 'nobody';
 	const href = (key: string) => `/admin/apps/${encodeURIComponent(key)}`;
 
-	const template = `clients:\n  my-app:\n    name: My App\n    url: https://app.home.example\n    redirect_uris: [https://app.home.example/oauth/callback]\n    allowed_groups: [family]\n    level: basic\n    # category: Media\n\n# Or just a link (idp does not sign anyone in to it):\n# bookmarks:\n#   wiki:\n#     url: https://wiki.home.example\n`;
+	const template = `clients:\n  my-app:\n    name: My App\n    url: https://app.home.example\n    redirect_uris: [https://app.home.example/oauth/callback]\n    allowed_groups: [family]\n    level: basic\n    # category: Media\n\n# Or just a link (keytag does not sign anyone in to it):\n# bookmarks:\n#   wiki:\n#     url: https://wiki.home.example\n`;
 	async function copy() {
 		await navigator.clipboard.writeText(template);
 		toast.success('Template copied. Paste it into any file in config.d');
@@ -54,7 +54,7 @@
 	</div>
 </div>
 
-<div class="idp-card mt-6 hidden overflow-hidden md:block">
+<div class="keytag-card mt-6 hidden overflow-hidden md:block">
 	<table class="w-full text-sm">
 		<thead>
 			<tr class="border-b border-line text-left text-xs text-muted">
@@ -71,7 +71,7 @@
 					data-row={i}
 					class="cursor-pointer border-b border-line-soft last:border-0 hover:bg-field/40 {focus ===
 					i
-						? 'bg-field/60 shadow-[inset_3px_0_0_var(--idp-ink)]'
+						? 'bg-field/60 shadow-[inset_3px_0_0_var(--keytag-ink)]'
 						: ''}"
 					onclick={() => goto(href(a.key))}
 				>
@@ -112,7 +112,7 @@
 	<kbd>j</kbd><kbd>k</kbd> move · <kbd>Enter</kbd> open · <kbd>g</kbd><kbd>c</kbd> apps
 </p>
 
-<div class="idp-card idp-list mt-5 md:hidden">
+<div class="keytag-card keytag-list mt-5 md:hidden">
 	{#each apps as a (a.key)}
 		<a href={href(a.key)} class="flex items-center gap-3 px-4 py-3">
 			<AppIcon icon={a.icon} url={a.iconUrl} name={a.name} size={34} />

@@ -6,7 +6,7 @@ server:
   # from localhost. Production trusts no proxy unless listed here.
   trusted_proxies: [loopback]
 # DEV ONLY: lets the admin UI edit these files. Production configs (and examples/compose)
-# leave this off so idp never writes to config.d.
+# leave this off so keytag never writes to config.d.
 config:
   writable: true
 branding:

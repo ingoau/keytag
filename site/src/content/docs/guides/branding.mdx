@@ -18,7 +18,7 @@ portal:
 
 ## Colour
 
-Set `branding.hue` (0–360), or `branding.color` as a hex value and its hue is used. idp generates the
+Set `branding.hue` (0–360), or `branding.color` as a hex value and its hue is used. keytag generates the
 palette in OKLCH so contrast stays consistent across hues: the highlight behind "you are here", focus
 rings, accent lines and the sign-in page. Chroma is reduced until every colour fits in sRGB, and lightness
 is adjusted until text on the highlight meets WCAG AA in both light and dark mode. Invalid hues fail
@@ -34,6 +34,16 @@ Dark mode follows the system setting.
 greeting) are bundled, so no font requests leave your server; `branding.font` swaps Lexend for a font you
 make available. Names with characters Caveat doesn't cover are shown in Lexend instead of mixing fonts.
 
+Until you set a name, sign-in pages, the first-run wizard and the portal show the keytag logo at the top.
+Once you set one, your name takes its place and sign-in and onboarding pages get a small "Powered by keytag"
+line at the bottom instead. To hide both:
+
+```yaml
+branding:
+  name: Wolf Lab
+  powered_by: false
+```
+
 ## App icons and categories
 
 Launcher icons come from [selfh.st icons](https://selfh.st/icons/). Each client, forward-auth rule and
@@ -46,33 +56,33 @@ then show a monogram tile). Icons remain their owners' trademarks.
 `portal.categories` sets the order of sections in the launcher; each app picks one with `category`, and
 the rest go into a trailing "Other". People can pin favourites; keys 1–9 open the first nine.
 
-To add a tile for a page idp doesn't sign people in to (a wiki, a status page, the router), list it
+To add a tile for a page keytag doesn't sign people in to (a wiki, a status page, the router), list it
 under [`bookmarks`](/reference/configuration/#bookmarks): a name and a `url` is enough.
 
 <Image src={dark} alt="The apps launcher in dark mode." />
 
 ## Custom CSS
 
-`branding.css` is applied after the built-in styles, on every page. Override the `--idp-*` variables or
+`branding.css` is applied after the built-in styles, on every page. Override the `--keytag-*` variables or
 target stable class names:
 
 ```yaml
 branding:
   css: |
-    :root { --idp-radius: 6px; }
-    .idp-card { box-shadow: 0 1px 2px rgb(0 0 0 / 0.06); }
+    :root { --keytag-radius: 6px; }
+    .keytag-card { box-shadow: 0 1px 2px rgb(0 0 0 / 0.06); }
 ```
 
 | Variable | Used for |
 | --- | --- |
-| `--idp-highlight`, `--idp-accent`, `--idp-ring`, `--idp-tint` | Generated from the hue: highlight marks, accents, focus rings, tints |
-| `--idp-todo` | The amber "needs doing" underline |
-| `--idp-page`, `--idp-card`, `--idp-field` | Page, card and input backgrounds |
-| `--idp-border`, `--idp-border-soft` | Card and divider lines |
-| `--idp-ink`, `--idp-ink-2`, `--idp-muted`, `--idp-faint` | Text, from strongest to faintest |
-| `--idp-danger`, `--idp-ok` | Errors and success |
-| `--idp-radius` | Corner radius |
-| `--idp-font`, `--idp-script`, `--idp-mono` | Fonts |
+| `--keytag-highlight`, `--keytag-accent`, `--keytag-ring`, `--keytag-tint` | Generated from the hue: highlight marks, accents, focus rings, tints |
+| `--keytag-todo` | The amber "needs doing" underline |
+| `--keytag-page`, `--keytag-card`, `--keytag-field` | Page, card and input backgrounds |
+| `--keytag-border`, `--keytag-border-soft` | Card and divider lines |
+| `--keytag-ink`, `--keytag-ink-2`, `--keytag-muted`, `--keytag-faint` | Text, from strongest to faintest |
+| `--keytag-danger`, `--keytag-ok` | Errors and success |
+| `--keytag-radius` | Corner radius |
+| `--keytag-font`, `--keytag-script`, `--keytag-mono` | Fonts |
 
 The strict Content Security Policy blocks external resources, so `url()` to other sites and `@import`
 don't work from custom CSS.

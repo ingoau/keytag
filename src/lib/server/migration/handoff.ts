@@ -145,6 +145,7 @@ const GRACE_ALLOWED = [
 	/^\/_app\//,
 	/^\/health$/,
 	/^\/favicon/,
+	/^\/apple-touch-icon\.png$/,
 	/^\/robots\.txt$/,
 	/^\/schema\//,
 	/^\/icons\//,

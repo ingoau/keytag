@@ -173,7 +173,7 @@ async function gh<T>(token: string, path: string): Promise<T> {
 		headers: {
 			authorization: `Bearer ${token}`,
 			accept: 'application/vnd.github+json',
-			'user-agent': 'idp',
+			'user-agent': 'keytag',
 			'x-github-api-version': '2022-11-28'
 		},
 		signal: AbortSignal.timeout(10_000)

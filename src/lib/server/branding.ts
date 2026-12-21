@@ -57,11 +57,11 @@ export function paletteCss(
 	extra: { radius?: string; spacing?: string; font?: string } = {}
 ): string {
 	const v = (o: Palette['light']) =>
-		`--idp-highlight:${o.highlight};--idp-accent:${o.accent};--idp-ring:${o.ring};--idp-tint:${o.tint};`;
+		`--keytag-highlight:${o.highlight};--keytag-accent:${o.accent};--keytag-ring:${o.ring};--keytag-tint:${o.tint};`;
 	const ex = [
-		extra.radius ? `--idp-radius:${extra.radius};` : '',
-		extra.spacing ? `--idp-spacing:${extra.spacing};` : '',
-		extra.font ? `--idp-font:${extra.font};` : ''
+		extra.radius ? `--keytag-radius:${extra.radius};` : '',
+		extra.spacing ? `--keytag-spacing:${extra.spacing};` : '',
+		extra.font ? `--keytag-font:${extra.font};` : ''
 	].join('');
 	return `html:root{${v(p.light)}${ex}}@media (prefers-color-scheme: dark){html:root{${v(p.dark)}}}`;
 }

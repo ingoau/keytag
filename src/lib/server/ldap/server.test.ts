@@ -8,7 +8,7 @@ import { createAppPassword, revokeAppPassword } from '../auth/factors.ts';
 import { addMember, removeMember } from '../services/directory.ts';
 
 const rt = testRt({
-	'idp.yaml': `
+	'keytag.yaml': `
 version: 1
 groups:
   admins: { permissions: [admin] }
@@ -181,11 +181,11 @@ describe('LDAPS recovers from a failed start (C19)', () => {
 		const os = await import('node:os');
 		const path = await import('node:path');
 		const { execFileSync } = await import('node:child_process');
-		const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'idp-ldaps-'));
+		const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'keytag-ldaps-'));
 		const cert = path.join(dir, 'cert.pem');
 		const key = path.join(dir, 'key.pem');
 		const rt2 = testRt({
-			'idp.yaml': `
+			'keytag.yaml': `
 version: 1
 groups:
   admins: { permissions: [admin] }

@@ -7,7 +7,7 @@ import { testRt, addUser } from '../web/test-rt.ts';
 import type { Identity } from './rules.ts';
 
 const CONFIG = {
-	'idp.yaml': `
+	'keytag.yaml': `
 version: 1
 groups:
   admins: { permissions: [admin] }

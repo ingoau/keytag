@@ -9,9 +9,9 @@ import { sveltekit } from '@sveltejs/kit/vite';
  * is mounted in front of SvelteKit, loaded through SvelteKit's own SSR module runner so
  * both share one runtime.
  */
-function idpDev(): Plugin {
+function keytagDev(): Plugin {
 	return {
-		name: 'idp-dev',
+		name: 'keytag-dev',
 		configureServer(server) {
 			server.middlewares.use(async (req, res, next) => {
 				try {
@@ -32,7 +32,7 @@ function idpDev(): Plugin {
 
 export default defineConfig({
 	plugins: [
-		idpDev(),
+		keytagDev(),
 		tailwindcss(),
 		sveltekit({
 			compilerOptions: {

@@ -1,6 +1,6 @@
-# Security contact for the idp project (https://github.com/ingoau/idp). See SECURITY.md.
-Contact: https://github.com/ingoau/idp/security/advisories/new
+# Security contact for the keytag project (https://github.com/ingoau/keytag). See SECURITY.md.
+Contact: https://github.com/ingoau/keytag/security/advisories/new
 Expires: 2027-10-30T00:00:00.000Z
 Preferred-Languages: en
-Policy: https://github.com/ingoau/idp/blob/main/SECURITY.md
-Canonical: https://ingoau.github.io/idp/.well-known/security.txt
+Policy: https://github.com/ingoau/keytag/blob/main/SECURITY.md
+Canonical: https://ingoau.github.io/keytag/.well-known/security.txt

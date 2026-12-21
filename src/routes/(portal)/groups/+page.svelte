@@ -100,7 +100,7 @@
 
 	{#if reviews.length}
 		<Section title="Requests to review" count={reviews.length}>
-			<div class="idp-card idp-list">
+			<div class="keytag-card keytag-list">
 				{#each reviews as r (r.id)}
 					<div class="flex flex-wrap items-center gap-x-3 gap-y-3 px-4 py-3.5">
 						<Avatar name={r.name} size={30} />
@@ -139,7 +139,7 @@
 
 	<Section title="Your groups">
 		{#if data.mine.filter((g) => !left[g.key]).length}
-			<div class="idp-card idp-list">
+			<div class="keytag-card keytag-list">
 				{#each data.mine.filter((g) => !left[g.key]) as g (g.key)}
 					<div class="flex items-center gap-3 px-4 py-3.5">
 						<div class="min-w-0 flex-1">
@@ -177,7 +177,7 @@
 				{/each}
 			</div>
 		{:else}
-			<div class="idp-card flex items-center gap-4 px-5 py-5">
+			<div class="keytag-card flex items-center gap-4 px-5 py-5">
 				<Doodle kind="box" size={48} />
 				<p class="text-sm text-ink-2">
 					You’re not in any groups yet. Groups decide which apps you can open.
@@ -188,7 +188,7 @@
 
 	{#if data.lookAfter.length}
 		<Section title="Groups you look after">
-			<div class="idp-card idp-list">
+			<div class="keytag-card keytag-list">
 				{#each data.lookAfter as g (g.key)}
 					<a href="/groups/{g.key}" class="flex items-center gap-3 px-4 py-3.5 hover:bg-field/40">
 						<div class="min-w-0 flex-1">
@@ -216,7 +216,7 @@
 
 	{#if data.requestable.length}
 		<Section title="Groups you can ask to join">
-			<div class="idp-card idp-list">
+			<div class="keytag-card keytag-list">
 				{#each data.requestable as g (g.key)}
 					<div class="flex items-center gap-3 px-4 py-3.5">
 						<div class="min-w-0 flex-1">
@@ -234,7 +234,7 @@
 								<form method="POST" action="?/withdraw" use:enhance={withdraw}>
 									<input type="hidden" name="id" value={g.requestId} />
 									<input type="hidden" name="group" value={g.key} />
-									<button class="idp-tap text-xs text-muted hover:text-ink hover:underline">
+									<button class="keytag-tap text-xs text-muted hover:text-ink hover:underline">
 										Withdraw
 									</button>
 								</form>

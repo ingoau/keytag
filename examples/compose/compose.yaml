@@ -1,18 +1,18 @@
-# A complete small setup: idp behind Caddy, plus a demo app protected by forward auth.
-# Replace home.example with your domain (here, in the Caddyfile and in config/config.d/idp.yaml),
+# A complete small setup: keytag behind Caddy, plus a demo app protected by forward auth.
+# Replace home.example with your domain (here, in the Caddyfile and in config/config.d/keytag.yaml),
 # point id.home.example and whoami.home.example at this host, then:
-#   docker compose up -d && docker compose logs idp
+#   docker compose up -d && docker compose logs keytag
 services:
-  idp:
-    image: ghcr.io/ingoau/idp:latest
+  keytag:
+    image: ghcr.io/ingoau/keytag:latest
     build: ../.. # used only when the image can't be pulled (e.g. running from a checkout)
-    container_name: idp
+    container_name: keytag
     restart: unless-stopped
     volumes:
-      - ./config:/config:ro # read-only: idp never changes your files unless config.writable is set
-      - idp-data:/data # database + master.key: back this up
+      - ./config:/config:ro # read-only: keytag never changes your files unless config.writable is set
+      - keytag-data:/data # database + master.key: back this up
       # Prefer a host folder? Use ./data:/data and `sudo chown -R 1000:1000 ./data` first:
-      # idp runs as the image's `node` user (uid 1000).
+      # keytag runs as the image's `node` user (uid 1000).
     environment:
       TZ: Australia/Sydney
 
@@ -25,7 +25,7 @@ services:
       - caddy-data:/data
     networks:
       default:
-        # Hairpin DNS: containers in this project that look up idp's public name reach Caddy
+        # Hairpin DNS: containers in this project that look up keytag's public name reach Caddy
         # directly, so OIDC apps here can fetch discovery and tokens at https://id.home.example.
         # Apps in other compose projects: see "hairpin DNS" in the docs (extra_hosts).
         aliases: [id.home.example]
@@ -35,5 +35,5 @@ services:
     restart: unless-stopped
 
 volumes:
-  idp-data:
+  keytag-data:
   caddy-data:

@@ -161,7 +161,7 @@ export const actions: Actions = {
 			{ ip: event.locals.ip, userAgent: event.locals.userAgent, remember: true }
 		);
 		setSessionCookie(rt, event.cookies, token, true);
-		event.cookies.delete('idp_setup', { path: '/' });
+		event.cookies.delete('keytag_setup', { path: '/' });
 		await audit(rt, {
 			action: 'invite.redeemed',
 			actor,

@@ -1,23 +1,23 @@
 ---
 title: Install with Docker Compose
-description: Run idp behind a reverse proxy with Docker Compose, in about five minutes.
+description: Run keytag behind a reverse proxy with Docker Compose, in about five minutes.
 ---
 
 import { Code, Steps, FileTree } from '@astrojs/starlight/components';
 import compose from '../../../../../examples/compose/compose.yaml?raw';
 import caddyfile from '../../../../../examples/compose/Caddyfile?raw';
-import idpYaml from '../../../../../examples/compose/config/config.d/idp.yaml?raw';
+import keytagYaml from '../../../../../examples/compose/config/config.d/keytag.yaml?raw';
 
-idp is one container with two volumes: your config (`/config`, read-only) and its data (`/data`).
+keytag is one container with two volumes: your config (`/config`, read-only) and its data (`/data`).
 It listens on plain HTTP on port `8080` and expects a reverse proxy in front for HTTPS.
 
 **You need:** a Linux host with Docker and Compose, a domain you control (e.g. `home.example`, with
-`id.home.example` for idp and a name per app), and HTTPS on it. Passkeys only work on a secure origin:
+`id.home.example` for keytag and a name per app), and HTTPS on it. Passkeys only work on a secure origin:
 HTTPS, or `http://localhost` for trying things out.
 
 ## The example stack
 
-The repository ships a complete small setup: idp behind Caddy, plus a demo app protected by forward auth.
+The repository ships a complete small setup: keytag behind Caddy, plus a demo app protected by forward auth.
 
 <FileTree>
 - examples/compose/
@@ -25,7 +25,7 @@ The repository ships a complete small setup: idp behind Caddy, plus a demo app p
   - Caddyfile
   - config/
     - config.d/
-      - idp.yaml
+      - keytag.yaml
 </FileTree>
 
 <Steps>
@@ -33,14 +33,14 @@ The repository ships a complete small setup: idp behind Caddy, plus a demo app p
 1. **Get the files.**
 
    ```sh
-   git clone https://github.com/ingoau/idp
-   cd idp/examples/compose
+   git clone https://github.com/ingoau/keytag
+   cd keytag/examples/compose
    ```
 
-2. **Use your domain.** Replace `home.example` in `config/config.d/idp.yaml`, the `Caddyfile` and
+2. **Use your domain.** Replace `home.example` in `config/config.d/keytag.yaml`, the `Caddyfile` and
    `compose.yaml`.
 
-   <Code code={idpYaml} lang="yaml" title="config/config.d/idp.yaml" />
+   <Code code={keytagYaml} lang="yaml" title="config/config.d/keytag.yaml" />
 
 3. **Point the names at this host.** Create DNS records for `id.home.example` and `whoami.home.example`
    (or one wildcard, `*.home.example`) pointing at this host: public DNS if the host is reachable from the
@@ -51,24 +51,24 @@ The repository ships a complete small setup: idp behind Caddy, plus a demo app p
    DNS challenge (a Caddy build with your DNS provider's module, e.g. `caddy-dns/cloudflare`, and
    `tls { dns cloudflare {env.CLOUDFLARE_API_TOKEN} }` in each site), or uncomment `tls internal` in the
    `Caddyfile` to use Caddy's own CA, and install its root certificate (`docker compose cp
-   caddy:/data/caddy/pki/authorities/local/root.crt .`) on your devices and in apps that call idp.
+   caddy:/data/caddy/pki/authorities/local/root.crt .`) on your devices and in apps that call keytag.
 
 5. **Start it.**
 
    ```sh
    docker compose up -d
-   docker compose logs idp
+   docker compose logs keytag
    ```
 
 6. **Open the setup link** from the log. It looks like this:
 
    ```text
-   idp 0.1.0 starting
+   keytag 0.1.0 starting
    · data dir      /data
-   · master key    created /data/master.key (back up /data · or set IDP_MASTER_KEY_FILE)
+   · master key    created /data/master.key (back up /data · or set KEYTAG_MASTER_KEY_FILE)
    · config        /config/config.d · 1 file
 
-     No admin yet. Open this link to set up idp:
+     No admin yet. Open this link to set up keytag:
 
      https://id.home.example/setup?token=…
 
@@ -79,21 +79,21 @@ The repository ships a complete small setup: idp behind Caddy, plus a demo app p
    The link opens the [first-run wizard](/getting-started/first-run/).
 
    **Open it at `https://id.home.example`, through the proxy.** Not by the server's IP, and not over an
-   SSH tunnel to `localhost`: idp only accepts forms posted from `server.url`'s address (anything else
+   SSH tunnel to `localhost`: keytag only accepts forms posted from `server.url`'s address (anything else
    gets "Cross-site POST form submissions are forbidden"), and the admin's passkey belongs to that
    domain. If DNS isn't ready yet, a line in your computer's hosts file is enough, e.g.
    `192.168.1.10 id.home.example` (`/etc/hosts`, or `C:\Windows\System32\drivers\etc\hosts`); the
    certificate still has to be one your browser trusts (with `tls internal`, install Caddy's root
    first).
 
-   Trying idp on your own computer instead? Set `server.url: http://localhost:8080`, publish the port and
+   Trying keytag on your own computer instead? Set `server.url: http://localhost:8080`, publish the port and
    open the link there; passkeys made on `localhost` only work on `localhost`.
 
 </Steps>
 
 ## The compose file
 
-The files from [`examples/compose`](https://github.com/ingoau/idp/tree/main/examples/compose), as they
+The files from [`examples/compose`](https://github.com/ingoau/keytag/tree/main/examples/compose), as they
 are in the repository:
 
 <Code code={compose} lang="yaml" title="compose.yaml" />
@@ -103,16 +103,16 @@ are in the repository:
 `build: ../..` only matters in a checkout of the repository: Compose builds the image when it can't pull
 it. Delete the line if you copied the files elsewhere.
 
-**Hairpin DNS.** OIDC apps fetch idp's discovery document and tokens from its public address, so they
+**Hairpin DNS.** OIDC apps fetch keytag's discovery document and tokens from its public address, so they
 must resolve `id.home.example` from inside Docker. The network alias on `caddy` does that for every
 container in this Compose project: they reach Caddy directly. Apps in *other* Compose projects on the
 same host need `extra_hosts: ['id.home.example:host-gateway']` on their own service (or a local DNS
-record); see [hairpin DNS](/reference/troubleshooting/#apps-cant-reach-idp-hairpin-dns).
+record); see [hairpin DNS](/reference/troubleshooting/#apps-cant-reach-keytag-hairpin-dns).
 
 Using Traefik, nginx or Nginx Proxy Manager instead? See [Forward auth](/guides/forward-auth/) for
-their snippets; the idp side is the same.
+their snippets; the keytag side is the same.
 
-idp trusts no proxy until you list it in `server.trusted_proxies`. `[private]` covers a proxy on the
+keytag trusts no proxy until you list it in `server.trusted_proxies`. `[private]` covers a proxy on the
 same Docker network; for a stricter setup, list only the proxy's address. Without it, every request
 shows the proxy's IP and forward auth doesn't work (`/verify` answers `400` to proxies it doesn't trust).
 The admin overview tells you what to paste.
@@ -121,33 +121,33 @@ The admin overview tells you what to paste.
 
 | | |
 | --- | --- |
-| Image | `ghcr.io/ingoau/idp` (amd64 and arm64), runs as the unprivileged `node` user (uid 1000, gid 1000) |
+| Image | `ghcr.io/ingoau/keytag` (amd64 and arm64), runs as the unprivileged `node` user (uid 1000, gid 1000) |
 | Tags | `latest` and `x.y.z` for releases; `edge` is the newest build of `main`, and every branch push gets its branch name and `sha-<commit>` |
 | Ports | `8080` HTTP. `3890` / `6360` only if you enable [LDAP](/guides/ldap/) |
-| `/config/config.d` | Your YAML files (`IDP_CONFIG_DIR`). Mount read-only |
-| `/data` | SQLite database, `master.key`, icon cache (`IDP_DATA_DIR`). [Back it up](/getting-started/backups/) |
+| `/config/config.d` | Your YAML files (`KEYTAG_CONFIG_DIR`). Mount read-only |
+| `/data` | SQLite database, `master.key`, icon cache (`KEYTAG_DATA_DIR`). [Back it up](/getting-started/backups/) |
 | Health check | Built in: `GET http://127.0.0.1:$PORT/health` from inside the container, every 30 s after a 20 s start period |
-| CLI | `docker exec idp idp <command>` (or `docker compose exec idp idp <command>`), see [CLI](/reference/cli/) |
+| CLI | `docker exec keytag keytag <command>` (or `docker compose exec keytag keytag <command>`), see [CLI](/reference/cli/) |
 
 Database migrations run on start. All settings that aren't config live in
 [environment variables](/reference/environment/).
 
-**A host folder instead of a volume?** idp runs as uid 1000, so the folder must be writable by it:
+**A host folder instead of a volume?** keytag runs as uid 1000, so the folder must be writable by it:
 
 ```sh
 mkdir -p data && sudo chown -R 1000:1000 data
 ```
 
 then mount `./data:/data`. A named volume (as in the example) needs nothing: Docker gives it the image's
-ownership. idp keeps its files private (`master.key` and the database are readable only by uid 1000), and
+ownership. keytag keeps its files private (`master.key` and the database are readable only by uid 1000), and
 refuses to start with a clear message if `/data` isn't writable.
 
 **Changing `HOST`?** The health check probes `127.0.0.1`, so if you set `HOST` (default `0.0.0.0`, all
 addresses), keep loopback included or the container is reported unhealthy.
 
 :::tip[Keep the master key out of /data]
-By default idp creates `/data/master.key` on first start. To keep a leaked data backup from decrypting
-anything, provide the key as a Docker secret instead and point `IDP_MASTER_KEY_FILE` at it. Generate one
+By default keytag creates `/data/master.key` on first start. To keep a leaked data backup from decrypting
+anything, provide the key as a Docker secret instead and point `KEYTAG_MASTER_KEY_FILE` at it. Generate one
 with `openssl rand -hex 32`. Do this before you add apps: changing the key changes every client secret.
 :::
 
@@ -157,8 +157,8 @@ Release images are signed with [cosign](https://docs.sigstore.dev/) 3 keyless si
 release workflow, and carry SBOM and provenance attestations. To check a tag before you run it:
 
 ```sh
-cosign verify ghcr.io/ingoau/idp:0.1.0 \
-  --certificate-identity-regexp '^https://github\.com/ingoau/idp/\.github/workflows/release\.yml@refs/tags/v' \
+cosign verify ghcr.io/ingoau/keytag:0.1.0 \
+  --certificate-identity-regexp '^https://github\.com/ingoau/keytag/\.github/workflows/release\.yml@refs/tags/v' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
@@ -168,4 +168,4 @@ It prints the verified signature as JSON and exits non-zero if the image wasn't 
 
 - [The first-run wizard](/getting-started/first-run/)
 - [Add your first app](/getting-started/first-app/)
-- If apps on the same host can't reach idp, read about [hairpin DNS](/reference/troubleshooting/#apps-cant-reach-idp-hairpin-dns).
+- If apps on the same host can't reach keytag, read about [hairpin DNS](/reference/troubleshooting/#apps-cant-reach-keytag-hairpin-dns).
