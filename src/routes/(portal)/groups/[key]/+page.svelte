@@ -113,7 +113,7 @@
 	</p>
 
 	<Section title="Add someone" class="!mt-8">
-		<div class="idp-card p-4">
+		<div class="keytag-card p-4">
 			{#if picked}
 				<div class="flex items-center gap-3">
 					<Avatar name={picked.name} size={32} />
@@ -153,7 +153,7 @@
 				<label class="relative block">
 					<Search class="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-faint" />
 					<input
-						class="idp-input !pl-10"
+						class="keytag-input !pl-10"
 						placeholder="Find someone by name"
 						bind:value={q}
 						autocomplete="off"
@@ -180,7 +180,7 @@
 		{#if data.canInvite}
 			<div class="mt-3 flex flex-col gap-3">
 				{#if invite}
-					<div class="idp-card p-4">
+					<div class="keytag-card p-4">
 						<p class="mb-3 text-sm text-ink-2">
 							Send this link to someone new. It works once and expires in {until(invite.expiresAt)}.
 							<strong class="font-semibold text-ink">You won’t see it again.</strong>
@@ -204,7 +204,7 @@
 
 	<Section title="Members · {members.length}">
 		{#if members.length}
-			<div class="idp-card idp-list">
+			<div class="keytag-card keytag-list">
 				{#each members as m (m.id)}
 					<div class="flex items-center gap-3 px-4 py-3">
 						<Avatar name={m.name} src={m.avatar} size={30} />
@@ -230,7 +230,7 @@
 				{/each}
 			</div>
 		{:else}
-			<div class="idp-card px-5 py-6 text-sm text-muted">Nobody’s in this group yet.</div>
+			<div class="keytag-card px-5 py-6 text-sm text-muted">Nobody’s in this group yet.</div>
 		{/if}
 	</Section>
 </div>

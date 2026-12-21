@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { ageSessions, idp, virtualAuthenticator } from './helpers';
+import { ageSessions, keytag, virtualAuthenticator } from './helpers';
 
 // An admin whose sudo window has lapsed asks for something sensitive: the "Quick check"
 // prompt appears, the passkey unlocks it, and the original action finishes by itself.
@@ -7,7 +7,7 @@ test('expired sudo → Quick check with passkey → action completes without re-
 	page,
 	context
 }) => {
-	const link = /(https?:\/\/\S+\/setup\/\S+)/.exec(idp('admin', 'recover', 'ingo'))![1];
+	const link = /(https?:\/\/\S+\/setup\/\S+)/.exec(keytag('admin', 'recover', 'ingo'))![1];
 	await virtualAuthenticator(context, page);
 	await page.goto(link.replace(/^https?:\/\/[^/]+/, ''));
 	await page.waitForLoadState('networkidle');
@@ -18,7 +18,7 @@ test('expired sudo → Quick check with passkey → action completes without re-
 
 	// The passkey was used 20 minutes ago: still an admin, but outside the 15-minute sudo window.
 	await ageSessions('ingo', 20 * 60e3);
-	const expected = idp('secret', 'show', 'forgejo').match(/client_secret\s+(\S+)/)![1];
+	const expected = keytag('secret', 'show', 'forgejo').match(/client_secret\s+(\S+)/)![1];
 
 	await page.goto('/admin/apps/forgejo');
 	await page.waitForLoadState('networkidle');

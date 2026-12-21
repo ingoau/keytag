@@ -1,5 +1,5 @@
-// Seeds the test stack's people. Runs inside the idp container next to the live server:
-//   docker compose exec -T idp node --import tsx /stack/seed.mts
+// Seeds the test stack's people. Runs inside the keytag container next to the live server:
+//   docker compose exec -T keytag node --import tsx /stack/seed.mts
 // Idempotent: existing users are left alone.
 import { startRuntime } from '/app/src/lib/server/runtime.ts';
 import { optionsFromEnv } from '/app/src/lib/server/entry.ts';

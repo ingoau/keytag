@@ -122,7 +122,7 @@ function fill(s: string, vars: Record<string, unknown>) {
 
 function template(rt: Runtime, name: string) {
 	const dir =
-		process.env.IDP_TEMPLATES_DIR ?? path.join(path.dirname(rt.opts.configDir), 'templates');
+		process.env.KEYTAG_TEMPLATES_DIR ?? path.join(path.dirname(rt.opts.configDir), 'templates');
 	const file = path.join(dir, `${name}.txt`);
 	if (fs.existsSync(file)) {
 		const [first, ...rest] = fs.readFileSync(file, 'utf8').split('\n');

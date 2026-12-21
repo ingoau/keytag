@@ -50,7 +50,7 @@ export function groupDn(c: Config, key: string): string {
 export function groupUuid(key: string): string {
 	const h = crypto
 		.createHash('sha1')
-		.update('idp-ldap-group:' + key)
+		.update('keytag-ldap-group:' + key)
 		.digest();
 	h[6] = (h[6] & 0x0f) | 0x50;
 	h[8] = (h[8] & 0x3f) | 0x80;
@@ -88,8 +88,8 @@ export function rootDse(c: Config): Entry {
 			{ name: 'supportedLDAPVersion', values: ['3'] },
 			{ name: 'supportedExtension', values: [OID.whoAmI] },
 			{ name: 'supportedControl', values: [OID.pagedResults] },
-			{ name: 'vendorName', values: ['idp'] },
-			{ name: 'vendorVersion', values: ['idp'] }
+			{ name: 'vendorName', values: ['keytag'] },
+			{ name: 'vendorVersion', values: ['keytag'] }
 		]
 	};
 }

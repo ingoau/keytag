@@ -42,7 +42,7 @@
 		const h = Math.round(m / 60);
 		return `in ${h} ${h === 1 ? 'hour' : 'hours'}`;
 	}
-	const template = `webhooks:\n  alerts:\n    url: https://ntfy.home.example/idp\n    events: [user.created, group.join_requested, factor.added]\n`;
+	const template = `webhooks:\n  alerts:\n    url: https://ntfy.home.example/keytag\n    events: [user.created, group.join_requested, factor.added]\n`;
 	async function copyTemplate() {
 		try {
 			await navigator.clipboard.writeText(template);
@@ -67,8 +67,8 @@
 
 {#if data.webhooks.length}
 	<section class="mt-6">
-		<h2 class="idp-section-title">Webhooks</h2>
-		<div class="idp-card idp-list">
+		<h2 class="keytag-section-title">Webhooks</h2>
+		<div class="keytag-card keytag-list">
 			{#each data.webhooks as w (w.key)}
 				<div class="flex flex-col gap-1 px-5 py-3.5 md:flex-row md:items-center md:gap-4">
 					<div class="min-w-0 flex-1">
@@ -100,7 +100,7 @@
 				</a>
 			{/each}
 		</div>
-		<div class="idp-card idp-list mt-4 overflow-hidden">
+		<div class="keytag-card keytag-list mt-4 overflow-hidden">
 			{#each data.deliveries as d (d.id)}
 				{@const open = expanded.includes(d.id)}
 				<div>
@@ -173,7 +173,7 @@
 	<section class="mt-6 rounded-card border border-dashed border-line px-5 py-5">
 		<p class="text-sm text-ink-2">
 			No webhooks yet. Webhooks live in config: add a <code>webhooks:</code> map to any file in config.d
-			and idp posts signed JSON to it when people are created, join groups or add a sign-in method.
+			and keytag posts signed JSON to it when people are created, join groups or add a sign-in method.
 		</p>
 		<div class="relative mt-4">
 			<pre

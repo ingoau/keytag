@@ -18,7 +18,7 @@
 	let { data, form: rawForm }: PageProps = $props();
 	const form = $derived(rawForm as Record<string, unknown> | null);
 
-	const RESERVED = ['admin', 'root', 'system', 'idp', 'administrator'];
+	const RESERVED = ['admin', 'root', 'system', 'keytag', 'administrator'];
 	let stage = $state<'form' | 'password' | 'spare'>('form');
 	let username = $state('');
 	let name = $state('');
@@ -129,11 +129,11 @@
 				};
 			}}
 		>
-			<label class="idp-label" for="name">Your name</label>
+			<label class="keytag-label" for="name">Your name</label>
 			<input
 				id="name"
 				name="name"
-				class="idp-input !py-3"
+				class="keytag-input !py-3"
 				bind:value={name}
 				oninput={suggest}
 				autocomplete="name"
@@ -142,11 +142,11 @@
 				aria-invalid={errField === 'name'}
 			/>
 
-			<label class="idp-label mt-4" for="username">Username</label>
+			<label class="keytag-label mt-4" for="username">Username</label>
 			<input
 				id="username"
 				name="username"
-				class="idp-input !py-3 font-mono !text-[0.9rem]"
+				class="keytag-input !py-3 font-mono !text-[0.9rem]"
 				bind:value={username}
 				oninput={() => (touched = true)}
 				autocomplete="username"
@@ -155,22 +155,22 @@
 				required
 				aria-invalid={!!userProblem || errField === 'username'}
 			/>
-			<p class="idp-hint {userProblem ? '!text-danger' : ''}">
+			<p class="keytag-hint {userProblem ? '!text-danger' : ''}">
 				{userProblem ?? USERNAME_HINT}
 			</p>
 
-			<label class="idp-label mt-4" for="email">Email</label>
+			<label class="keytag-label mt-4" for="email">Email</label>
 			<input
 				id="email"
 				name="email"
 				type="email"
-				class="idp-input !py-3"
+				class="keytag-input !py-3"
 				bind:value={email}
 				autocomplete="email"
 				aria-invalid={errField === 'email'}
 				aria-describedby="email-hint"
 			/>
-			<p id="email-hint" class="idp-hint">{EMAIL_HINT}</p>
+			<p id="email-hint" class="keytag-hint">{EMAIL_HINT}</p>
 
 			{#if stage === 'password'}
 				<div class="mt-5">
@@ -195,7 +195,7 @@
 					Create account
 				</Button>
 				<div class="mt-4 text-center text-sm">
-					<button type="button" class="idp-link" onclick={() => (stage = 'form')}>
+					<button type="button" class="keytag-link" onclick={() => (stage = 'form')}>
 						Use a passkey instead
 					</button>
 				</div>
@@ -215,7 +215,7 @@
 				{#if err}<p class="mt-2 text-sm text-danger" role="alert">{err}</p>{/if}
 				{#if data.passwordAllowed}
 					<div class="mt-4 text-center text-sm">
-						<button type="button" class="idp-link" onclick={() => (stage = 'password')}>
+						<button type="button" class="keytag-link" onclick={() => (stage = 'password')}>
 							Use a password instead
 						</button>
 					</div>

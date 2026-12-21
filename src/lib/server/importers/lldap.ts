@@ -1,7 +1,7 @@
 // LLDAP via its GraphQL API: log in at /auth/simple/login, then query users and groups.
 import { cleanUsers, type ImportedUser, type SourceResult } from './common.ts';
 
-/** LLDAP's own management groups; they don't mean anything in idp. */
+/** LLDAP's own management groups; they don't mean anything in keytag. */
 const INTERNAL_GROUPS = new Set(['lldap_admin', 'lldap_password_manager', 'lldap_strict_readonly']);
 
 interface LldapUser {

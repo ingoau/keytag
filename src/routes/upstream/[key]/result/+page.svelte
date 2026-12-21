@@ -5,7 +5,7 @@
 	import Button from '#lib/components/Button.svelte';
 	import SignedInAs from '#lib/components/SignedInAs.svelte';
 	let { data, form } = $props();
-	const brand = $derived((page.data as { brand?: { name: string } }).brand?.name ?? 'idp');
+	const brand = $derived((page.data as { brand?: { name: string } }).brand?.name ?? 'keytag');
 	const up = $derived(data.upstream);
 	const github = $derived(up.type === 'github');
 	const who = $derived(data.login ? (github ? `@${data.login}` : data.login) : null);

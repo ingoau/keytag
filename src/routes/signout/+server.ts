@@ -17,7 +17,7 @@ export const POST: RequestHandler = async ({ locals, cookies }) => {
 		});
 	}
 	cookies.delete(sessionCookieName(rt), { path: '/' });
-	cookies.delete('idp_login', { path: '/' });
+	cookies.delete('keytag_login', { path: '/' });
 	const domain = rt.config.forwardAuth.domains[0]?.domain;
 	cookies.delete(FA_COOKIE, { path: '/', ...(domain && domain.includes('.') ? { domain } : {}) });
 	redirect(303, `/signed-out${apps ? `?apps=${apps}` : ''}`);

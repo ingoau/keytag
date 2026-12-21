@@ -6,10 +6,11 @@ export const load: LayoutServerLoad = async ({ locals, cookies }) => {
 	const s = locals.session;
 	return {
 		/** The browser's time zone (set by the portal), so server-rendered "today" matches it. */
-		tz: cookies.get('idp_tz') ?? null,
+		tz: cookies.get('keytag_tz') ?? null,
 		brand: {
 			name: c.branding.name,
 			logo: c.branding.logo ?? null,
+			poweredBy: c.branding.poweredBy,
 			css: paletteCss(c.branding.palette, {
 				radius: c.branding.radius,
 				spacing: c.branding.spacing,

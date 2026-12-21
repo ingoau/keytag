@@ -1,13 +1,13 @@
-# idp test stack: the production image behind Caddy, logging into real apps.
+# keytag test stack: the production image behind Caddy, logging into real apps.
 # Use ./up.sh (starts things in order and wires client secrets), ./run-tests.sh, ./down.sh.
 #
 # Browser and containers use the same URLs: Caddy listens on 18443 inside the network too, and
-# carries network aliases for every *.idp.localhost name, so https://id.idp.localhost:18443 is
+# carries network aliases for every *.keytag.localhost name, so https://id.keytag.localhost:18443 is
 # the issuer everywhere (Chrome maps *.localhost to loopback, the port is published there).
-name: idp-test-stack
+name: keytag-test-stack
 
 x-labels: &labels
-  owner: idp-test-stack
+  owner: keytag-test-stack
 
 x-ca: &ca # Caddy's internal root CA, copied out by up.sh (test-stack/.state/ca.crt).
   - ./.state/ca.crt:/ca/root.crt:ro
@@ -24,24 +24,24 @@ services:
       default:
         aliases:
           [
-            id.idp.localhost,
-            grafana.idp.localhost,
-            git.idp.localhost,
-            whoami.idp.localhost,
-            mail.idp.localhost,
-            bcl.idp.localhost
+            id.keytag.localhost,
+            grafana.keytag.localhost,
+            git.keytag.localhost,
+            whoami.keytag.localhost,
+            mail.keytag.localhost,
+            bcl.keytag.localhost
           ]
 
-  idp:
-    build: { context: .., labels: { owner: idp-test-stack } }
-    image: idp-test-stack/idp:local
+  keytag:
+    build: { context: .., labels: { owner: keytag-test-stack } }
+    image: keytag-test-stack/keytag:local
     labels: *labels
     environment:
       NODE_EXTRA_CA_CERTS: /ca/root.crt
       TZ: UTC
     volumes:
       - ./config:/config:ro
-      - idp-data:/data
+      - keytag-data:/data
       - ./seed:/stack:ro
       - ./.state/ca.crt:/ca/root.crt:ro
 
@@ -60,16 +60,16 @@ services:
     profiles: [apps]
     env_file: ./.state/secrets.env
     environment:
-      GF_SERVER_ROOT_URL: https://grafana.idp.localhost:18443/
+      GF_SERVER_ROOT_URL: https://grafana.keytag.localhost:18443/
       GF_SECURITY_ADMIN_USER: admin
       GF_SECURITY_ADMIN_PASSWORD: stack-admin-pw
       GF_AUTH_GENERIC_OAUTH_ENABLED: 'true'
-      GF_AUTH_GENERIC_OAUTH_NAME: idp
+      GF_AUTH_GENERIC_OAUTH_NAME: keytag
       GF_AUTH_GENERIC_OAUTH_CLIENT_ID: grafana
       GF_AUTH_GENERIC_OAUTH_SCOPES: openid profile email groups
-      GF_AUTH_GENERIC_OAUTH_AUTH_URL: https://id.idp.localhost:18443/oidc/auth
-      GF_AUTH_GENERIC_OAUTH_TOKEN_URL: https://id.idp.localhost:18443/oidc/token
-      GF_AUTH_GENERIC_OAUTH_API_URL: https://id.idp.localhost:18443/oidc/me
+      GF_AUTH_GENERIC_OAUTH_AUTH_URL: https://id.keytag.localhost:18443/oidc/auth
+      GF_AUTH_GENERIC_OAUTH_TOKEN_URL: https://id.keytag.localhost:18443/oidc/token
+      GF_AUTH_GENERIC_OAUTH_API_URL: https://id.keytag.localhost:18443/oidc/me
       GF_AUTH_GENERIC_OAUTH_USE_PKCE: 'true'
       GF_AUTH_GENERIC_OAUTH_LOGIN_ATTRIBUTE_PATH: preferred_username
       GF_AUTH_GENERIC_OAUTH_NAME_ATTRIBUTE_PATH: name
@@ -78,7 +78,7 @@ services:
       GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_PATH: contains(groups[*], 'grafana-admins') && 'Admin' || 'Viewer'
       GF_AUTH_GENERIC_OAUTH_ALLOW_ASSIGN_GRAFANA_ADMIN: 'false'
       GF_AUTH_GENERIC_OAUTH_TLS_CLIENT_CA: /ca/root.crt
-      GF_AUTH_SIGNOUT_REDIRECT_URL: https://id.idp.localhost:18443/oidc/logout
+      GF_AUTH_SIGNOUT_REDIRECT_URL: https://id.keytag.localhost:18443/oidc/logout
       GF_ANALYTICS_REPORTING_ENABLED: 'false'
       GF_ANALYTICS_CHECK_FOR_UPDATES: 'false'
       GF_NEWS_NEWS_FEED_ENABLED: 'false'
@@ -94,8 +94,8 @@ services:
       SSL_CERT_FILE: /ca/root.crt
       FORGEJO__database__DB_TYPE: sqlite3
       FORGEJO__security__INSTALL_LOCK: 'true'
-      FORGEJO__server__ROOT_URL: https://git.idp.localhost:18443/
-      FORGEJO__server__DOMAIN: git.idp.localhost
+      FORGEJO__server__ROOT_URL: https://git.keytag.localhost:18443/
+      FORGEJO__server__DOMAIN: git.keytag.localhost
       FORGEJO__server__DISABLE_SSH: 'true'
       FORGEJO__service__DISABLE_REGISTRATION: 'false'
       FORGEJO__service__ALLOW_ONLY_EXTERNAL_REGISTRATION: 'true'
@@ -113,8 +113,8 @@ services:
     env_file: ./.state/secrets.env
     environment:
       NODE_EXTRA_CA_CERTS: /ca/root.crt
-      ISSUER: https://id.idp.localhost:18443
-      BASE_URL: https://bcl.idp.localhost:18443
+      ISSUER: https://id.keytag.localhost:18443
+      BASE_URL: https://bcl.keytag.localhost:18443
     command: [node, /app/server.mjs]
     volumes:
       - ./bcl:/app:ro
@@ -122,13 +122,13 @@ services:
 
   # One-off LDAP client: docker compose run --rm ldap ldapsearch …
   ldap:
-    build: { context: ./ldap, labels: { owner: idp-test-stack } }
-    image: idp-test-stack/ldap-tools:local
+    build: { context: ./ldap, labels: { owner: keytag-test-stack } }
+    image: keytag-test-stack/ldap-tools:local
     labels: *labels
     profiles: [tools]
 
 volumes:
-  idp-data: { labels: *labels }
+  keytag-data: { labels: *labels }
   caddy-data: { labels: *labels }
 
 networks:

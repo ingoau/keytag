@@ -160,11 +160,11 @@ async function deliverOne(rt: Runtime, d: Delivery): Promise<'delivered' | 'fail
 			method: 'POST',
 			headers: {
 				'content-type': 'application/json',
-				'user-agent': `idp/${rt.version}`,
-				'x-idp-event': d.event,
-				'x-idp-delivery': d.id,
-				'x-idp-timestamp': String(ts),
-				'x-idp-signature': sign(webhookSecret(rt, d.webhook), d.payload, ts)
+				'user-agent': `keytag/${rt.version}`,
+				'x-keytag-event': d.event,
+				'x-keytag-delivery': d.id,
+				'x-keytag-timestamp': String(ts),
+				'x-keytag-signature': sign(webhookSecret(rt, d.webhook), d.payload, ts)
 			},
 			body: d.payload,
 			// A redirect could point the signed payload anywhere (say, an internal address).

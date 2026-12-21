@@ -2,15 +2,15 @@ import { execFileSync, type ChildProcess } from 'node:child_process';
 import type { Page, BrowserContext } from '@playwright/test';
 
 export const PASSWORD = 'correct horse battery';
-const env = { ...process.env, IDP_CONFIG_DIR: 'dev/config.d', IDP_DATA_DIR: 'dev/data' };
+const env = { ...process.env, KEYTAG_CONFIG_DIR: 'dev/config.d', KEYTAG_DATA_DIR: 'dev/data' };
 
-export function idp(...args: string[]): string {
-	return idpWith({}, ...args);
+export function keytag(...args: string[]): string {
+	return keytagWith({}, ...args);
 }
 
-/** The CLI against another instance (`IDP_CONFIG_DIR` / `IDP_DATA_DIR` overrides). */
-export function idpWith(extra: Record<string, string>, ...args: string[]): string {
-	return execFileSync('npx', ['tsx', 'src/cli/idp.ts', ...args], {
+/** The CLI against another instance (`KEYTAG_CONFIG_DIR` / `KEYTAG_DATA_DIR` overrides). */
+export function keytagWith(extra: Record<string, string>, ...args: string[]): string {
+	return execFileSync('npx', ['tsx', 'src/cli/keytag.ts', ...args], {
 		env: { ...env, ...extra },
 		encoding: 'utf8'
 	});
@@ -70,7 +70,7 @@ export async function passThrough(page: Page, steps = 3) {
 /** Pretend a person's sign-in factors happened `ms` ago (e.g. to let the sudo window lapse). */
 export async function ageSessions(username: string, ms: number, dataDir = 'dev/data') {
 	const { default: Database } = await import('better-sqlite3');
-	const db = new Database(`${dataDir}/idp.db`);
+	const db = new Database(`${dataDir}/keytag.db`);
 	try {
 		const rows = db
 			.prepare(

@@ -3,12 +3,17 @@ import { chromium } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 
-const BASE = 'http://localhost:5173';
+// Point BASE_URL / KEYTAG_CONFIG_DIR / KEYTAG_DATA_DIR elsewhere to run next to another dev server.
+const BASE = process.env.BASE_URL ?? 'http://localhost:5173';
 const OUT = 'docs/screenshots';
 fs.mkdirSync(OUT, { recursive: true });
-const env = { ...process.env, IDP_CONFIG_DIR: 'dev/config.d', IDP_DATA_DIR: 'dev/data' };
+const env = {
+	KEYTAG_CONFIG_DIR: 'dev/config.d',
+	KEYTAG_DATA_DIR: 'dev/data',
+	...process.env
+};
 const cli = (...a) =>
-	execFileSync('npx', ['tsx', 'src/cli/idp.ts', ...a], { env, encoding: 'utf8' });
+	execFileSync('npx', ['tsx', 'src/cli/keytag.ts', ...a], { env, encoding: 'utf8' });
 
 const browser = await chromium.launch();
 

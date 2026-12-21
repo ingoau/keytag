@@ -104,7 +104,7 @@ export const load: PageServerLoad = async (event) => {
 					canWrite: canWriteConfig(rt),
 					writableDir: rt.configs.isWritableDir(),
 					hasFiles: c.fileCount > 0,
-					name: c.branding.name === 'idp' ? '' : c.branding.name,
+					name: c.branding.name === 'keytag' ? '' : c.branding.name,
 					hue: c.branding.hue
 				}
 			};
@@ -190,7 +190,7 @@ export const actions: Actions = {
 		await audit(rt, {
 			action: 'setup.config_written',
 			actor: { id: null, name: 'setup wizard', ip: event.locals.ip, via: 'portal' },
-			details: { file: 'idp.yaml', url: v.input.url }
+			details: { file: 'keytag.yaml', url: v.input.url }
 		});
 		redirect(303, '/setup?step=account');
 	},

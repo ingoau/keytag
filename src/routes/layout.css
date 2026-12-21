@@ -7,78 +7,78 @@
 @custom-variant dark (@media (prefers-color-scheme: dark));
 
 /*
- * Stable tokens. Custom CSS (branding.css) can override any --idp-* variable.
- * The brand colours (--idp-highlight, --idp-accent, --idp-ring, --idp-tint) are generated
+ * Stable tokens. Custom CSS (branding.css) can override any --keytag-* variable.
+ * The brand colours (--keytag-highlight, --keytag-accent, --keytag-ring, --keytag-tint) are generated
  * from branding.hue on the server and injected by the root layout.
  */
 :root {
-	--idp-highlight: #ffcc59;
-	--idp-accent: #936e00;
-	--idp-ring: #eab532;
-	--idp-tint: #fef0d4;
-	--idp-todo: #f59e0b; /* amber underline: needs doing */
-	--idp-page: #fafafa;
-	--idp-card: #ffffff;
-	--idp-border: #e4e4e7;
-	--idp-border-soft: #f0f0f2;
-	--idp-ink: #18181b;
-	--idp-ink-2: #3f3f46;
-	--idp-muted: #71717a;
-	--idp-faint: #6f6f78; /* ≥4.5:1 on page and card: it's used for real text */
-	--idp-field: #f4f4f5;
-	--idp-danger: #dc2626;
-	--idp-ok: #16a34a;
-	--idp-radius: 14px;
-	--idp-font: 'Lexend Variable', 'Lexend', ui-sans-serif, system-ui, sans-serif;
-	--idp-script: 'Caveat', 'Lexend Variable', cursive;
-	--idp-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+	--keytag-highlight: #ffcc59;
+	--keytag-accent: #936e00;
+	--keytag-ring: #eab532;
+	--keytag-tint: #fef0d4;
+	--keytag-todo: #f59e0b; /* amber underline: needs doing */
+	--keytag-page: #fafafa;
+	--keytag-card: #ffffff;
+	--keytag-border: #e4e4e7;
+	--keytag-border-soft: #f0f0f2;
+	--keytag-ink: #18181b;
+	--keytag-ink-2: #3f3f46;
+	--keytag-muted: #71717a;
+	--keytag-faint: #6f6f78; /* ≥4.5:1 on page and card: it's used for real text */
+	--keytag-field: #f4f4f5;
+	--keytag-danger: #dc2626;
+	--keytag-ok: #16a34a;
+	--keytag-radius: 14px;
+	--keytag-font: 'Lexend Variable', 'Lexend', ui-sans-serif, system-ui, sans-serif;
+	--keytag-script: 'Caveat', 'Lexend Variable', cursive;
+	--keytag-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 	color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--idp-todo: #fbbf24;
-		--idp-page: #111113;
-		--idp-card: #18181b;
-		--idp-border: #2a2a2e;
-		--idp-border-soft: #232327;
-		--idp-ink: #fafafa;
-		--idp-ink-2: #d4d4d8;
-		--idp-muted: #a1a1aa;
-		--idp-faint: #8b8b93;
-		--idp-field: #232327;
-		--idp-danger: #f87171;
-		--idp-ok: #4ade80;
+		--keytag-todo: #fbbf24;
+		--keytag-page: #111113;
+		--keytag-card: #18181b;
+		--keytag-border: #2a2a2e;
+		--keytag-border-soft: #232327;
+		--keytag-ink: #fafafa;
+		--keytag-ink-2: #d4d4d8;
+		--keytag-muted: #a1a1aa;
+		--keytag-faint: #8b8b93;
+		--keytag-field: #232327;
+		--keytag-danger: #f87171;
+		--keytag-ok: #4ade80;
 	}
 }
 
 @theme inline {
-	--font-sans: var(--idp-font);
-	--font-script: var(--idp-script);
-	--font-mono: var(--idp-mono);
-	--color-page: var(--idp-page);
-	--color-card: var(--idp-card);
-	--color-line: var(--idp-border);
-	--color-line-soft: var(--idp-border-soft);
-	--color-ink: var(--idp-ink);
-	--color-ink-2: var(--idp-ink-2);
-	--color-muted: var(--idp-muted);
-	--color-faint: var(--idp-faint);
-	--color-field: var(--idp-field);
-	--color-highlight: var(--idp-highlight);
-	--color-accent: var(--idp-accent);
-	--color-ring: var(--idp-ring);
-	--color-tint: var(--idp-tint);
-	--color-todo: var(--idp-todo);
-	--color-danger: var(--idp-danger);
-	--color-ok: var(--idp-ok);
-	--radius-card: var(--idp-radius);
+	--font-sans: var(--keytag-font);
+	--font-script: var(--keytag-script);
+	--font-mono: var(--keytag-mono);
+	--color-page: var(--keytag-page);
+	--color-card: var(--keytag-card);
+	--color-line: var(--keytag-border);
+	--color-line-soft: var(--keytag-border-soft);
+	--color-ink: var(--keytag-ink);
+	--color-ink-2: var(--keytag-ink-2);
+	--color-muted: var(--keytag-muted);
+	--color-faint: var(--keytag-faint);
+	--color-field: var(--keytag-field);
+	--color-highlight: var(--keytag-highlight);
+	--color-accent: var(--keytag-accent);
+	--color-ring: var(--keytag-ring);
+	--color-tint: var(--keytag-tint);
+	--color-todo: var(--keytag-todo);
+	--color-danger: var(--keytag-danger);
+	--color-ok: var(--keytag-ok);
+	--radius-card: var(--keytag-radius);
 }
 
 html {
-	background: var(--idp-page);
-	color: var(--idp-ink);
-	font-family: var(--idp-font);
+	background: var(--keytag-page);
+	color: var(--keytag-ink);
+	font-family: var(--keytag-font);
 	-webkit-font-smoothing: antialiased;
 	font-feature-settings: 'ss01';
 }
@@ -90,13 +90,13 @@ body {
 /* The brand ring is light (amber on off-white is ~1.8:1), so the outline mixes in ink:
    ≥3:1 against the page in both schemes, still in the brand's hue. */
 :root {
-	--idp-focus: color-mix(in oklab, var(--idp-ring) 55%, var(--idp-ink));
+	--keytag-focus: color-mix(in oklab, var(--keytag-ring) 55%, var(--keytag-ink));
 }
 :focus-visible {
-	outline: 2px solid var(--idp-focus);
+	outline: 2px solid var(--keytag-focus);
 	outline-offset: 2px;
 }
-.idp-initials::before {
+.keytag-initials::before {
 	content: attr(data-initials);
 }
 /* j/k list rows get real focus; keep the ring inside the card. */
@@ -116,119 +116,125 @@ body {
 }
 
 ::selection {
-	background: var(--idp-highlight);
+	background: var(--keytag-highlight);
 	color: #18181b;
 }
 
 /* Hand-written headings and greetings */
-.idp-script {
-	font-family: var(--idp-script);
+.keytag-script {
+	font-family: var(--keytag-script);
 	font-weight: 700;
 	letter-spacing: 0.005em;
 	line-height: 1.05;
 }
 
 /* Form controls */
-.idp-input {
+.keytag-input {
 	width: 100%;
 	border-radius: 12px;
-	border: 1px solid var(--idp-border);
-	background: var(--idp-card);
+	border: 1px solid var(--keytag-border);
+	background: var(--keytag-card);
 	padding: 0.7rem 0.95rem;
 	font-size: 0.95rem;
-	color: var(--idp-ink);
+	color: var(--keytag-ink);
 	transition:
 		border-color 0.15s,
 		box-shadow 0.15s;
 }
-.idp-input::placeholder {
-	color: var(--idp-faint);
+.keytag-input::placeholder {
+	color: var(--keytag-faint);
 }
-.idp-input:focus {
+.keytag-input:focus {
 	outline: none;
-	border-color: var(--idp-focus);
-	box-shadow: 0 0 0 3px color-mix(in oklab, var(--idp-ring) 35%, transparent);
+	border-color: var(--keytag-focus);
+	box-shadow: 0 0 0 3px color-mix(in oklab, var(--keytag-ring) 35%, transparent);
 }
-.idp-input[readonly] {
-	background: var(--idp-field);
-	color: var(--idp-ink-2);
+.keytag-input[readonly] {
+	background: var(--keytag-field);
+	color: var(--keytag-ink-2);
 }
-.idp-input:disabled {
-	background: var(--idp-field);
-	color: var(--idp-muted);
+.keytag-input:disabled {
+	background: var(--keytag-field);
+	color: var(--keytag-muted);
 }
-.idp-input[aria-invalid='true'] {
-	border-color: var(--idp-danger);
+.keytag-input[aria-invalid='true'] {
+	border-color: var(--keytag-danger);
 }
-.idp-label {
+.keytag-label {
 	display: block;
 	font-size: 0.85rem;
 	font-weight: 600;
 	margin-bottom: 0.4rem;
 }
-.idp-hint {
+.keytag-hint {
 	font-size: 0.75rem;
-	color: var(--idp-muted);
+	color: var(--keytag-muted);
 	margin-top: 0.4rem;
 }
 
-/* Bordered list cards */
-.idp-card {
-	background: var(--idp-card);
-	border: 1px solid var(--idp-border);
-	border-radius: var(--idp-radius);
-}
-.idp-list > * + * {
-	border-top: 1px solid var(--idp-border-soft);
+/* The keytag logo's punched hole matches whatever it sits on (src/lib/logo.ts). */
+.kt-hole {
+	fill: var(--keytag-logo-hole, var(--keytag-page));
 }
 
-.idp-section-title {
+/* Bordered list cards */
+.keytag-card {
+	--keytag-logo-hole: var(--keytag-card);
+	background: var(--keytag-card);
+	border: 1px solid var(--keytag-border);
+	border-radius: var(--keytag-radius);
+}
+.keytag-list > * + * {
+	border-top: 1px solid var(--keytag-border-soft);
+}
+
+.keytag-section-title {
 	font-size: 0.95rem;
 	font-weight: 600;
 	margin-bottom: 0.6rem;
 }
 
-.idp-link {
-	color: var(--idp-muted);
+.keytag-link {
+	color: var(--keytag-muted);
 	transition: color 0.15s;
 }
-.idp-link:hover {
-	color: var(--idp-ink);
+.keytag-link:hover {
+	color: var(--keytag-ink);
 }
 
 /* Small text links and buttons: on phones, grow the hit area to ≥24px without moving the
    text (inline padding doesn't change line height; buttons pull it back with margins). */
 @media (max-width: 767px) {
-	.idp-link,
-	.idp-tap {
+	.keytag-link,
+	.keytag-tap {
 		padding-block: 0.3rem;
 	}
-	button.idp-link,
-	button.idp-tap,
-	a.idp-tap.inline-block {
+	button.keytag-link,
+	button.keytag-tap,
+	a.keytag-tap.inline-block {
 		margin-block: -0.3rem;
 	}
 }
 
 kbd,
-.idp-kbd {
+.keytag-kbd {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	min-width: 1.3rem;
 	height: 1.3rem;
 	padding: 0 0.3rem;
-	font-family: var(--idp-font);
+	font-family: var(--keytag-font);
 	font-size: 0.7rem;
-	color: var(--idp-muted);
-	border: 1px solid var(--idp-border);
+	color: var(--keytag-muted);
+	border: 1px solid var(--keytag-border);
 	border-radius: 6px;
-	background: var(--idp-card);
+	background: var(--keytag-card);
 }
 
 code,
-.idp-mono {
-	font-family: var(--idp-mono);
+.keytag-mono {
+	font-family: var(--keytag-mono);
 	font-size: 0.86em;
 }
 
@@ -253,28 +259,28 @@ code,
  * Reduced motion: the global rule above shortens every animation to ~0.
  */
 :root {
-	--idp-ease-emph: cubic-bezier(0.2, 0, 0, 1);
-	--idp-ease-in: cubic-bezier(0.4, 0, 1, 1);
-	--idp-spring: cubic-bezier(0.34, 1.4, 0.64, 1); /* a touch of overshoot */
+	--keytag-ease-emph: cubic-bezier(0.2, 0, 0, 1);
+	--keytag-ease-in: cubic-bezier(0.4, 0, 1, 1);
+	--keytag-spring: cubic-bezier(0.34, 1.4, 0.64, 1); /* a touch of overshoot */
 }
 
-@keyframes idp-fade-in {
+@keyframes keytag-fade-in {
 	from {
 		opacity: 0;
 	}
 }
-@keyframes idp-fade-out {
+@keyframes keytag-fade-out {
 	to {
 		opacity: 0;
 	}
 }
-@keyframes idp-scale-in {
+@keyframes keytag-scale-in {
 	from {
 		opacity: 0;
 		transform: scale(0.96);
 	}
 }
-@keyframes idp-scale-out {
+@keyframes keytag-scale-out {
 	to {
 		opacity: 0;
 		transform: scale(0.98);
@@ -282,77 +288,77 @@ code,
 }
 
 /* Dimmed backdrop behind dialogs (drawers bring their own) */
-.idp-overlay[data-state='open'] {
-	animation: idp-fade-in 0.24s var(--idp-ease-emph);
+.keytag-overlay[data-state='open'] {
+	animation: keytag-fade-in 0.24s var(--keytag-ease-emph);
 }
-.idp-overlay[data-state='closed'] {
-	animation: idp-fade-out 0.16s var(--idp-ease-in) forwards;
+.keytag-overlay[data-state='closed'] {
+	animation: keytag-fade-out 0.16s var(--keytag-ease-in) forwards;
 }
 
 /* Centred dialogs */
-.idp-dialog[data-state='open'] {
-	animation: idp-scale-in 0.26s var(--idp-ease-emph);
+.keytag-dialog[data-state='open'] {
+	animation: keytag-scale-in 0.26s var(--keytag-ease-emph);
 }
-.idp-dialog[data-state='closed'] {
-	animation: idp-scale-out 0.15s var(--idp-ease-in) forwards;
+.keytag-dialog[data-state='closed'] {
+	animation: keytag-scale-out 0.15s var(--keytag-ease-in) forwards;
 }
 
 /* Dropdown and context menus grow out of whatever opened them */
-.idp-menu {
+.keytag-menu {
 	transform-origin: var(--bits-floating-transform-origin, top);
 }
-.idp-menu[data-state='open'] {
-	animation: idp-scale-in 0.18s var(--idp-ease-emph);
+.keytag-menu[data-state='open'] {
+	animation: keytag-scale-in 0.18s var(--keytag-ease-emph);
 }
-.idp-menu[data-state='closed'] {
-	animation: idp-scale-out 0.12s var(--idp-ease-in) forwards;
+.keytag-menu[data-state='closed'] {
+	animation: keytag-scale-out 0.12s var(--keytag-ease-in) forwards;
 }
 
 /*
- * Pages. The content column of every shell is `.idp-page`. Switching pages is a view
+ * Pages. The content column of every shell is `.keytag-page`. Switching pages is a view
  * transition (root layout's onNavigate): only the content scales in and the sidebar stays put
  * (everything else keeps the browser's matched cross-fade, so unchanged pixels don't flicker).
  * Scaling pivots on the middle of what's on screen, not the middle of a long page. On the first load (and in browsers without view
  * transitions) the same move runs as a plain animation; once view transitions have taken
  * over, `html[data-vt]` turns that off so it doesn't play twice.
  */
-.idp-page {
-	view-transition-name: idp-page;
+.keytag-page {
+	view-transition-name: keytag-page;
 }
-html:not([data-vt]) .idp-page {
+html:not([data-vt]) .keytag-page {
 	transform-origin: 50% min(50%, 50vh);
-	animation: idp-scale-in 0.3s var(--idp-ease-emph) backwards;
+	animation: keytag-scale-in 0.3s var(--keytag-ease-emph) backwards;
 }
-::view-transition-group(idp-page) {
+::view-transition-group(keytag-page) {
 	animation: none;
 }
 /* The old page just goes: its snapshot would be drawn at the new page's size and place (the
    group doesn't morph), which looks wrong when the shell or scroll position changes. */
-::view-transition-old(idp-page) {
+::view-transition-old(keytag-page) {
 	animation: none;
 	opacity: 0;
 }
-::view-transition-new(idp-page) {
+::view-transition-new(keytag-page) {
 	transform-origin: 50% min(50%, 50vh);
-	animation: idp-scale-in 0.26s var(--idp-ease-emph) both;
+	animation: keytag-scale-in 0.26s var(--keytag-ease-emph) both;
 }
 /* Phone tab bars and the sticky admin top bar sit over the page. Give them their own layers
    (stacked above the page's, in paint order) so the incoming page can't draw over them, and
    just swap them without animating. */
-.idp-tabbar {
-	view-transition-name: idp-tabbar;
+.keytag-tabbar {
+	view-transition-name: keytag-tabbar;
 }
-.idp-topbar {
-	view-transition-name: idp-topbar;
+.keytag-topbar {
+	view-transition-name: keytag-topbar;
 }
-::view-transition-group(idp-tabbar),
-::view-transition-group(idp-topbar),
-::view-transition-new(idp-tabbar),
-::view-transition-new(idp-topbar) {
+::view-transition-group(keytag-tabbar),
+::view-transition-group(keytag-topbar),
+::view-transition-new(keytag-tabbar),
+::view-transition-new(keytag-topbar) {
 	animation: none;
 }
-::view-transition-old(idp-tabbar),
-::view-transition-old(idp-topbar) {
+::view-transition-old(keytag-tabbar),
+::view-transition-old(keytag-topbar) {
 	display: none;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -364,12 +370,12 @@ html:not([data-vt]) .idp-page {
 }
 
 /* A small "done!" bounce for things like Copy → Copied */
-@keyframes idp-pop {
+@keyframes keytag-pop {
 	from {
 		opacity: 0.4;
 		transform: scale(0.85);
 	}
 }
-.idp-pop {
-	animation: idp-pop 0.32s var(--idp-spring);
+.keytag-pop {
+	animation: keytag-pop 0.32s var(--keytag-spring);
 }

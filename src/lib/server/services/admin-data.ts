@@ -173,7 +173,7 @@ function personRow(rt: Runtime, u: User, idx: FactorIndex): PersonRow {
 
 /** Activity that doesn't change anyone's row (sign-ins and app traffic). */
 export const QUIET_ACTIVITY =
-	/^(signin\.|oidc\.error|consent\.|_idp_|client\.secret_revealed|migration\.handoff)/;
+	/^(signin\.|oidc\.error|consent\.|_keytag_|client\.secret_revealed|migration\.handoff)/;
 
 const PEOPLE_TTL = 60e3;
 

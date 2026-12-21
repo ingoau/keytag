@@ -141,7 +141,7 @@ export async function finish(
 			client: `fa:${cont.rule.host}`
 		});
 		if (base !== rt.config.url) {
-			// Another domain: idp must set the cookie from its host under that domain.
+			// Another domain: keytag must set the cookie from its host under that domain.
 			const h = faHandoff(rt, token, cont.rd, base);
 			cookies.set(FA_NONCE, h.nonce, {
 				path: '/fa',

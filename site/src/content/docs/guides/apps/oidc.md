@@ -1,11 +1,11 @@
 ---
 title: Any OIDC app
-description: Everything an OpenID Connect app needs to sign in with idp, the claims it receives, and the options that matter.
+description: Everything an OpenID Connect app needs to sign in with keytag, the claims it receives, and the options that matter.
 ---
 
-idp is a standard OpenID Connect provider built on panva's `oidc-provider` (an OpenID Certified
+keytag is a standard OpenID Connect provider built on panva's `oidc-provider` (an OpenID Certified
 implementation). If an app has a "Sign in with OpenID Connect", "Generic OAuth" or "SSO" setting, it can
-use idp. Per-app pages in this section are worked examples of the same steps.
+use keytag. Per-app pages in this section are worked examples of the same steps.
 
 ## 1. Declare the client
 
@@ -29,7 +29,7 @@ exactly; if it doesn't, admins get a [screen with the fix](/getting-started/firs
 | Issuer / authority / provider URL | `https://id.home.example` |
 | Discovery URL | `https://id.home.example/.well-known/openid-configuration` |
 | Client ID | the key, e.g. `myapp` |
-| Client secret | **Admin → Apps → *app***, or `docker exec idp idp secret show myapp` |
+| Client secret | **Admin → Apps → *app***, or `docker exec keytag keytag secret show myapp` |
 | Scopes | `openid profile email groups` (add `offline_access` for refresh tokens) |
 | Authorization endpoint | `https://id.home.example/oidc/auth` |
 | Token endpoint | `https://id.home.example/oidc/token` |
@@ -40,8 +40,8 @@ exactly; if it doesn't, admins get a [screen with the fix](/getting-started/firs
 | Signing algorithm | RS256 |
 | Username claim | `preferred_username` |
 
-Apps that run on the same server as idp must be able to reach `https://id.home.example` from inside
-their container. If discovery times out, see [hairpin DNS](/reference/troubleshooting/#apps-cant-reach-idp-hairpin-dns).
+Apps that run on the same server as keytag must be able to reach `https://id.home.example` from inside
+their container. If discovery times out, see [hairpin DNS](/reference/troubleshooting/#apps-cant-reach-keytag-hairpin-dns).
 
 ## Claims
 
@@ -75,9 +75,9 @@ Public clients must use PKCE with S256. Confidential clients may use it too, and
 ## Logout
 
 - **RP-initiated logout:** send people to the end-session endpoint; they come back to one of
-  `post_logout_redirect_uris` (default: the client's `url`). Signing out from an app also ends the idp
+  `post_logout_redirect_uris` (default: the client's `url`). Signing out from an app also ends the keytag
   session and tells the other apps.
-- **Back-channel logout:** set `backchannel_logout_uri` and idp calls it when someone signs out, is
+- **Back-channel logout:** set `backchannel_logout_uri` and keytag calls it when someone signs out, is
   disabled or deleted, loses access to the app, or has a session revoked.
 
 ## Refresh tokens
@@ -90,7 +90,7 @@ ID tokens last 10 minutes.
 The secret is `HMAC(master key, client ID, generation)`: nothing is stored, and it's identical after a
 restore. **Rotate** on the app's admin page; the previous secret keeps working for 24 hours while you
 update the app. To use a secret you manage yourself, set `secret: { file: … }`, `{ env: … }` or
-`{ hash: … }`. `secret_prefix: true` prefixes derived secrets with `idp_` so secret scanners recognise
+`{ hash: … }`. `secret_prefix: true` prefixes derived secrets with `keytag_` so secret scanners recognise
 them.
 
 ## Moving from another identity provider

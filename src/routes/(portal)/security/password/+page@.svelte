@@ -37,25 +37,25 @@
 			};
 		}}
 	>
-		<label class="idp-label" for="pw">{data.has ? 'New password' : 'Password'}</label>
+		<label class="keytag-label" for="pw">{data.has ? 'New password' : 'Password'}</label>
 		<!-- svelte-ignore a11y_autofocus -->
 		<input
 			id="pw"
 			name="password"
 			type="password"
-			class="idp-input"
+			class="keytag-input"
 			bind:value={pw}
 			autocomplete="new-password"
 			maxlength={data.rules.max}
 			autofocus
 			required
 		/>
-		<label class="idp-label mt-4" for="again">Type it again</label>
+		<label class="keytag-label mt-4" for="again">Type it again</label>
 		<input
 			id="again"
 			name="again"
 			type="password"
-			class="idp-input"
+			class="keytag-input"
 			bind:value={again}
 			autocomplete="new-password"
 			maxlength={data.rules.max}
@@ -90,5 +90,5 @@
 			Save password
 		</Button>
 	</form>
-	<p class="mt-4 text-center text-sm"><a class="idp-link" href={data.returnTo}>Cancel</a></p>
+	<p class="mt-4 text-center text-sm"><a class="keytag-link" href={data.returnTo}>Cancel</a></p>
 </SetupShell>

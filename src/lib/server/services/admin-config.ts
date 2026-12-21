@@ -1,5 +1,5 @@
 // Read model for the admin Config page: files and what they define, recent config events,
-// `idp plan` output and the values the writable-mode editors start from. Pure server code.
+// `keytag plan` output and the values the writable-mode editors start from. Pure server code.
 import type { Runtime } from '../runtime.ts';
 import { formatPlan, type PlanLine } from '../config/plan.ts';
 import type { Problem } from '../config/load.ts';

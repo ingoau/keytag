@@ -79,7 +79,7 @@
 	>
 		<a href="/admin" class="block leading-tight">
 			<span class="text-[0.95rem] font-bold">{brand}</span>
-			<span class="idp-script block text-[1.35rem] text-accent">admin</span>
+			<span class="keytag-script block text-[1.35rem] text-accent">admin</span>
 		</a>
 		<nav aria-label="Admin" class="mt-10 flex flex-col gap-4 text-[0.95rem]">
 			{#each nav as n (n.href)}
@@ -126,11 +126,11 @@
 
 	<!-- Mobile top bar -->
 	<header
-		class="idp-topbar sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-line bg-page/95 px-5 py-3.5 backdrop-blur md:hidden"
+		class="keytag-topbar sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-line bg-page/95 px-5 py-3.5 backdrop-blur md:hidden"
 	>
 		<a href="/admin" class="flex min-w-0 items-baseline gap-2">
 			<span class="truncate text-lg font-bold">{brand}</span>
-			<span class="idp-script text-[1.4rem] text-accent">admin</span>
+			<span class="keytag-script text-[1.4rem] text-accent">admin</span>
 		</a>
 		<div class="flex shrink-0 items-center gap-2.5">
 			<button
@@ -153,7 +153,7 @@
 	<main
 		id="main"
 		tabindex="-1"
-		class="idp-page min-w-0 flex-1 px-5 pt-6 pb-28 outline-none md:px-0 md:pt-12 md:pr-[44px] md:pb-16 lg:pr-[60px]"
+		class="keytag-page min-w-0 flex-1 px-5 pt-6 pb-28 outline-none md:px-0 md:pt-12 md:pr-[44px] md:pb-16 lg:pr-[60px]"
 	>
 		<div class="max-w-[1100px]">
 			{#if !configOk && !path.startsWith('/admin/config')}
@@ -175,7 +175,7 @@
 	<!-- Mobile tabs -->
 	<nav
 		aria-label="Admin"
-		class="idp-tabbar fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 overflow-x-clip border-t border-line bg-page px-2 pt-2 pb-[max(env(safe-area-inset-bottom),0.75rem)] md:hidden"
+		class="keytag-tabbar fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 overflow-x-clip border-t border-line bg-page px-2 pt-2 pb-[max(env(safe-area-inset-bottom),0.75rem)] md:hidden"
 	>
 		{#each tabs as t (t.href)}
 			<a

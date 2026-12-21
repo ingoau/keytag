@@ -22,7 +22,7 @@ async function link(rt: ReturnType<typeof testRt>, userId: string, purpose = 'se
 }
 
 describe('setupContext (who may register a passkey)', () => {
-	it('rejects the idp_login cookie replayed as idp_setup', async () => {
+	it('rejects the keytag_login cookie replayed as keytag_setup', async () => {
 		const rt = testRt();
 		const victim = await addUser(rt, { password_hash: 'x' });
 		const login = signToken(rt.keys, 'login', { login: 'victim', userId: victim }, 60e3);

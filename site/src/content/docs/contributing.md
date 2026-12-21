@@ -1,9 +1,9 @@
 ---
 title: Contributing
-description: Run idp locally, run the tests, and find your way around the code.
+description: Run keytag locally, run the tests, and find your way around the code.
 ---
 
-idp is pre-1.0 and its licence isn't decided yet, so outside pull requests are on hold until it is.
+keytag is pre-1.0 and its licence isn't decided yet, so outside pull requests are on hold until it is.
 Bug reports, reproduction steps and documentation fixes in issues are very welcome. For security issues,
 see [Security](/reference/security/#reporting-a-vulnerability).
 
@@ -46,7 +46,7 @@ comment-preserving edits.
 | `src/lib/server/services/` | People, groups, invites, join requests, audit, webhooks, email |
 | `src/lib/components/` | Shared UI: `Mark`, `Button`, `AuthShell`, `PortalShell`, `Doodle`, … |
 | `src/routes/` | Portal, `admin/`, `interaction/[uid]`, `signin`, `setup`, `api/*` |
-| `src/cli/` | The `idp` command |
+| `src/cli/` | The `keytag` command |
 | `site/` | This website (Astro + Starlight) |
 
 ## UI conventions

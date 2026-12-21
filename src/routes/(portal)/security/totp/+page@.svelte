@@ -55,7 +55,7 @@
 			};
 		}}
 	>
-		<p class="idp-label" id="totp-code-label">Then enter the 6-digit code it shows</p>
+		<p class="keytag-label" id="totp-code-label">Then enter the 6-digit code it shows</p>
 		<div class="mt-3">
 			<CodeInput
 				labelledby="totp-code-label"
@@ -78,7 +78,7 @@
 	</form>
 	<p class="mt-4 text-center text-sm">
 		<a
-			class="idp-link"
+			class="keytag-link"
 			href={data.returnTo}
 			data-sveltekit-reload={/^https?:/.test(data.returnTo) || undefined}
 		>

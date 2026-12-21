@@ -23,7 +23,7 @@ test('verify: signed out → sign-in redirect; bypass paths allowed', async ({ r
 		maxRedirects: 0
 	});
 	expect(nginx.status()).toBe(401);
-	expect(nginx.headers()['x-idp-redirect']).toContain('/fa/start?rd=');
+	expect(nginx.headers()['x-keytag-redirect']).toContain('/fa/start?rd=');
 	// nginx style never reads X-Forwarded-Uri (nginx passes the client's own on): a bypass
 	// path there doesn't open the app.
 	const mixed = await request.get('/verify', {
@@ -47,10 +47,10 @@ test('verify: signed in member gets identity headers', async ({ page, context })
 	await passThrough(page);
 	await expect.poll(() => reached).toBe(true);
 	const cookies = await context.cookies('http://localhost:5173');
-	const fa = cookies.find((c) => c.name === 'idp_fa');
+	const fa = cookies.find((c) => c.name === 'keytag_fa');
 	expect(fa).toBeTruthy();
 	const r = await page.request.get('/verify', {
-		headers: { ...fwd, cookie: `idp_fa=${fa!.value}` },
+		headers: { ...fwd, cookie: `keytag_fa=${fa!.value}` },
 		maxRedirects: 0
 	});
 	expect(r.status()).toBe(200);

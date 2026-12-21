@@ -1,4 +1,4 @@
-// `idp backup`: a consistent SQLite snapshot (online backup API, safe while idp runs)
+// `keytag backup`: a consistent SQLite snapshot (online backup API, safe while keytag runs)
 // plus master.key when it lives in the data dir. Writes a directory or a .tar.gz.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -6,12 +6,12 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import Database from 'better-sqlite3';
 
-/** Where `idp backup` writes when no --out is given: <data dir>/backups. */
+/** Where `keytag backup` writes when no --out is given: <data dir>/backups. */
 export const BACKUPS_DIR = 'backups';
 
 export function defaultBackupPath(dataDir: string, now = new Date()): string {
 	const stamp = now.toISOString().replace(/[:.]/g, '-').slice(0, 19);
-	return path.join(dataDir, BACKUPS_DIR, `idp-backup-${stamp}.tar.gz`);
+	return path.join(dataDir, BACKUPS_DIR, `keytag-backup-${stamp}.tar.gz`);
 }
 
 export interface BackupResult {
@@ -75,11 +75,12 @@ export async function backup(
 	env = process.env,
 	version = '0'
 ): Promise<BackupResult> {
-	const dbFile = path.join(dataDir, 'idp.db');
-	if (!fs.existsSync(dbFile)) throw new Error(`No database at ${dbFile}. Is IDP_DATA_DIR right?`);
-	const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'idp-backup-'));
+	const dbFile = path.join(dataDir, 'keytag.db');
+	if (!fs.existsSync(dbFile))
+		throw new Error(`No database at ${dbFile}. Is KEYTAG_DATA_DIR right?`);
+	const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'keytag-backup-'));
 	try {
-		const snap = path.join(tmpDir, 'idp.db');
+		const snap = path.join(tmpDir, 'keytag.db');
 		const src = new Database(dbFile, { fileMustExist: true });
 		try {
 			await src.backup(snap);
@@ -87,24 +88,25 @@ export async function backup(
 			src.close();
 		}
 		const entries: { name: string; data: Buffer; mode?: number }[] = [
-			{ name: 'idp.db', data: fs.readFileSync(snap) }
+			{ name: 'keytag.db', data: fs.readFileSync(snap) }
 		];
 		const keyFile = path.join(dataDir, 'master.key');
 		let keyNote: string;
-		if (env.IDP_MASTER_KEY_FILE)
-			keyNote = `master key not included: it comes from IDP_MASTER_KEY_FILE (${env.IDP_MASTER_KEY_FILE}); back that up separately`;
-		else if (env.IDP_MASTER_KEY)
-			keyNote = 'master key not included: it comes from IDP_MASTER_KEY; keep a copy of that value';
+		if (env.KEYTAG_MASTER_KEY_FILE)
+			keyNote = `master key not included: it comes from KEYTAG_MASTER_KEY_FILE (${env.KEYTAG_MASTER_KEY_FILE}); back that up separately`;
+		else if (env.KEYTAG_MASTER_KEY)
+			keyNote =
+				'master key not included: it comes from KEYTAG_MASTER_KEY; keep a copy of that value';
 		else if (fs.existsSync(keyFile)) {
 			entries.push({ name: 'master.key', data: fs.readFileSync(keyFile) });
 			keyNote = 'master.key included: keep this backup somewhere safe, it can decrypt everything';
 		} else keyNote = 'no master.key found';
 		const manifest = {
-			idp: version,
+			keytag: version,
 			created: new Date().toISOString(),
 			files: entries.map((e) => e.name),
 			restore:
-				'Stop idp, run `idp restore <this backup>` (add --force to replace an existing data dir), start idp.'
+				'Stop keytag, run `keytag restore <this backup>` (add --force to replace an existing data dir), start keytag.'
 		};
 		entries.push({
 			name: 'backup.json',
@@ -165,7 +167,7 @@ function checkSnapshot(file: string, maxSchema: number): { schema: number; users
 		const schema = db.pragma('user_version', { simple: true }) as number;
 		if (schema > maxSchema)
 			throw new Error(
-				`The backup comes from a newer idp (schema ${schema}, this one knows ${maxSchema}). Restore it with that version or newer.`
+				`The backup comes from a newer keytag (schema ${schema}, this one knows ${maxSchema}). Restore it with that version or newer.`
 			);
 		const users = (db.prepare('SELECT count(*) AS n FROM users').get() as { n: number }).n;
 		db.pragma('journal_mode = DELETE');
@@ -176,7 +178,7 @@ function checkSnapshot(file: string, maxSchema: number): { schema: number; users
 }
 
 /**
- * Whether another connection (a running idp) has the database open: an exclusive lock can't be
+ * Whether another connection (a running keytag) has the database open: an exclusive lock can't be
  * taken while it does, and deleting its -wal/-shm under it would corrupt it.
  */
 export function dbInUse(file: string): boolean {
@@ -200,9 +202,9 @@ export function dbInUse(file: string): boolean {
 }
 
 /**
- * `idp restore`: put a backup into a data dir. Refuses a data dir that already has files
+ * `keytag restore`: put a backup into a data dir. Refuses a data dir that already has files
  * unless `force`; checks the database (SQLite integrity check, known schema version) before
- * anything in the data dir is touched. idp must not be running on that data dir.
+ * anything in the data dir is touched. keytag must not be running on that data dir.
  */
 export function restore(
 	src: string,
@@ -211,54 +213,54 @@ export function restore(
 ): RestoreResult {
 	const env = opts.env ?? process.env;
 	const entries = readBackup(src);
-	const db = entries.find((e) => e.name === 'idp.db');
-	if (!db) throw new Error(`${src} has no idp.db; is it an idp backup?`);
+	const db = entries.find((e) => e.name === 'keytag.db');
+	if (!db) throw new Error(`${src} has no keytag.db; is it a keytag backup?`);
 	const key = entries.find((e) => e.name === 'master.key');
-	// backups/ is where `idp backup` puts them by default; it doesn't count as data.
+	// backups/ is where `keytag backup` puts them by default; it doesn't count as data.
 	const present = fs.existsSync(dataDir)
 		? fs.readdirSync(dataDir).filter((n) => n !== BACKUPS_DIR)
 		: [];
 	if (present.length && !opts.force)
 		throw new Error(
-			`${dataDir} isn’t empty. Stop idp and pass --force to replace its database${key ? ' and master.key' : ''}.`
+			`${dataDir} isn’t empty. Stop keytag and pass --force to replace its database${key ? ' and master.key' : ''}.`
 		);
 
-	if (dbInUse(path.join(dataDir, 'idp.db')))
+	if (dbInUse(path.join(dataDir, 'keytag.db')))
 		throw new Error(
-			`${path.join(dataDir, 'idp.db')} is in use (is idp still running?). Stop it, then restore.`
+			`${path.join(dataDir, 'keytag.db')} is in use (is keytag still running?). Stop it, then restore.`
 		);
 
 	// Check the snapshot in a scratch copy first, so a bad backup leaves the data dir alone.
 	fs.mkdirSync(dataDir, { recursive: true, mode: 0o700 });
-	const tmp = path.join(dataDir, `.idp-restore-${process.pid}.db`);
+	const tmp = path.join(dataDir, `.keytag-restore-${process.pid}.db`);
 	let checked: { schema: number; users: number };
 	try {
 		fs.writeFileSync(tmp, db.data, { mode: 0o600 });
 		checked = checkSnapshot(tmp, opts.maxSchema);
-		for (const f of ['idp.db-wal', 'idp.db-shm', 'idp.db-journal'])
+		for (const f of ['keytag.db-wal', 'keytag.db-shm', 'keytag.db-journal'])
 			fs.rmSync(path.join(dataDir, f), { force: true });
-		fs.renameSync(tmp, path.join(dataDir, 'idp.db'));
+		fs.renameSync(tmp, path.join(dataDir, 'keytag.db'));
 	} finally {
 		fs.rmSync(tmp, { force: true });
 	}
 
-	const files = ['idp.db'];
+	const files = ['keytag.db'];
 	let keyNote: string;
 	if (key) {
 		fs.writeFileSync(path.join(dataDir, 'master.key'), key.data, { mode: 0o600 });
 		files.push('master.key');
 		keyNote =
-			env.IDP_MASTER_KEY_FILE || env.IDP_MASTER_KEY
-				? 'master.key restored, but IDP_MASTER_KEY(_FILE) is set and wins: make sure it holds the same key'
+			env.KEYTAG_MASTER_KEY_FILE || env.KEYTAG_MASTER_KEY
+				? 'master.key restored, but KEYTAG_MASTER_KEY(_FILE) is set and wins: make sure it holds the same key'
 				: 'master.key restored';
-	} else if (env.IDP_MASTER_KEY_FILE || env.IDP_MASTER_KEY)
+	} else if (env.KEYTAG_MASTER_KEY_FILE || env.KEYTAG_MASTER_KEY)
 		keyNote =
-			'the backup has no master.key; idp will use IDP_MASTER_KEY(_FILE), which must be the key the backup was made with';
+			'the backup has no master.key; keytag will use KEYTAG_MASTER_KEY(_FILE), which must be the key the backup was made with';
 	else if (fs.existsSync(path.join(dataDir, 'master.key')))
 		keyNote =
 			'the backup has no master.key; keeping the one already in the data dir (it must be the key the backup was made with)';
 	else
 		keyNote =
-			'the backup has no master.key: set IDP_MASTER_KEY_FILE to the original key before starting idp, or secrets and sessions won’t decrypt';
+			'the backup has no master.key: set KEYTAG_MASTER_KEY_FILE to the original key before starting keytag, or secrets and sessions won’t decrypt';
 	return { dataDir, files, ...checked, keyNote };
 }

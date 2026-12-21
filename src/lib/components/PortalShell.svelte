@@ -5,6 +5,7 @@
 	import { page } from '$app/state';
 	import { LayoutGrid, Users, User, Shield, ChevronRight } from '@lucide/svelte';
 	import Mark from './Mark.svelte';
+	import KeytagLogo from './KeytagLogo.svelte';
 	import Avatar from './Avatar.svelte';
 	import Drawer from './Drawer.svelte';
 	import { connectLive } from '#lib/live.svelte.ts';
@@ -44,6 +45,10 @@
 				: '';
 	const active = (href: string) =>
 		href === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(href);
+	const logoHeader = $derived(
+		brand === 'keytag' &&
+			((page.data as { brand?: { poweredBy?: boolean } }).brand?.poweredBy ?? true)
+	);
 </script>
 
 <a
@@ -58,7 +63,9 @@
 	<aside
 		class="sticky top-0 hidden h-dvh w-[290px] shrink-0 flex-col overflow-y-auto px-[60px] pt-14 pb-14 md:flex"
 	>
-		<a href="/" class="text-[0.95rem] font-bold">{brand}</a>
+		<a href="/" class="text-[0.95rem] font-bold">
+			{#if logoHeader}<KeytagLogo size={26} class="-ml-1" />{:else}{brand}{/if}
+		</a>
 		<nav aria-label="Main" class="mt-12 flex flex-col gap-4 text-[0.95rem]">
 			{#each nav as n (n.href)}
 				<a
@@ -100,7 +107,9 @@
 
 	<!-- Mobile top bar -->
 	<header class="flex items-center justify-between border-b border-line px-5 py-4 md:hidden">
-		<a href="/" class="text-lg font-bold">{brand}</a>
+		<a href="/" class="text-lg font-bold">
+			{#if logoHeader}<KeytagLogo size={28} />{:else}{brand}{/if}
+		</a>
 		<button
 			onclick={() => (sheet = true)}
 			aria-label="{user.name}: your account"
@@ -113,7 +122,7 @@
 	<main
 		id="main"
 		tabindex="-1"
-		class="idp-page min-w-0 flex-1 px-5 pt-6 pb-28 outline-none md:px-0 md:pt-14 md:pr-[60px] md:pb-16"
+		class="keytag-page min-w-0 flex-1 px-5 pt-6 pb-28 outline-none md:px-0 md:pt-14 md:pr-[60px] md:pb-16"
 	>
 		{@render children()}
 	</main>
@@ -121,7 +130,7 @@
 	<!-- Mobile tabs -->
 	<nav
 		aria-label="Main"
-		class="idp-tabbar fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t border-line bg-page/95 pt-2 pb-[max(env(safe-area-inset-bottom),0.75rem)] backdrop-blur md:hidden"
+		class="keytag-tabbar fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t border-line bg-page/95 pt-2 pb-[max(env(safe-area-inset-bottom),0.75rem)] backdrop-blur md:hidden"
 	>
 		{#each nav as n (n.href)}
 			<a

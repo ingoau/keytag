@@ -5,14 +5,14 @@ description: Protect apps without OIDC at Caddy, Traefik, nginx or Nginx Proxy M
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-For apps that have no sign-in of their own (or one you'd rather not use), the reverse proxy asks idp on
-every request. idp answers from an in-memory cache, checking group, [security level](/concepts/security-levels/)
+For apps that have no sign-in of their own (or one you'd rather not use), the reverse proxy asks keytag on
+every request. keytag answers from an in-memory cache, checking group, [security level](/concepts/security-levels/)
 and freshness each time, so removing someone from a group takes effect on their next click.
 
 ## How it works
 
 The proxy calls `GET /verify` with the original request's host and path (`X-Forwarded-Host`, `-Uri`,
-`-Proto`, `-Method` from Caddy and Traefik; `X-Original-URL` from nginx). idp answers:
+`-Proto`, `-Method` from Caddy and Traefik; `X-Original-URL` from nginx). keytag answers:
 
 | Status | Meaning |
 | --- | --- |
@@ -23,13 +23,13 @@ The proxy calls `GET /verify` with the original request's host and path (`X-Forw
 | `400` | The request didn't come from a [trusted proxy](#client-ips), or it doesn't say which URL is being asked about |
 | `429` | Too many wrong app passwords; slow down |
 
-idp only answers proxies listed in `server.trusted_proxies`: anyone else gets `400`, so a client that
+keytag only answers proxies listed in `server.trusted_proxies`: anyone else gets `400`, so a client that
 reaches `/verify` directly can't describe a request of its own choosing.
 
 The headers are Authelia-compatible. `Remote-User-Id` always carries the person's UUID; set
 `user_header: uuid` on a rule to put the UUID in `Remote-User` too, for apps that should survive renames.
 
-Configure the proxy to **copy only these headers** from idp's response to the app and to strip any the
+Configure the proxy to **copy only these headers** from keytag's response to the app and to strip any the
 client sent itself.
 
 ## Rules
@@ -64,7 +64,7 @@ forward_auth:
 Forward auth uses a cookie on the parent domain so every protected host sees it. By default that's the
 parent of `server.url` (`id.home.example` → `.home.example`), and every protected host must sit under it.
 
-For apps on another domain, idp must be reachable under that domain too, because a site can only set
+For apps on another domain, keytag must be reachable under that domain too, because a site can only set
 cookies for its own domain:
 
 ```yaml
@@ -77,7 +77,7 @@ forward_auth:
       allowed_groups: [family]
 ```
 
-Point `auth.other.example` at idp in your proxy as well. Return URLs (`rd`) are only accepted for
+Point `auth.other.example` at keytag in your proxy as well. Return URLs (`rd`) are only accepted for
 configured hosts; anything else falls back to the portal.
 
 ## Proxy snippets
@@ -87,11 +87,11 @@ configured hosts; anything else falls back to the portal.
 
 ```txt title="Caddyfile"
 id.home.example {
-	reverse_proxy idp:8080
+	reverse_proxy keytag:8080
 }
 
 app.home.example {
-	forward_auth idp:8080 {
+	forward_auth keytag:8080 {
 		uri /verify
 		copy_headers Remote-User Remote-Groups Remote-Email Remote-Name Remote-User-Id
 	}
@@ -105,13 +105,13 @@ app.home.example {
 ```yaml title="dynamic.yaml"
 http:
   middlewares:
-    idp:
+    keytag:
       forwardAuth:
-        address: http://idp:8080/verify
+        address: http://keytag:8080/verify
         authResponseHeaders: [Remote-User, Remote-Groups, Remote-Email, Remote-Name, Remote-User-Id]
 ```
 
-Attach it to a router with the label `traefik.http.routers.app.middlewares=idp@file` (or `idp@docker`
+Attach it to a router with the label `traefik.http.routers.app.middlewares=keytag@file` (or `keytag@docker`
 when the middleware is defined with labels).
 
 Traefik sets `X-Forwarded-Host`, `-Uri`, `-Proto` and `-Method` itself. Leave `trustForwardHeader` off,
@@ -121,21 +121,21 @@ so it never passes on forwarding headers a client sent.
 <TabItem label="nginx">
 
 ```nginx
-location = /idp-verify {
+location = /keytag-verify {
 	internal;
-	proxy_pass http://idp:8080/verify/nginx;
+	proxy_pass http://keytag:8080/verify/nginx;
 	proxy_pass_request_body off;
 	proxy_set_header Content-Length "";
 	proxy_set_header X-Original-URL $scheme://$http_host$request_uri;
 	proxy_set_header X-Forwarded-Method $request_method;
-	# nginx passes the client's headers on to the subrequest: blank the ones idp must not trust.
+	# nginx passes the client's headers on to the subrequest: blank the ones keytag must not trust.
 	proxy_set_header X-Forwarded-Host "";
 	proxy_set_header X-Forwarded-Uri "";
 	proxy_set_header X-Forwarded-For $remote_addr;
 }
 
 location / {
-	auth_request /idp-verify;
+	auth_request /keytag-verify;
 	auth_request_set $user $upstream_http_remote_user;
 	auth_request_set $groups $upstream_http_remote_groups;
 	proxy_set_header Remote-User $user;
@@ -148,18 +148,18 @@ location / {
 </TabItem>
 <TabItem label="Nginx Proxy Manager">
 
-In the proxy host's **Advanced** tab, paste the nginx `location = /idp-verify` block, then a custom
-`location /` containing `auth_request /idp-verify;`, the `auth_request_set` / `proxy_set_header` lines and
+In the proxy host's **Advanced** tab, paste the nginx `location = /keytag-verify` block, then a custom
+`location /` containing `auth_request /keytag-verify;`, the `auth_request_set` / `proxy_set_header` lines and
 the `error_page 401` line from the nginx tab, plus NPM's usual `proxy_pass` to the app.
 
 </TabItem>
 </Tabs>
 
-The idp host itself is a plain reverse proxy to `idp:8080`; don't put forward auth in front of it.
+The keytag host itself is a plain reverse proxy to `keytag:8080`; don't put forward auth in front of it.
 
 ## Client IPs
 
-idp trusts no proxy by default, and forward auth needs one: `/verify` reads `X-Forwarded-Host`, `-Uri`,
+keytag trusts no proxy by default, and forward auth needs one: `/verify` reads `X-Forwarded-Host`, `-Uri`,
 `-Proto` and `-Method` only from `server.trusted_proxies`. For a proxy on the same Docker network:
 
 ```yaml
@@ -169,7 +169,7 @@ server:
 
 Entries are IPs, CIDRs, or `loopback` / `private`. `private` trusts every private address, so anything
 on your LAN could fake its client IP; to be stricter, list only the proxy's address. Without a trusted
-proxy, sign-in still works (idp takes its public address from config, never from headers), but every
+proxy, sign-in still works (keytag takes its public address from config, never from headers), but every
 request shows the proxy's IP in rate limits and the audit log.
 
 Behind Cloudflare Tunnel, set `server.client_ip_header: CF-Connecting-IP` **and** list `cloudflared`'s

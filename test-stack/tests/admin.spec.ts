@@ -9,7 +9,7 @@ function gatewayIp(): string {
 		[
 			'network',
 			'inspect',
-			'idp-test-stack_default',
+			'keytag-test-stack_default',
 			'--format',
 			'{{range .IPAM.Config}}{{.Gateway}} {{end}}'
 		],
@@ -22,7 +22,7 @@ function caddyIp(): string {
 		'docker',
 		[
 			'inspect',
-			'idp-test-stack-caddy-1',
+			'keytag-test-stack-caddy-1',
 			'--format',
 			'{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}'
 		],
@@ -41,9 +41,9 @@ test('admin UI behind the proxy: trusted forwarder, real client IP in Activity',
 	await enrolPasskey(page, context, 'ada');
 	await page.goto(`${ID}/admin`);
 	await expect(page.getByRole('heading').first()).toBeVisible();
-	await expect(page.getByText(/forwarding headers from an address idp doesn’t trust/)).toHaveCount(
-		0
-	);
+	await expect(
+		page.getByText(/forwarding headers from an address keytag doesn’t trust/)
+	).toHaveCount(0);
 
 	await page.goto(`${ID}/admin/activity`);
 	const gw = gatewayIp();
@@ -55,7 +55,16 @@ test('admin UI behind the proxy: trusted forwarder, real client IP in Activity',
 });
 
 test('setup wizard checks pass behind the proxy (HTTPS, hairpin DNS, forward-auth cookie, SMTP)', async () => {
-	const out = dc('exec', '-T', 'idp', 'node', '--import', 'tsx', '/stack/checks.mts', gatewayIp());
+	const out = dc(
+		'exec',
+		'-T',
+		'keytag',
+		'node',
+		'--import',
+		'tsx',
+		'/stack/checks.mts',
+		gatewayIp()
+	);
 	const checks = Object.fromEntries(
 		(
 			JSON.parse(out.trim().split('\n').pop()!) as { key: string; state: string; detail: string }[]
@@ -63,5 +72,5 @@ test('setup wizard checks pass behind the proxy (HTTPS, hairpin DNS, forward-aut
 	);
 	for (const key of ['reach', 'https', 'hairpin', 'fa', 'email'])
 		expect(checks[key], `${key}: ${checks[key]?.detail}`).toMatchObject({ state: 'ok' });
-	expect(checks.fa.detail).toContain('.idp.localhost');
+	expect(checks.fa.detail).toContain('.keytag.localhost');
 });

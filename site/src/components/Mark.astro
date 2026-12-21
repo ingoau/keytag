@@ -10,7 +10,7 @@ interface Props {
 }
 const { type = 'highlight', class: klass } = Astro.props;
 
-const COLOR = { highlight: '--idp-highlight', underline: '--idp-todo', box: '--idp-ink-2', circle: '--idp-accent' };
+const COLOR = { highlight: '--keytag-highlight', underline: '--keytag-todo', box: '--keytag-ink-2', circle: '--keytag-accent' };
 const html = await Astro.slots.render('default');
 const text = html.replace(/<[^>]*>/g, '').trim();
 const mark = drawMark(type, {

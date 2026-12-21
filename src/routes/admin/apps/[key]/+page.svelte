@@ -107,11 +107,11 @@
 				`Groups        ou=groups,${data.ldap.baseDn}  (memberOf)`
 			].join('\n');
 		if (r) {
-			const idp = new URL(data.issuer);
+			const keytag = new URL(data.issuer);
 			return [
 				`# Caddy`,
 				`${r.host} {`,
-				`  forward_auth ${idp.host} {`,
+				`  forward_auth ${keytag.host} {`,
 				`    uri /verify`,
 				`    copy_headers Remote-User Remote-User-Id Remote-Groups Remote-Email Remote-Name`,
 				`  }`,
@@ -164,8 +164,8 @@
 <div class="mt-7 grid gap-7 md:grid-cols-2 md:gap-5">
 	<div class="min-w-0 space-y-7">
 		<section>
-			<h2 class="idp-section-title">Connect</h2>
-			<div class="idp-card idp-list">
+			<h2 class="keytag-section-title">Connect</h2>
+			<div class="keytag-card keytag-list">
 				{#if cl}
 					<div class="flex items-center gap-3 px-4 py-3">
 						<div class="min-w-0 flex-1">
@@ -204,7 +204,7 @@
 						{#if !cl.public || cl.type === 'ldap'}
 							{#if cl.secret?.external && cl.type !== 'ldap' && cl.secret.external === 'a hash'}
 								<p class="mt-2 text-sm text-muted">
-									Only a hash is in config, so idp can’t show it.
+									Only a hash is in config, so keytag can’t show it.
 								</p>
 							{:else}
 								<div class="mt-2.5">
@@ -309,7 +309,7 @@
 						<div class="min-w-0 flex-1">
 							<div class="text-sm font-semibold">Link</div>
 							<div class="text-xs text-muted">
-								The tile opens this page. idp doesn’t sign anyone in to it.
+								The tile opens this page. keytag doesn’t sign anyone in to it.
 							</div>
 						</div>
 						<a
@@ -328,12 +328,12 @@
 		{#if setup}
 			<section>
 				<div class="flex items-center justify-between">
-					<h2 class="idp-section-title">{r ? 'Proxy setup' : `Setup in ${a.name}`}</h2>
+					<h2 class="keytag-section-title">{r ? 'Proxy setup' : `Setup in ${a.name}`}</h2>
 					<Button size="sm" onclick={() => copyText(setup, 'Copied')}>Copy all</Button>
 				</div>
 				<pre
 					tabindex="0"
-					class="idp-card overflow-x-auto px-4 py-3.5 text-[0.75rem] leading-relaxed text-ink-2"><code
+					class="keytag-card overflow-x-auto px-4 py-3.5 text-[0.75rem] leading-relaxed text-ink-2"><code
 						>{setup}</code
 					></pre>
 			</section>
@@ -343,8 +343,8 @@
 	<div class="min-w-0 space-y-7">
 		{#if cl?.type === 'oidc'}
 			<section id="redirects">
-				<h2 class="idp-section-title">Allowed redirects</h2>
-				<div class="idp-card idp-list">
+				<h2 class="keytag-section-title">Allowed redirects</h2>
+				<div class="keytag-card keytag-list">
 					{#each cl.redirectUris as u (u)}
 						<div class="px-4 py-3 font-mono text-[0.8rem] break-all">{u}</div>
 					{:else}
@@ -381,7 +381,7 @@
 								<p class="mt-2 text-xs text-muted">
 									{b.sameSite
 										? 'Config is read-only, so add it yourself:'
-										: 'A different site than the app’s url, so idp won’t add it for you. If it’s really yours:'}
+										: 'A different site than the app’s url, so keytag won’t add it for you. If it’s really yours:'}
 								</p>
 								<div class="mt-2 flex items-center gap-2 rounded-[10px] bg-field/60 px-3 py-2">
 									<code class="min-w-0 flex-1 truncate text-[0.75rem]">{b.command}</code>
@@ -426,8 +426,8 @@
 		{/if}
 
 		<section>
-			<h2 class="idp-section-title">Access</h2>
-			<div class="idp-card idp-list">
+			<h2 class="keytag-section-title">Access</h2>
+			<div class="keytag-card keytag-list">
 				{#if cl}
 					<ConfigEditor
 						section="clients"
@@ -495,8 +495,8 @@
 
 		{#if cl?.type === 'oidc'}
 			<section>
-				<h2 class="idp-section-title">Details</h2>
-				<div class="idp-card idp-list text-sm">
+				<h2 class="keytag-section-title">Details</h2>
+				<div class="keytag-card keytag-list text-sm">
 					<div class="flex justify-between gap-3 px-4 py-2.5">
 						<span class="text-muted">Scopes</span><span class="font-mono text-[0.8rem]">
 							{cl.scopes.join(' ')}
@@ -529,10 +529,10 @@
 		{#if data.recent.length}
 			<section>
 				<div class="flex items-baseline justify-between">
-					<h2 class="idp-section-title">Recent</h2>
+					<h2 class="keytag-section-title">Recent</h2>
 					<a href="/admin/activity?app={cl?.key}" class="text-sm text-muted hover:text-ink">All</a>
 				</div>
-				<div class="idp-card idp-list">
+				<div class="keytag-card keytag-list">
 					{#each data.recent as e (e.id)}
 						<a
 							href="/admin/activity?open={e.id}&app={cl?.key}"

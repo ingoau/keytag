@@ -14,7 +14,7 @@
 
 {#snippet signedIn()}
 	{#if me}<SignedInAs username={me.username} admin={me.admin} />{:else}<a
-			class="idp-link"
+			class="keytag-link"
 			href="/signin"
 		>
 			Sign in

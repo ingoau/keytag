@@ -105,7 +105,7 @@ export async function rotateSecret(rt: Runtime, key: string, actor: Actor) {
 }
 
 export function addRedirectCommand(key: string, uri: string) {
-	return `idp client add-redirect ${key} ${uri}`;
+	return `keytag client add-redirect ${key} ${uri}`;
 }
 
 export function redirectFix(rt: Runtime, key: string, uri: string) {

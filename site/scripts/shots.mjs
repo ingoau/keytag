@@ -1,10 +1,10 @@
 // Screenshots of the built site: node scripts/shots.mjs [baseUrl] [outDir]
-// Run `pnpm build && pnpm preview --port <port>` first. Defaults: http://localhost:4329/idp/, screenshots/ (git-ignored review output).
+// Run `pnpm build && pnpm preview --port <port>` first. Defaults: http://localhost:4329/keytag/, screenshots/ (git-ignored review output).
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const base = (process.argv[2] ?? 'http://localhost:4329/idp/').replace(/\/?$/, '/');
+const base = (process.argv[2] ?? 'http://localhost:4329/keytag/').replace(/\/?$/, '/');
 const outDir = process.argv[3] ?? 'screenshots';
 fs.mkdirSync(outDir, { recursive: true });
 

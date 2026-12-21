@@ -1,5 +1,5 @@
 {
-	"name": "idp",
+	"name": "keytag",
 	"private": true,
 	"version": "0.1.0",
 	"description": "A self-hosted identity provider for homelabs and small communities: config as code, people in a passkey-first UI.",
@@ -15,12 +15,12 @@
 		"self-hosted",
 		"homelab"
 	],
-	"homepage": "https://ingoau.github.io/idp/",
+	"homepage": "https://ingoau.github.io/keytag/",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/ingoau/idp.git"
+		"url": "git+https://github.com/ingoau/keytag.git"
 	},
-	"bugs": "https://github.com/ingoau/idp/issues",
+	"bugs": "https://github.com/ingoau/keytag/issues",
 	"packageManager": "pnpm@12.26.0",
 	"engines": {
 		"node": ">=26"
@@ -41,7 +41,7 @@
 		"test": "npm run test:unit -- --run && npm run test:e2e",
 		"test:e2e": "playwright install && playwright test",
 		"seed": "tsx scripts/seed.ts",
-		"idp": "tsx src/cli/idp.ts",
+		"keytag": "tsx src/cli/keytag.ts",
 		"schema": "tsx scripts/gen-schema.ts",
 		"start": "node server/index.js"
 	},

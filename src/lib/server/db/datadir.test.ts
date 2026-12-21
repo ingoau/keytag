@@ -13,7 +13,7 @@ afterEach(() => {
 	}
 });
 const tmp = () => {
-	const d = fs.mkdtempSync(path.join(os.tmpdir(), 'idp-datadir-'));
+	const d = fs.mkdtempSync(path.join(os.tmpdir(), 'keytag-datadir-'));
 	dirs.push(d);
 	return d;
 };
@@ -23,9 +23,9 @@ describe('data dir', () => {
 	it('is created private, and the database files are 0600', () => {
 		const root = tmp();
 		const dir = path.join(root, 'data');
-		const { sqlite } = openDb(path.join(dir, 'idp.db'));
+		const { sqlite } = openDb(path.join(dir, 'keytag.db'));
 		expect(mode(dir)).toBe(0o700);
-		for (const f of ['idp.db', 'idp.db-wal', 'idp.db-shm'])
+		for (const f of ['keytag.db', 'keytag.db-wal', 'keytag.db-shm'])
 			if (fs.existsSync(path.join(dir, f))) expect(mode(path.join(dir, f))).toBe(0o600);
 		sqlite.close();
 	});
@@ -42,6 +42,8 @@ describe('data dir', () => {
 	it.skipIf(process.getuid?.() === 0)('explains an unwritable dir, with the chown to run', () => {
 		const dir = tmp();
 		fs.chmodSync(dir, 0o500);
-		expect(() => openDb(path.join(dir, 'idp.db'))).toThrow(/can't write to[\s\S]*chown -R \d+:\d+/);
+		expect(() => openDb(path.join(dir, 'keytag.db'))).toThrow(
+			/can't write to[\s\S]*chown -R \d+:\d+/
+		);
 	});
 });

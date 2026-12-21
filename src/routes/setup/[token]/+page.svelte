@@ -90,12 +90,12 @@
 					};
 				}}
 			>
-				<label class="idp-label" for="code">{cf.totp ? 'Code' : 'Recovery code'}</label>
+				<label class="keytag-label" for="code">{cf.totp ? 'Code' : 'Recovery code'}</label>
 				<!-- svelte-ignore a11y_autofocus -->
 				<input
 					id="code"
 					name="code"
-					class="idp-input !py-3 font-mono tracking-widest"
+					class="keytag-input !py-3 font-mono tracking-widest"
 					placeholder={cf.totp ? '123456' : '7KQ2-M8XA'}
 					autocomplete="one-time-code"
 					required
@@ -218,11 +218,11 @@
 				};
 			}}
 		>
-			<label class="idp-label" for="name">Your name</label>
+			<label class="keytag-label" for="name">Your name</label>
 			<input
 				id="name"
 				name="name"
-				class="idp-input !py-3"
+				class="keytag-input !py-3"
 				bind:value={name}
 				autocomplete="name"
 				maxlength="80"
@@ -277,7 +277,7 @@
 					Save and sign in
 				</Button>
 				<div class="mt-4 text-center text-sm">
-					<button type="button" class="idp-link" onclick={() => (stage = 'greet')}>
+					<button type="button" class="keytag-link" onclick={() => (stage = 'greet')}>
 						Use a passkey instead
 					</button>
 				</div>
@@ -289,7 +289,7 @@
 				{#if err}<p class="mt-2 text-sm text-danger" role="alert">{err}</p>{/if}
 				{#if data.passwordAllowed}
 					<div class="mt-4 text-center text-sm">
-						<button type="button" class="idp-link" onclick={() => (stage = 'password')}>
+						<button type="button" class="keytag-link" onclick={() => (stage = 'password')}>
 							Use a password instead
 						</button>
 					</div>

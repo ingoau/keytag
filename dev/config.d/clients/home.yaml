@@ -18,6 +18,6 @@ clients:
     name: Paperless
     icon: paperless-ngx
     url: http://docs.localhost:5174
-    redirect_uris: [http://docs.localhost:5174/accounts/oidc/idp/login/callback/]
+    redirect_uris: [http://docs.localhost:5174/accounts/oidc/keytag/login/callback/]
     allowed_groups: [family]
     category: Home

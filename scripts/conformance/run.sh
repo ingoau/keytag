@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the OpenID Foundation conformance suite against a throwaway idp.
+# Run the OpenID Foundation conformance suite against a throwaway keytag.
 #   scripts/conformance/run.sh [plan...]     (default: Basic OP, config, RP-initiated and back-channel logout)
 #   KEEP=1 to leave everything running afterwards; scripts/conformance/run.sh down to clean up.
 # Needs Docker, uv (for the suite's Python runner), the repo's node_modules, and free ports
@@ -7,17 +7,17 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
-WORK="${WORK:-/tmp/idp-conf}"
-SUITE="${SUITE:-/tmp/idp-conformance}"
-PORT="${IDP_PORT:-5190}"
-BIND="${IDP_BIND:-172.17.0.1}"   # docker0: reachable from the Caddy container, not from outside
-export IDP_UPSTREAM="$BIND:$PORT"
+WORK="${WORK:-/tmp/keytag-conf}"
+SUITE="${SUITE:-/tmp/keytag-conformance}"
+PORT="${KEYTAG_PORT:-5190}"
+BIND="${KEYTAG_BIND:-172.17.0.1}"   # docker0: reachable from the Caddy container, not from outside
+export KEYTAG_UPSTREAM="$BIND:$PORT"
 compose() { docker compose -f "$HERE/compose.yaml" "$@"; }
-idp_pid() { ss -ltnpH "sport = :$PORT" | grep -o 'pid=[0-9]*' | head -1 | cut -d= -f2; }
+keytag_pid() { ss -ltnpH "sport = :$PORT" | grep -o 'pid=[0-9]*' | head -1 | cut -d= -f2; }
 
 if [[ "${1:-}" == down ]]; then
 	compose down -v --remove-orphans
-	pid=$(idp_pid); [[ -n "$pid" ]] && kill "$pid" || true
+	pid=$(keytag_pid); [[ -n "$pid" ]] && kill "$pid" || true
 	exit 0
 fi
 
@@ -33,16 +33,16 @@ fi
 
 [[ -d "$SUITE" ]] || git clone --depth 1 https://gitlab.com/openid/conformance-suite.git "$SUITE"
 
-# A fresh idp: config from this directory, empty data dir, one user.
-env_idp=(IDP_CONFIG_DIR="$WORK/config.d" IDP_DATA_DIR="$WORK/data" IDP_DEV_URL=https://idp.conf.test)
-if [[ -z "$(idp_pid)" ]]; then
+# A fresh keytag: config from this directory, empty data dir, one user.
+env_keytag=(KEYTAG_CONFIG_DIR="$WORK/config.d" KEYTAG_DATA_DIR="$WORK/data" KEYTAG_DEV_URL=https://keytag.conf.test)
+if [[ -z "$(keytag_pid)" ]]; then
 	rm -rf "$WORK" && mkdir -p "$WORK/data" && cp -r "$HERE/config.d" "$WORK/config.d"
-	(cd "$REPO" && env "${env_idp[@]}" npx tsx scripts/conformance/seed-user.ts)
-	(cd "$REPO" && env "${env_idp[@]}" NODE_TLS_REJECT_UNAUTHORIZED=0 \
+	(cd "$REPO" && env "${env_keytag[@]}" npx tsx scripts/conformance/seed-user.ts)
+	(cd "$REPO" && env "${env_keytag[@]}" NODE_TLS_REJECT_UNAUTHORIZED=0 \
 		setsid nohup npx vite dev --bypass-lock --config scripts/conformance/vite.config.ts --host "$BIND" --port "$PORT" --strictPort > "$WORK/vite.log" 2>&1 < /dev/null &)
 	for _ in $(seq 60); do curl -sf -o /dev/null "http://$BIND:$PORT/health" && break; sleep 1; done
 fi
-secret() { (cd "$REPO" && env "${env_idp[@]}" npx tsx src/cli/idp.ts secret show "$1" | awk '/client_secret/ {print $2}'); }
+secret() { (cd "$REPO" && env "${env_keytag[@]}" npx tsx src/cli/keytag.ts secret show "$1" | awk '/client_secret/ {print $2}'); }
 fill() { sed -e "s/conformance-1/$1/" -e "s/{SECRET1}/$(secret "${2:-$1}")/" -e "s/{SECRET2}/$(secret conformance2)/" -e "s/{SECRET_POST}/$(secret conformance-post)/" \
 	-e "s/{USER}/conformance/" -e "s/{PASSWORD}/correct horse battery/" "$HERE/suite-config.template.json"; }
 fill conformance-1 conformance > "$WORK/suite-config.json"

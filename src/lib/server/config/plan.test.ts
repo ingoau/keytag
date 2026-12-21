@@ -6,7 +6,7 @@ const base = (groups: string, clients: string) => ({
 	'a.yaml': `version: 1\ngroups:\n${groups}\nclients:\n${clients}\n`
 });
 
-describe('idp plan', () => {
+describe('keytag plan', () => {
 	const before = load(
 		base(
 			'  admins:\n    permissions: [admin]\n  fam: {}',

@@ -39,7 +39,7 @@
 	});
 	const colors = $derived(
 		neutral
-			? ['var(--idp-field)', 'var(--idp-ink-2)']
+			? ['var(--keytag-field)', 'var(--keytag-ink-2)']
 			: PALETTE[hash(seed ?? name) % PALETTE.length]
 	);
 </script>
@@ -55,7 +55,7 @@
 	<!-- Initials as generated content: decorative, so they don't clash with a button's own name. -->
 	<span
 		aria-hidden="true"
-		class="idp-initials inline-flex shrink-0 items-center justify-center rounded-full font-bold tracking-wide {klass}"
+		class="keytag-initials inline-flex shrink-0 items-center justify-center rounded-full font-bold tracking-wide {klass}"
 		style="width:{size}px;height:{size}px;background:{colors[0]};color:{colors[1]};font-size:{Math.max(
 			10,
 			size * 0.34

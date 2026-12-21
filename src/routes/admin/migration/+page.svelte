@@ -74,10 +74,10 @@
 </div>
 
 {#if data.info.phase === 'none'}
-	<div class="idp-card mt-6 max-w-[640px] p-6">
+	<div class="keytag-card mt-6 max-w-[640px] p-6">
 		<h2 class="text-lg font-semibold">Nothing is moving</h2>
 		<p class="mt-2 text-sm leading-relaxed text-ink-2">
-			To move idp to another address, set <code>server.next_url</code>. The current address stays
+			To move keytag to another address, set <code>server.next_url</code>. The current address stays
 			the issuer while people sign in once and make a passkey for the new one. Then swap
 			<code>url</code> and <code>next_url</code>, keeping the old one in <code>previous_urls</code> until
 			everyone has moved.
@@ -88,7 +88,7 @@
 	<!-- Steps -->
 	<ol class="mt-6 grid gap-3 md:grid-cols-4">
 		{#each phases as [key, label, hint], i (key)}
-			<li class="idp-card px-4 py-3 {i === current ? '' : 'opacity-80'}">
+			<li class="keytag-card px-4 py-3 {i === current ? '' : 'opacity-80'}">
 				<div class="flex items-center gap-2 text-sm font-semibold">
 					{#if i < current}<Check class="size-4 text-accent" />{:else}<Circle
 							class="size-4 text-faint"
@@ -101,22 +101,22 @@
 	</ol>
 
 	{#if !data.info.oldRpIds.length}
-		<div class="idp-card mt-5 p-5 text-sm text-ink-2">
+		<div class="keytag-card mt-5 p-5 text-sm text-ink-2">
 			Passkeys carry over: the relying party ID <code>{data.info.newRpId}</code> covers both addresses,
 			so nobody needs to do anything.
 		</div>
 	{:else}
 		<!-- Counts -->
 		<div class="mt-5 grid grid-cols-3 gap-3 md:max-w-[640px]">
-			<div class="idp-card px-4 py-3">
+			<div class="keytag-card px-4 py-3">
 				<div class="text-2xl font-bold">{data.counts.moved}</div>
 				<div class="text-xs text-muted">moved</div>
 			</div>
-			<div class="idp-card px-4 py-3">
+			<div class="keytag-card px-4 py-3">
 				<div class="text-2xl font-bold">{data.counts.waiting}</div>
 				<div class="text-xs text-muted">not yet</div>
 			</div>
-			<div class="idp-card px-4 py-3">
+			<div class="keytag-card px-4 py-3">
 				<div class="text-2xl font-bold">
 					{#if data.counts.passkeyOnly}<Mark type="underline">
 							{data.counts.passkeyOnly}
@@ -174,7 +174,7 @@
 						</Button>
 					</div>
 				</div>
-				<div class="idp-card mt-3 overflow-hidden">
+				<div class="keytag-card mt-3 overflow-hidden">
 					<table class="w-full text-sm">
 						<thead>
 							<tr class="border-b border-line text-left text-xs text-muted">
@@ -242,7 +242,7 @@
 				</p>
 
 				{#if links.length}
-					<div class="idp-card mt-5 p-5">
+					<div class="keytag-card mt-5 p-5">
 						<div class="flex items-center justify-between">
 							<h3 class="font-semibold"><Mark type="box">Setup links</Mark></h3>
 							<span class="text-xs text-muted">
@@ -276,7 +276,7 @@
 					against it.
 				{/if}
 			</p>
-			<ul class="idp-card idp-list mt-3">
+			<ul class="keytag-card keytag-list mt-3">
 				{#each data.clients as cl (cl.key)}
 					<li class="flex items-center gap-3 px-4 py-2.5 text-sm">
 						{#if cl.done}<Check class="size-4 text-accent" />{:else}<Circle

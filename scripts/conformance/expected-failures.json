@@ -6,7 +6,7 @@
 		"current-block": "",
 		"condition": "VerifyScopesReturnedInUserInfoClaims",
 		"expected-result": "warning",
-		"comment": "idp has no given_name/family_name/middle_name/profile/website/gender/birthdate/zoneinfo/locale data; profile releases name, preferred_username, nickname, picture (when set) and updated_at"
+		"comment": "keytag has no given_name/family_name/middle_name/profile/website/gender/birthdate/zoneinfo/locale data; profile releases name, preferred_username, nickname, picture (when set) and updated_at"
 	},
 	{
 		"test-name": "oidcc-scope-email",

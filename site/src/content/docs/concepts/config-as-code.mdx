@@ -6,13 +6,13 @@ description: How config.d is loaded, merged, versioned, hot-reloaded and reconci
 import { Image } from 'astro:assets';
 import configPage from '@screenshots/29-admin-config.png';
 
-Everything about *what* idp does is YAML: apps, groups and what they allow, attributes, sign-in policy,
+Everything about *what* keytag does is YAML: apps, groups and what they allow, attributes, sign-in policy,
 upstream providers, forward-auth rules, branding. *Who* is in it (people, their group memberships and
 attribute values) lives in the database and is managed in the UI. The database never overrides config.
 
 ## Files and merging
 
-idp reads every `*.yaml` file under `config.d/`, any names, any nesting. Organise them however you like:
+keytag reads every `*.yaml` file under `config.d/`, any names, any nesting. Organise them however you like:
 one file, one per app, or one per area.
 
 - **Maps** (`clients`, `groups`, `attributes`, `upstreams`, `webhooks`) are merged across files. The same
@@ -32,20 +32,20 @@ Every file starts with `version: 1` and a schema line so your editor can complet
 version: 1
 ```
 
-Your idp serves the JSON Schema at `/schema/v1.json`. When a new config version ships, files written for
-the old one are migrated in memory with a warning, and `idp config migrate` rewrites them (keeping your
+Your keytag serves the JSON Schema at `/schema/v1.json`. When a new config version ships, files written for
+the old one are migrated in memory with a warning, and `keytag config migrate` rewrites them (keeping your
 comments; `--dry-run` shows the diff first). The previous version keeps working for at least one release.
 
 ## Hot reload and last-good
 
-idp watches `config.d/`, waits about half a second after the last change (ignoring editor swap and temp
+keytag watches `config.d/`, waits about half a second after the last change (ignoring editor swap and temp
 files), then validates the whole merged set together. Only a valid set is applied, atomically.
 
 If anything is wrong, the **last good config keeps running**. The admin overview and the Config page show
-the problem with file, line and a "did you mean" hint; `idp validate` prints the same:
+the problem with file, line and a "did you mean" hint; `keytag validate` prints the same:
 
 ```text
-$ docker exec idp idp validate
+$ docker exec keytag keytag validate
 /config/config.d/apps.yaml:4: Unknown group "famly" (Did you mean family?)
 1 error
 ```
@@ -57,11 +57,11 @@ $ docker exec idp idp validate
 ## Reconcile and plan
 
 Declared clients, groups and attributes are written into the database and marked as managed; managed
-items you remove from config are removed. `idp plan` shows what applying `config.d` would change, without
+items you remove from config are removed. `keytag plan` shows what applying `config.d` would change, without
 applying it:
 
 ```text
-$ docker exec idp idp plan
+$ docker exec keytag keytag plan
 + client immich
 > group organisers (renamed from community-organisers)
 ~ client grafana (level, redirectUris)
@@ -92,7 +92,7 @@ Validation also warns when a group can effectively grant `admin` through the gro
 
 ## Writable mode
 
-By default idp never writes to your files (mount `/config` read-only). With
+By default keytag never writes to your files (mount `/config` read-only). With
 
 ```yaml
 config:

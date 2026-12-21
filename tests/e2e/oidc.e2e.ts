@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test';
-import { idp, passThrough, signInWithPassword } from './helpers';
+import { keytag, passThrough, signInWithPassword } from './helpers';
 
 const REDIRECT = 'http://photos.localhost:5174/auth/login';
 
 test('authorization code flow: sign in, consent, tokens, userinfo', async ({ page, request }) => {
-	const secret = /client_secret\s+(\S+)/.exec(idp('secret', 'show', 'immich'))![1];
+	const secret = /client_secret\s+(\S+)/.exec(keytag('secret', 'show', 'immich'))![1];
 	const verifier = 'v'.repeat(50);
 	const challenge = Buffer.from(
 		await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))

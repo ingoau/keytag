@@ -1,4 +1,4 @@
-// Domain migration: moving idp from one address to another.
+// Domain migration: moving keytag from one address to another.
 //   1. Prepare: `server.next_url` set. The old host is still the issuer; signed-in users are
 //      asked to make a passkey on the new host via a handoff.
 //   2. Cutover: `url` becomes the new address, the old one moves to `previous_urls`. A checklist
@@ -17,7 +17,7 @@ import { randomId, sha256 } from '../crypto.ts';
 export type Phase = 'none' | 'prepare' | 'grace';
 
 export const HANDOFF_TTL_MS = 60e3;
-export const STATE_COOKIE = 'idp_handoff_state';
+export const STATE_COOKIE = 'keytag_handoff_state';
 
 function host(u: string): string {
 	try {

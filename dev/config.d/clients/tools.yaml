@@ -9,7 +9,7 @@ clients:
     category: Tools
   forgejo:
     url: http://git.localhost:5174
-    redirect_uris: [http://git.localhost:5174/user/oauth2/idp/callback]
+    redirect_uris: [http://git.localhost:5174/user/oauth2/keytag/callback]
     allowed_groups: [homelab-tinkerers, community-organisers]
     level: mfa
     category: Tools

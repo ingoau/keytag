@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Runs against the Compose stack (./up.sh first). Chrome resolves *.idp.localhost to loopback,
+// Runs against the Compose stack (./up.sh first). Chrome resolves *.keytag.localhost to loopback,
 // where Caddy listens on 18443 with its internal CA (hence ignoreHTTPSErrors).
 export default defineConfig({
 	testDir: 'tests',
@@ -15,7 +15,7 @@ export default defineConfig({
 		: 'list',
 	use: {
 		...devices['Desktop Chrome'],
-		baseURL: 'https://id.idp.localhost:18443',
+		baseURL: 'https://id.keytag.localhost:18443',
 		ignoreHTTPSErrors: true,
 		trace: 'retain-on-failure'
 	}

@@ -18,8 +18,8 @@ async function orgRole(login: string) {
 
 async function signInToGrafana(page: import('@playwright/test').Page, user: string) {
 	await page.goto(`${GRAFANA}/login`);
-	await page.getByRole('link', { name: /Sign in with idp/ }).click();
-	await expect(page).toHaveURL(/id\.idp\.localhost:18443\/interaction\//);
+	await page.getByRole('link', { name: /Sign in with keytag/ }).click();
+	await expect(page).toHaveURL(/id\.keytag\.localhost:18443\/interaction\//);
 	await signInWithPassword(page, user);
 	// First time: the consent screen names the app.
 	await expect(page.getByRole('heading', { name: /Okay to share/ })).toBeVisible();
@@ -29,7 +29,7 @@ async function signInToGrafana(page: import('@playwright/test').Page, user: stri
 	await expect(page.getByText(/Welcome to Grafana|Home/).first()).toBeVisible();
 }
 
-test('Grafana: viewer from the family group, with name and email from idp', async ({ page }) => {
+test('Grafana: viewer from the family group, with name and email from keytag', async ({ page }) => {
 	await signInToGrafana(page, 'bob');
 	const u = await grafanaUser('bob');
 	expect(u).toMatchObject({ login: 'bob', email: 'bob@test.example', name: 'Bob Builder' });
@@ -38,9 +38,9 @@ test('Grafana: viewer from the family group, with name and email from idp', asyn
 
 test('Grafana: admin role mapped from the grafana-admins group', async ({ page }) => {
 	await page.goto(`${GRAFANA}/login`);
-	await page.getByRole('link', { name: /Sign in with idp/ }).click();
+	await page.getByRole('link', { name: /Sign in with keytag/ }).click();
 	await signInWithPassword(page, 'ada');
-	// ada is an admin, so idp may first ask for a passkey ("Quick one first", skippable in the grace period).
+	// ada is an admin, so keytag may first ask for a passkey ("Quick one first", skippable in the grace period).
 	await passThrough(page, 4);
 	await expect(page).toHaveURL(new RegExp(`^${GRAFANA}/`));
 	const u = await grafanaUser('ada');

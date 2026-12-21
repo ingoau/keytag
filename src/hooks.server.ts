@@ -7,7 +7,7 @@ import { redactPath } from '#lib/server/util/text.ts';
 export const init: ServerInit = async () => {
 	await ensureRuntime();
 	// The production server routes protocol paths through this before SvelteKit.
-	globalThis.__idpRaw = raw;
+	globalThis.__keytagRaw = raw;
 };
 
 export const handle: Handle = async ({ event, resolve }) => {
@@ -42,5 +42,5 @@ export const handleError: HandleServerError = async (input) => {
 };
 
 declare global {
-	var __idpRaw: typeof raw | undefined;
+	var __keytagRaw: typeof raw | undefined;
 }

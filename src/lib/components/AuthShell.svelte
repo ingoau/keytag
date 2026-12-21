@@ -5,6 +5,8 @@
 	import AppIcon from './AppIcon.svelte';
 	import Avatar from './Avatar.svelte';
 	import Doodle from './Doodle.svelte';
+	import KeytagLogo from './KeytagLogo.svelte';
+	import PoweredBy from './PoweredBy.svelte';
 	import { Shield, CircleHelp } from '@lucide/svelte';
 
 	type Context =
@@ -50,17 +52,27 @@
 		footer?: Snippet;
 		wide?: boolean;
 	} = $props();
-	const brand = $derived((page.data as { brand?: { name: string } }).brand?.name ?? 'idp');
+	const brandData = $derived(
+		(page.data as { brand?: { name: string; poweredBy?: boolean } }).brand
+	);
+	const brand = $derived(brandData?.name ?? 'keytag');
+	const poweredBy = $derived(brandData?.poweredBy ?? true);
+	/** Unbranded installs show the keytag logo up top; branded ones get "Powered by" at the foot. */
+	const logoHeader = $derived(poweredBy && brand === 'keytag');
 </script>
 
 <svelte:head><title>{title} · {brand}</title></svelte:head>
 
 <main class="flex min-h-dvh items-start justify-center px-5 pt-[12vh] pb-16 sm:pt-[16vh]">
-	<div class="idp-page w-full {wide ? 'max-w-[432px]' : 'max-w-[412px]'} text-center">
-		<div class="mb-5 text-[0.95rem] font-bold text-muted">{brand}</div>
+	<div class="keytag-page w-full {wide ? 'max-w-[432px]' : 'max-w-[412px]'} text-center">
+		{#if logoHeader}
+			<div class="mb-5 flex justify-center"><KeytagLogo size={30} /></div>
+		{:else}
+			<div class="mb-5 text-[0.95rem] font-bold text-muted">{brand}</div>
+		{/if}
 
 		{#if context?.kind === 'chip'}
-			<div class="idp-card mb-7 flex items-center gap-3 px-4 py-3 text-left">
+			<div class="keytag-card mb-7 flex items-center gap-3 px-4 py-3 text-left">
 				{#if context.glyph === 'shield'}
 					<span class="flex size-7 items-center justify-center rounded-md bg-field">
 						<Shield class="size-4" />
@@ -86,7 +98,7 @@
 		{:else if context?.kind === 'pair'}
 			<div class="mb-7 flex flex-col items-center gap-2">
 				<div class="flex items-center gap-3">
-					<span class="idp-card flex size-[68px] items-center justify-center !rounded-[18px]">
+					<span class="keytag-card flex size-[68px] items-center justify-center !rounded-[18px]">
 						<AppIcon icon={context.icon} url={context.iconUrl} name={context.title} size={40} />
 					</span>
 					<svg
@@ -94,7 +106,7 @@
 						height="16"
 						viewBox="0 0 58 16"
 						fill="none"
-						stroke="var(--idp-faint)"
+						stroke="var(--keytag-faint)"
 						stroke-width="1.6"
 						stroke-linecap="round"
 						aria-hidden="true"
@@ -115,14 +127,14 @@
 			<div class="relative mx-auto mb-6 flex h-[100px] w-[260px] items-center justify-center">
 				{#if context.doodle === 'tangle'}
 					<span
-						class="idp-card absolute left-[42px] z-10 flex size-[84px] items-center justify-center !rounded-[22px]"
+						class="keytag-card absolute left-[42px] z-10 flex size-[84px] items-center justify-center !rounded-[22px]"
 					>
 						<AppIcon icon={context.icon} url={context.iconUrl} name={context.title} size={48} />
 					</span>
 					<Doodle kind="tangle" size={70} class="absolute left-[120px]" />
 				{:else}
 					<span
-						class="idp-card relative flex size-[84px] items-center justify-center !rounded-[22px]"
+						class="keytag-card relative flex size-[84px] items-center justify-center !rounded-[22px]"
 					>
 						<span class={context.doodle === 'lock' ? 'opacity-50' : ''}>
 							<AppIcon icon={context.icon} url={context.iconUrl} name={context.title} size={46} />
@@ -133,8 +145,8 @@
 								width="44"
 								height="44"
 								viewBox="0 0 44 44"
-								fill="var(--idp-page)"
-								stroke="var(--idp-ink-2)"
+								fill="var(--keytag-page)"
+								stroke="var(--keytag-ink-2)"
 								stroke-width="2"
 								stroke-linecap="round"
 							>
@@ -149,7 +161,7 @@
 								height="44"
 								viewBox="0 0 36 44"
 								fill="none"
-								stroke="var(--idp-ink-2)"
+								stroke="var(--keytag-ink-2)"
 								stroke-width="2"
 								stroke-linecap="round"
 							>
@@ -163,7 +175,7 @@
 						height="40"
 						viewBox="0 0 150 40"
 						fill="none"
-						stroke="var(--idp-accent)"
+						stroke="var(--keytag-accent)"
 						stroke-width="2"
 						stroke-linecap="round"
 					>
@@ -173,7 +185,7 @@
 			</div>
 		{/if}
 
-		<h1 id="auth-title" tabindex="-1" class="idp-script text-[2.6rem] outline-none">{title}</h1>
+		<h1 id="auth-title" tabindex="-1" class="keytag-script text-[2.6rem] outline-none">{title}</h1>
 		{#if lead}
 			<p class="mx-auto mt-3 max-w-[400px] text-[0.95rem] leading-relaxed text-ink-2">
 				{@render lead()}
@@ -186,6 +198,9 @@
 
 		{#if footer}
 			<div class="mt-7 border-t border-line pt-5 text-[0.8rem] text-muted">{@render footer()}</div>
+		{/if}
+		{#if poweredBy && !logoHeader}
+			<div class="mt-12 flex justify-center"><PoweredBy /></div>
 		{/if}
 	</div>
 </main>

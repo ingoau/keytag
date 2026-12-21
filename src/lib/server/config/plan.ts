@@ -1,4 +1,4 @@
-// `idp plan`: what applying the current files would change, compared with what is applied.
+// `keytag plan`: what applying the current files would change, compared with what is applied.
 import type { Config } from './resolve.ts';
 
 export interface Summary {
@@ -125,7 +125,7 @@ export function plan(prev: Summary | undefined, next: Config): PlanLine[] {
 		lines.push({
 			op: '~',
 			kind: 'settings',
-			key: 'idp',
+			key: 'keytag',
 			detail: changedFields(p.settings, n.settings).join(', ')
 		});
 	for (const [k, attrs] of Object.entries(n.clientAttrs)) {

@@ -72,7 +72,7 @@ export const POST: RequestHandler = async (event) => {
 						remember: true
 					});
 					setSessionCookie(rt, cookies, token, true);
-					cookies.delete('idp_login', { path: '/' });
+					cookies.delete('keytag_login', { path: '/' });
 				}
 				signins.inc({ method: 'passkey', result: 'ok' });
 				return json({ ok: true, uv: r.uv });

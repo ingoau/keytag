@@ -1,18 +1,18 @@
 ---
 title: Jellyfin (LDAP)
-description: Example — Jellyfin's LDAP plugin against idp's read-only directory, with app passwords.
+description: Example — Jellyfin's LDAP plugin against keytag's read-only directory, with app passwords.
 ---
 
 :::note[Example]
-This page shows one working way to connect the app. The idp side is generic (see [LDAP](/guides/ldap/));
+This page shows one working way to connect the app. The keytag side is generic (see [LDAP](/guides/ldap/));
 plugin settings change between versions, so check the plugin's own documentation if something doesn't
 match.
 :::
 
 Jellyfin's TV and mobile apps can't do a browser sign-in, so it's a good fit for LDAP. People sign in to
-Jellyfin with their username and an **app password** they create in idp, never their real password.
+Jellyfin with their username and an **app password** they create in keytag, never their real password.
 
-## idp
+## keytag
 
 ```yaml title="config.d/ldap.yaml"
 ldap:
@@ -33,12 +33,12 @@ clients:
 Read the service account's bind DN and password:
 
 ```sh
-$ docker exec idp idp secret show jellyfin
+$ docker exec keytag keytag secret show jellyfin
 bind_dn        uid=jellyfin,ou=service,dc=home,dc=example
 password       …
 ```
 
-Keep idp and Jellyfin on the same Docker network and don't publish port 3890. For LDAPS, add an
+Keep keytag and Jellyfin on the same Docker network and don't publish port 3890. For LDAPS, add an
 `ldaps` listener with a certificate (see [LDAP](/guides/ldap/)).
 
 ## Jellyfin
@@ -48,11 +48,11 @@ settings:
 
 | Setting | Value |
 | --- | --- |
-| LDAP server | `idp` (the container name) |
+| LDAP server | `keytag` (the container name) |
 | LDAP port | `3890` |
 | Secure LDAP / StartTLS | off for the plain listener |
 | LDAP bind user | `uid=jellyfin,ou=service,dc=home,dc=example` |
-| LDAP bind user password | from `idp secret show jellyfin` |
+| LDAP bind user password | from `keytag secret show jellyfin` |
 | LDAP base DN for searches | `ou=people,dc=home,dc=example` |
 | LDAP search filter | `(memberOf=cn=family,ou=groups,dc=home,dc=example)` |
 | LDAP search attributes | `uid, mail, displayName` |
@@ -65,6 +65,6 @@ Use **Save and test LDAP server settings** and the filter tests in the plugin be
 
 ## Signing in
 
-Each person opens **Security → App passwords** in idp, creates one for Jellyfin, and uses it with their
+Each person opens **Security → App passwords** in keytag, creates one for Jellyfin, and uses it with their
 username in every Jellyfin client. App passwords are shown once, can be revoked any time, and show when
 they were last used.

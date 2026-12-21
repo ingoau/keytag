@@ -26,14 +26,14 @@ an app that speaks OpenID Connect; for apps that don't, see [Forward auth](/guid
    ```
 
    The key (`grafana`) is the client ID. `allowed_groups` is required: `["*"]` means anyone with an
-   account, but you have to say so. idp reloads the file within a second; check with
-   `docker exec idp idp validate` or on the admin **Config** page.
+   account, but you have to say so. keytag reloads the file within a second; check with
+   `docker exec keytag keytag validate` or on the admin **Config** page.
 
 2. **Get the secret.** Open **Admin → Apps → Grafana**. The page shows the client ID, the issuer and the
    secret (revealing it is a sensitive action, so you may be asked for your passkey). From a shell:
 
    ```sh
-   docker exec idp idp secret show grafana
+   docker exec keytag keytag secret show grafana
    ```
 
    The secret is derived from the master key and the client ID, so it never needs storing and is the same
@@ -57,7 +57,7 @@ an app that speaks OpenID Connect; for apps that don't, see [Forward auth](/guid
    [Immich](/guides/apps/immich/), [Proxmox VE](/guides/apps/proxmox/) and more under
    *Connecting apps*.
 
-4. **Sign in.** Open the app and choose its "Sign in with…" button. idp checks the person is in an
+4. **Sign in.** Open the app and choose its "Sign in with…" button. keytag checks the person is in an
    allowed group, asks for a stronger factor if the session isn't at the app's level yet, shows a consent
    screen the first time, and sends them back.
 
@@ -69,7 +69,7 @@ Apps sometimes send a slightly different redirect URI than their docs say. Inste
 admins see the address the app sent, the allowed ones and where the client is defined, with a snippet
 to paste into the YAML. With the read-only `/config` mount from the install guide, editing the file is
 the fix. If you've turned on [writable mode](/concepts/config-as-code/#writable-mode) (and mounted
-`/config` read-write), `idp client add-redirect` edits the file for you, and when only the path differs
+`/config` read-write), `keytag client add-redirect` edits the file for you, and when only the path differs
 from the client's `url` there's an **Allow this address** button that edits it and carries on with the
 sign-in. People who aren't admins just see a friendly error with a reference code.
 

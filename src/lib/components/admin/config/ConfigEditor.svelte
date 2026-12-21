@@ -99,7 +99,7 @@
 				class="inline-flex h-6 w-10 shrink-0 items-center rounded-full border border-line bg-field px-0.5 transition-colors data-[state=checked]:border-ink data-[state=checked]:bg-ink"
 			>
 				<Switch.Thumb
-					class="block size-5 rounded-full bg-card shadow transition-[translate] duration-200 ease-[var(--idp-spring)] data-[state=checked]:translate-x-3.5"
+					class="block size-5 rounded-full bg-card shadow transition-[translate] duration-200 ease-[var(--keytag-spring)] data-[state=checked]:translate-x-3.5"
 				/>
 			</Switch.Root>
 		{:else if !editing}
@@ -192,7 +192,7 @@
 					}}
 				>
 					<input
-						class="idp-input !h-8 !py-1 !text-sm {kind === 'duration' ? 'font-mono' : ''}"
+						class="keytag-input !h-8 !py-1 !text-sm {kind === 'duration' ? 'font-mono' : ''}"
 						bind:value={draft}
 						aria-label={label ?? field}
 						{placeholder}

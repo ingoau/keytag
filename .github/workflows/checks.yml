@@ -38,8 +38,8 @@ jobs:
         image: axllent/mailpit
         ports: ['1025:1025', '8025:8025']
     env:
-      IDP_E2E_SMTP_PORT: '1025'
-      IDP_E2E_MAILPIT_URL: http://127.0.0.1:8025
+      KEYTAG_E2E_SMTP_PORT: '1025'
+      KEYTAG_E2E_MAILPIT_URL: http://127.0.0.1:8025
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -72,20 +72,20 @@ jobs:
           context: .
           push: false
           load: true
-          tags: idp:ci
+          tags: keytag:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Smoke test
         run: |
           set -eu
-          docker run --rm idp:ci idp version
-          docker volume create idp-ci-data
-          docker run -d --name idp-ci -p 8080:8080 -v idp-ci-data:/data idp:ci
+          docker run --rm keytag:ci keytag version
+          docker volume create keytag-ci-data
+          docker run -d --name keytag-ci -p 8080:8080 -v keytag-ci-data:/data keytag:ci
           for i in $(seq 1 30); do curl -fsS http://localhost:8080/health && break; sleep 1; done || true
           curl -fsS http://localhost:8080/health
           # The CLI runs as the image's `node` user against the same volume as the server.
-          docker exec idp-ci idp validate
-          docker exec idp-ci idp backup --out - > backup.tar.gz
-          tar -tzf backup.tar.gz | tee /dev/stderr | grep -qx idp.db
-          docker rm -f idp-ci
-          docker volume rm idp-ci-data
+          docker exec keytag-ci keytag validate
+          docker exec keytag-ci keytag backup --out - > backup.tar.gz
+          tar -tzf backup.tar.gz | tee /dev/stderr | grep -qx keytag.db
+          docker rm -f keytag-ci
+          docker volume rm keytag-ci-data

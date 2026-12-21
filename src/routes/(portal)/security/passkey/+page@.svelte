@@ -52,17 +52,17 @@
 	<SetupShell title="Passkey made">
 		{#snippet lead()}Your device saved it. Give it a name so you can tell it apart later.{/snippet}
 		<form onsubmit={save}>
-			<label class="idp-label" for="pk-name">Name</label>
+			<label class="keytag-label" for="pk-name">Name</label>
 			<!-- svelte-ignore a11y_autofocus -->
 			<input
 				id="pk-name"
-				class="idp-input"
+				class="keytag-input"
 				bind:value={name}
 				maxlength="60"
 				autofocus
 				autocomplete="off"
 			/>
-			<p class="idp-hint">
+			<p class="keytag-hint">
 				{#if created.synced}Saved in {provider ?? 'your password manager'}, so it’s on your other
 					devices too.{:else}It stays on this device or key.{/if}
 			</p>
@@ -83,6 +83,8 @@
 			Make a passkey
 		</Button>
 		{#if err}<p class="mt-3 text-center text-sm text-danger" role="alert">{err}</p>{/if}
-		<p class="mt-4 text-center text-sm"><button class="idp-link" onclick={leave}>Cancel</button></p>
+		<p class="mt-4 text-center text-sm">
+			<button class="keytag-link" onclick={leave}>Cancel</button>
+		</p>
 	</SetupShell>
 {/if}

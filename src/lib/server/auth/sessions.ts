@@ -5,8 +5,8 @@ import type { Session, User } from '../db/schema.ts';
 import { randomId, sha256 } from '../crypto.ts';
 import type { FactorUse } from './levels.ts';
 
-export const SESSION_COOKIE_SECURE = '__Host-idp_session';
-export const SESSION_COOKIE_DEV = 'idp_session';
+export const SESSION_COOKIE_SECURE = '__Host-keytag_session';
+export const SESSION_COOKIE_DEV = 'keytag_session';
 
 export function sessionCookieName(rt: Runtime): string {
 	return rt.config.url.startsWith('https://') ? SESSION_COOKIE_SECURE : SESSION_COOKIE_DEV;

@@ -196,16 +196,16 @@
 	const CALLBACKS: Record<string, string[]> = {
 		immich: ['/auth/login', '/user-settings', 'app.immich:///oauth-callback'],
 		grafana: ['/login/generic_oauth'],
-		jellyfin: ['/sso/OID/redirect/idp'],
+		jellyfin: ['/sso/OID/redirect/keytag'],
 		nextcloud: ['/apps/user_oidc/code'],
-		gitea: ['/user/oauth2/idp/callback'],
-		forgejo: ['/user/oauth2/idp/callback'],
+		gitea: ['/user/oauth2/keytag/callback'],
+		forgejo: ['/user/oauth2/keytag/callback'],
 		outline: ['/auth/oidc.callback'],
 		portainer: ['/'],
 		audiobookshelf: ['/auth/openid/callback', '/auth/openid/mobile-redirect'],
 		mealie: ['/login'],
-		paperless: ['/accounts/oidc/idp/login/callback/'],
-		'paperless-ngx': ['/accounts/oidc/idp/login/callback/'],
+		paperless: ['/accounts/oidc/keytag/login/callback/'],
+		'paperless-ngx': ['/accounts/oidc/keytag/login/callback/'],
 		proxmox: [''],
 		vaultwarden: ['/identity/connect/oidc-signin']
 	};
@@ -290,7 +290,7 @@
 </script>
 
 {#snippet fileCard(title: string, text: string, footer?: import('svelte').Snippet)}
-	<div class="idp-card overflow-hidden">
+	<div class="keytag-card overflow-hidden">
 		<div class="flex items-center justify-between gap-3 border-b border-line-soft px-4 py-2.5">
 			<span class="flex items-center gap-1.5 font-mono text-[0.75rem] text-muted">
 				<FileText class="size-3.5" />{title}
@@ -342,14 +342,15 @@
 	>
 		{#snippet lead()}
 			{#if data.view === 'expired'}
-				Setup links work once and last 24 hours. Restart idp and it prints a fresh one in its log.
+				Setup links work once and last 24 hours. Restart keytag and it prints a fresh one in its
+				log.
 			{:else}
-				idp prints a one-time setup link in its log when it starts without an admin.
+				keytag prints a one-time setup link in its log when it starts without an admin.
 			{/if}
 		{/snippet}
-		<div class="idp-card px-4 py-3.5">
+		<div class="keytag-card px-4 py-3.5">
 			<div class="text-xs text-muted">Find it with</div>
-			<code class="text-[0.85rem]">docker logs idp</code>
+			<code class="text-[0.85rem]">docker logs keytag</code>
 		</div>
 	</AuthShell>
 {:else if data.view === 'wizard'}
@@ -366,14 +367,14 @@
 			{#snippet lead()}A few quick steps. These answers become a normal config file, so you can
 				change any of it later.{/snippet}
 			{#if w.saved}
-				<div class="idp-card idp-list">
+				<div class="keytag-card keytag-list">
 					<div class="flex items-start gap-3 px-4 py-3.5">
 						<Check class="mt-0.5 size-4 text-ok" strokeWidth={2.5} />
 						<div>
 							<div class="text-[0.9rem] font-semibold">{w.saved.name} at {w.saved.url}</div>
 							<div class="text-[0.75rem] text-muted">
-								{data.wrote ? 'Saved in config.d/idp.yaml.' : 'Found in your config.'} Edit the file to
-								change it.
+								{data.wrote ? 'Saved in config.d/keytag.yaml.' : 'Found in your config.'} Edit the file
+								to change it.
 							</div>
 						</div>
 					</div>
@@ -393,33 +394,35 @@
 						};
 					}}
 				>
-					<label class="idp-label" for="name">What do you call your setup?</label>
+					<label class="keytag-label" for="name">What do you call your setup?</label>
 					<input
 						id="name"
 						name="name"
-						class="idp-input"
+						class="keytag-input"
 						bind:value={name}
 						placeholder="Wolf Lab"
 						required
 						maxlength="60"
 						aria-invalid={form?.field === 'name'}
 					/>
-					<p class="idp-hint">Shown at the top of every page.</p>
+					<p class="keytag-hint">Shown at the top of every page.</p>
 
-					<label class="idp-label mt-6" for="url">Public address</label>
+					<label class="keytag-label mt-6" for="url">Public address</label>
 					<input
 						id="url"
 						name="url"
-						class="idp-input font-mono !text-[0.9rem]"
+						class="keytag-input font-mono !text-[0.9rem]"
 						bind:value={url}
 						required
 						spellcheck="false"
 						autocapitalize="none"
 						aria-invalid={form?.field === 'url'}
 					/>
-					<p class="idp-hint">We picked this up from your browser. Apps use it to find idp.</p>
+					<p class="keytag-hint">
+						We picked this up from your browser. Apps use it to find keytag.
+					</p>
 
-					<div class="idp-label mt-6">Colour</div>
+					<div class="keytag-label mt-6">Colour</div>
 					<div class="flex flex-wrap items-center gap-3">
 						{#each SWATCHES as h (h)}
 							{@const sel = !anyHue && hue === h}
@@ -443,7 +446,7 @@
 								min="0"
 								max="360"
 								bind:value={hue}
-								class="w-28 accent-[var(--idp-accent)]"
+								class="w-28 accent-[var(--keytag-accent)]"
 								aria-label="Hue"
 							/>
 							<input
@@ -451,11 +454,15 @@
 								min="0"
 								max="360"
 								bind:value={hue}
-								class="idp-input !w-[4.5rem] !px-2 !py-1 text-center text-sm"
+								class="keytag-input !w-[4.5rem] !px-2 !py-1 text-center text-sm"
 								aria-label="Hue number"
 							/>
 						{:else}
-							<button type="button" class="idp-link text-[0.8rem]" onclick={() => (anyHue = true)}>
+							<button
+								type="button"
+								class="keytag-link text-[0.8rem]"
+								onclick={() => (anyHue = true)}
+							>
 								or any hue 0–360
 							</button>
 						{/if}
@@ -476,12 +483,12 @@
 								)}
 							{:else}
 								{@render waiting(
-									'config.d already has files, so add this to one of them (or save it as idp.yaml). Waiting…'
+									'config.d already has files, so add this to one of them (or save it as keytag.yaml). Waiting…'
 								)}
 							{/if}
 						{/snippet}
 						{@render fileCard(
-							'config.d/idp.yaml',
+							'config.d/keytag.yaml',
 							(w.canWrite ? '# Written by the setup wizard. Edit freely.\n' : '') + yaml,
 							welcomeFooter
 						)}
@@ -527,7 +534,7 @@
 			{/snippet}
 			{#if acc.found}
 				{@const f = acc.found}
-				<div class="idp-card idp-list mb-7">
+				<div class="keytag-card keytag-list mb-7">
 					<div class="flex items-start gap-3 px-4 py-3">
 						<Check class="mt-1 size-3.5 text-ok" strokeWidth={2.5} />
 						<div>
@@ -568,10 +575,10 @@
 			{/if}
 			<div class="grid gap-x-3 sm:grid-cols-2">
 				<div>
-					<label class="idp-label" for="fullname">Display name</label>
+					<label class="keytag-label" for="fullname">Display name</label>
 					<input
 						id="fullname"
-						class="idp-input"
+						class="keytag-input"
 						bind:value={fullName}
 						oninput={suggestUsername}
 						autocomplete="name"
@@ -580,10 +587,10 @@
 					/>
 				</div>
 				<div class="mt-4 sm:mt-0">
-					<label class="idp-label" for="username">Username</label>
+					<label class="keytag-label" for="username">Username</label>
 					<input
 						id="username"
-						class="idp-input font-mono !text-[0.9rem]"
+						class="keytag-input font-mono !text-[0.9rem]"
 						bind:value={username}
 						oninput={() => (usernameTouched = true)}
 						autocapitalize="none"
@@ -595,21 +602,21 @@
 					/>
 				</div>
 			</div>
-			<p id="username-hint" class="idp-hint">{USERNAME_HINT}</p>
-			<label class="idp-label mt-5" for="email">Email</label>
+			<p id="username-hint" class="keytag-hint">{USERNAME_HINT}</p>
+			<label class="keytag-label mt-5" for="email">Email</label>
 			<input
 				id="email"
 				type="email"
-				class="idp-input"
+				class="keytag-input"
 				bind:value={email}
 				autocomplete="email"
 				readonly={passkeyDone}
 				aria-invalid={accField === 'email'}
 				aria-describedby="email-hint"
 			/>
-			<p id="email-hint" class="idp-hint">{EMAIL_HINT}</p>
+			<p id="email-hint" class="keytag-hint">{EMAIL_HINT}</p>
 
-			<div class="idp-card mt-6 flex flex-wrap items-center gap-4 px-4 py-4 sm:flex-nowrap">
+			<div class="keytag-card mt-6 flex flex-wrap items-center gap-4 px-4 py-4 sm:flex-nowrap">
 				<span
 					class="flex size-10 shrink-0 items-center justify-center rounded-full {passkeyDone
 						? 'bg-green-100 text-green-700 dark:bg-green-500/15 dark:text-green-300'
@@ -650,7 +657,7 @@
 
 			<div class="mt-8 flex items-center gap-3">
 				{#if prev(step) && !passkeyDone}
-					<a href={prev(step)} class="idp-link flex items-center gap-1 text-sm">
+					<a href={prev(step)} class="keytag-link flex items-center gap-1 text-sm">
 						<ArrowLeft class="size-3.5" />Back
 					</a>
 				{/if}
@@ -676,9 +683,9 @@
 		>
 			{#snippet lead()}Most problems with self-hosted sign-in come from the proxy or DNS, so we test
 				them now rather than when an app breaks.{/snippet}
-			<div class="idp-card idp-list">
+			<div class="keytag-card keytag-list">
 				{#if !checks}
-					{#each ['Reachable through your proxy', 'HTTPS', 'Your real IP comes through', 'Apps can reach idp from this server', 'Forward auth cookie', 'Clock', 'Email'] as t (t)}
+					{#each ['Reachable through your proxy', 'HTTPS', 'Your real IP comes through', 'Apps can reach keytag from this server', 'Forward auth cookie', 'Clock', 'Email'] as t (t)}
 						<div class="flex items-center gap-3 px-4 py-3">
 							<span class="size-6 shrink-0 animate-pulse rounded-full bg-field"></span>
 							<div>
@@ -731,7 +738,7 @@
 												class="min-w-0 flex-1 overflow-x-auto font-mono text-[0.75rem]">{c.code}</pre>
 											<button
 												type="button"
-												class="idp-link shrink-0 text-[0.75rem]"
+												class="keytag-link shrink-0 text-[0.75rem]"
 												onclick={() => copy(c.code!)}
 											>
 												Copy
@@ -745,7 +752,7 @@
 				{/if}
 			</div>
 			<div class="mt-8 flex items-center gap-3">
-				<a href={prev(step)} class="idp-link flex items-center gap-1 text-sm">
+				<a href={prev(step)} class="keytag-link flex items-center gap-1 text-sm">
 					<ArrowLeft class="size-3.5" />Back
 				</a>
 				<span class="flex-1"></span>
@@ -769,30 +776,30 @@
 				snippet; we notice the moment the file shows up.{/snippet}
 			<div class="grid gap-x-3 sm:grid-cols-[2fr_3fr]">
 				<div>
-					<label class="idp-label" for="app">App</label>
+					<label class="keytag-label" for="app">App</label>
 					<input
 						id="app"
-						class="idp-input font-mono !text-[0.9rem]"
+						class="keytag-input font-mono !text-[0.9rem]"
 						bind:value={appName}
 						placeholder="immich"
 						autocapitalize="none"
 						spellcheck="false"
 					/>
-					<p class="idp-hint">
+					<p class="keytag-hint">
 						{appKey && appKey !== appName.trim() ? `Client ID: ${appKey}` : 'Becomes the client ID'}
 					</p>
 				</div>
 				<div class="mt-4 sm:mt-0">
-					<label class="idp-label" for="appurl">Its address</label>
+					<label class="keytag-label" for="appurl">Its address</label>
 					<input
 						id="appurl"
-						class="idp-input font-mono !text-[0.9rem]"
+						class="keytag-input font-mono !text-[0.9rem]"
 						bind:value={appUrl}
 						placeholder="https://photos.home.example"
 						autocapitalize="none"
 						spellcheck="false"
 					/>
-					{#if appKey && appUrlOk && !known}<p class="idp-hint">
+					{#if appKey && appUrlOk && !known}<p class="keytag-hint">
 							Check the app’s docs for its exact callback path.
 						</p>{/if}
 				</div>
@@ -825,7 +832,7 @@
 			</div>
 			{#if found}
 				<div
-					class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[var(--idp-radius)] border border-dashed border-line px-4 py-3.5 text-[0.85rem]"
+					class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[var(--keytag-radius)] border border-dashed border-line px-4 py-3.5 text-[0.85rem]"
 				>
 					<span>Paste the client ID and secret into {found.name}, then try signing in.</span>
 					{#if found.url}<Button size="sm" href={found.url} target="_blank" rel="noopener">
@@ -834,11 +841,11 @@
 				</div>
 			{/if}
 			<div class="mt-8 flex items-center gap-3">
-				<a href={prev(step)} class="idp-link flex items-center gap-1 text-sm">
+				<a href={prev(step)} class="keytag-link flex items-center gap-1 text-sm">
 					<ArrowLeft class="size-3.5" />Back
 				</a>
 				<span class="flex-1"></span>
-				<a href={next(step)} class="idp-link text-[0.8rem]">Skip, I’ll add apps later</a>
+				<a href={next(step)} class="keytag-link text-[0.8rem]">Skip, I’ll add apps later</a>
 				<Button href={found ? next(step) : undefined} disabled={!found} variant="primary" size="lg">
 					Continue
 				</Button>
@@ -857,11 +864,11 @@
 				with your passkey.{/snippet}
 			<div class="flex flex-wrap gap-2">
 				<Pill tone="ok">Setup link used up</Pill>
-				{#if data.wrote}<Pill>config.d/idp.yaml written</Pill>{/if}
+				{#if data.wrote}<Pill>config.d/keytag.yaml written</Pill>{/if}
 				<Pill>{d.apps} {d.apps === 1 ? 'app' : 'apps'}</Pill>
 			</div>
-			<h2 class="idp-section-title mt-8">Next up</h2>
-			<div class="idp-card idp-list">
+			<h2 class="keytag-section-title mt-8">Next up</h2>
+			<div class="keytag-card keytag-list">
 				<div class="flex items-center gap-4 px-4 py-3">
 					<div class="min-w-0 flex-1">
 						<div class="text-[0.9rem] font-semibold">Invite people</div>
@@ -896,19 +903,19 @@
 
 			<dialog
 				bind:this={howDialog}
-				class="idp-card m-auto w-[min(440px,calc(100vw-2rem))] p-6 text-ink backdrop:bg-black/30"
+				class="keytag-card m-auto w-[min(440px,calc(100vw-2rem))] p-6 text-ink backdrop:bg-black/30"
 				onclick={(e) => e.target === howDialog && howDialog?.close()}
 			>
-				<h3 class="idp-script text-[1.9rem]">Backing up idp</h3>
+				<h3 class="keytag-script text-[1.9rem]">Backing up keytag</h3>
 				<p class="mt-3 text-[0.85rem] leading-relaxed text-ink-2">
-					Everything lives in <code>{d.dataDir}</code>: the database (<code>idp.db</code>) and the
-					master key. Without the key, client secrets change and authenticator codes can’t be read,
-					so keep both.
+					Everything lives in <code>{d.dataDir}</code>: the database (<code>keytag.db</code>) and
+					the master key. Without the key, client secrets change and authenticator codes can’t be
+					read, so keep both.
 				</p>
-				<p class="mt-3 text-[0.85rem] text-ink-2">Take a consistent snapshot while idp runs:</p>
+				<p class="mt-3 text-[0.85rem] text-ink-2">Take a consistent snapshot while keytag runs:</p>
 				<pre
 					tabindex="0"
-					class="mt-2 overflow-x-auto rounded-[10px] bg-field px-3 py-2.5 font-mono text-[0.75rem]">docker exec idp idp backup --out - &gt; idp-backup.tar.gz</pre>
+					class="mt-2 overflow-x-auto rounded-[10px] bg-field px-3 py-2.5 font-mono text-[0.75rem]">docker exec keytag keytag backup --out - &gt; keytag-backup.tar.gz</pre>
 				{#if d.keyOrigin !== 'generated' && d.keyOrigin !== 'data'}
 					<p class="mt-3 text-[0.8rem] text-muted">
 						Your master key comes from outside /data, so back that up separately.

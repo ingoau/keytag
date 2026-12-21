@@ -5,12 +5,12 @@ import process from 'node:process';
 
 // The raw layer (src/lib/server/http.ts) puts the configured origin the request was made to in
 // these internal headers; forwarded headers never decide the origin on their own.
-process.env.PROTOCOL_HEADER = 'x-idp-proto';
-process.env.HOST_HEADER = 'x-idp-host';
+process.env.PROTOCOL_HEADER = 'x-keytag-proto';
+process.env.HOST_HEADER = 'x-keytag-host';
 // A fixed ORIGIN would bypass that (and break next_url / previous_urls), so it's not used.
 delete process.env.ORIGIN;
 process.env.BODY_SIZE_LIMIT ??= '2M';
-// The database, its journal and the master key are private to the user idp runs as.
+// The database, its journal and the master key are private to the user keytag runs as.
 process.umask(0o077);
 
 let handler;
@@ -27,7 +27,7 @@ const host = process.env.HOST ?? '0.0.0.0';
 
 const server = http.createServer(async (req, res) => {
 	try {
-		if (globalThis.__idpRaw && (await globalThis.__idpRaw(req, res))) return;
+		if (globalThis.__keytagRaw && (await globalThis.__keytagRaw(req, res))) return;
 	} catch (e) {
 		console.error(e);
 		if (!res.headersSent) res.writeHead(500);
@@ -70,7 +70,7 @@ function shutdown(code = 0) {
 		});
 		clearTimeout(cut);
 		try {
-			await globalThis.__idp?.stop();
+			await globalThis.__keytag?.stop();
 		} catch (e) {
 			console.error('shutdown failed:', e);
 			code ||= 1;

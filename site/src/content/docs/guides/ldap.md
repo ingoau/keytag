@@ -3,7 +3,7 @@ title: LDAP
 description: A read-only, LLDAP-compatible directory for apps that only speak LDAP.
 ---
 
-Some apps (media servers, NAS software, mail servers) only know LDAP. idp includes a small read-only LDAP
+Some apps (media servers, NAS software, mail servers) only know LDAP. keytag includes a small read-only LDAP
 server with the same people and groups as everything else. It's off by default.
 
 ```yaml title="config.d/ldap.yaml"
@@ -48,7 +48,7 @@ clients:
 The client's service account binds as `uid=jellyfin,ou=service,<base_dn>` with a derived password:
 
 ```sh
-docker exec idp idp secret show jellyfin
+docker exec keytag keytag secret show jellyfin
 ```
 
 It sees only the groups in `can_see.groups` (`["*"]` for all) and their members, and only the attributes

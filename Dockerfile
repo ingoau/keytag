@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# idp: one container, one SQLite file. Multi-arch (amd64 + arm64): docker buildx build --platform linux/amd64,linux/arm64 .
+# keytag: one container, one SQLite file. Multi-arch (amd64 + arm64): docker buildx build --platform linux/amd64,linux/arm64 .
 FROM node:26-trixie-slim AS build
 WORKDIR /app
 # pnpm at the exact version in package.json's "packageManager" field. Node 25+ no longer ships corepack.
@@ -15,9 +15,9 @@ FROM node:26-trixie-slim
 # Empty: the version comes from package.json. Release builds pass the tag's version.
 ARG VERSION=
 ENV NODE_ENV=production \
-    IDP_VERSION=${VERSION} \
-    IDP_CONFIG_DIR=/config/config.d \
-    IDP_DATA_DIR=/data \
+    KEYTAG_VERSION=${VERSION} \
+    KEYTAG_CONFIG_DIR=/config/config.d \
+    KEYTAG_DATA_DIR=/data \
     PORT=8080
 WORKDIR /app
 COPY --from=build /app/node_modules ./node_modules
@@ -28,7 +28,7 @@ COPY --from=build /app/src/cli ./src/cli
 COPY --from=build /app/package.json ./package.json
 COPY --from=build /app/static/schema ./static/schema
 # The image runs as `node` (uid 1000, gid 1000): bind-mounted data dirs must be writable by it.
-RUN printf '#!/bin/sh\nexec node --import tsx /app/src/cli/idp.ts "$@"\n' > /usr/local/bin/idp && chmod +x /usr/local/bin/idp \
+RUN printf '#!/bin/sh\nexec node --import tsx /app/src/cli/keytag.ts "$@"\n' > /usr/local/bin/keytag && chmod +x /usr/local/bin/keytag \
  && mkdir -p /config/config.d /data && chown -R node:node /data /config
 USER node
 VOLUME ["/data"]

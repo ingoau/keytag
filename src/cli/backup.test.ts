@@ -15,7 +15,7 @@ const NOENV = {} as NodeJS.ProcessEnv;
 const config = load({ 'a.yaml': 'version: 1\nserver:\n  url: https://id.example\n' }).config;
 const dirs: string[] = [];
 const tmp = () => {
-	const d = fs.mkdtempSync(path.join(os.tmpdir(), 'idp-drill-'));
+	const d = fs.mkdtempSync(path.join(os.tmpdir(), 'keytag-drill-'));
 	dirs.push(d);
 	return d;
 };
@@ -24,7 +24,7 @@ afterEach(() => {
 });
 
 function open(dataDir: string) {
-	const { db, sqlite } = openDb(path.join(dataDir, 'idp.db'));
+	const { db, sqlite } = openDb(path.join(dataDir, 'keytag.db'));
 	const keys = loadKeys(dataDir, NOENV);
 	return { rt: { db, keys, config } as unknown as Runtime, close: () => sqlite.close() };
 }
@@ -110,14 +110,14 @@ describe('backup and restore', () => {
 			const { token, secret } = await seed(live);
 			const out = path.join(tmp(), format);
 			const b = await backup(live, out, NOENV, 'test');
-			expect(b.files.map((f) => f.name)).toEqual(['idp.db', 'master.key', 'backup.json']);
+			expect(b.files.map((f) => f.name)).toEqual(['keytag.db', 'master.key', 'backup.json']);
 
 			// Wipe: the original data dir is gone.
 			fs.rmSync(live, { recursive: true, force: true });
 			const fresh = path.join(tmp(), 'data');
 			const r = restore(out, fresh, { maxSchema: SCHEMA_VERSION, env: NOENV });
 			expect(r).toMatchObject({
-				files: ['idp.db', 'master.key'],
+				files: ['keytag.db', 'master.key'],
 				schema: SCHEMA_VERSION,
 				users: 1
 			});
@@ -145,14 +145,14 @@ describe('backup and restore', () => {
 		const out = path.join(tmp(), 'b.tar.gz');
 		await backup(live, out, NOENV);
 		const other = tmp();
-		fs.writeFileSync(path.join(other, 'idp.db'), 'old');
-		fs.writeFileSync(path.join(other, 'idp.db-wal'), 'stale');
+		fs.writeFileSync(path.join(other, 'keytag.db'), 'old');
+		fs.writeFileSync(path.join(other, 'keytag.db-wal'), 'stale');
 		expect(() => restore(out, other, { maxSchema: SCHEMA_VERSION, env: NOENV })).toThrow(
 			/isn’t empty/
 		);
-		expect(fs.readFileSync(path.join(other, 'idp.db'), 'utf8')).toBe('old');
+		expect(fs.readFileSync(path.join(other, 'keytag.db'), 'utf8')).toBe('old');
 		restore(out, other, { force: true, maxSchema: SCHEMA_VERSION, env: NOENV });
-		expect(fs.existsSync(path.join(other, 'idp.db-wal'))).toBe(false);
+		expect(fs.existsSync(path.join(other, 'keytag.db-wal'))).toBe(false);
 		const { rt, close } = open(other);
 		expect(await rt.db.selectFrom('users').select('username').execute()).toEqual([
 			{ username: 'alice' }
@@ -175,7 +175,7 @@ describe('backup and restore', () => {
 			maxSchema: SCHEMA_VERSION,
 			env: NOENV
 		});
-		expect(fs.existsSync(path.join(fresh, 'idp.db'))).toBe(true);
+		expect(fs.existsSync(path.join(fresh, 'keytag.db'))).toBe(true);
 	});
 
 	it('rejects a corrupt database and a newer schema without touching the data dir', async () => {
@@ -185,12 +185,12 @@ describe('backup and restore', () => {
 		await backup(live, dir, NOENV);
 		const target = tmp();
 		expect(() => restore(dir, target, { maxSchema: SCHEMA_VERSION - 1, env: NOENV })).toThrow(
-			/newer idp/
+			/newer keytag/
 		);
 		expect(fs.readdirSync(target)).toEqual([]);
-		const db = fs.readFileSync(path.join(dir, 'idp.db'));
+		const db = fs.readFileSync(path.join(dir, 'keytag.db'));
 		db.fill(0x41, 4096, 8192); // scribble over a page
-		fs.writeFileSync(path.join(dir, 'idp.db'), db);
+		fs.writeFileSync(path.join(dir, 'keytag.db'), db);
 		expect(() => restore(dir, target, { maxSchema: SCHEMA_VERSION, env: NOENV })).toThrow();
 		expect(fs.readdirSync(target)).toEqual([]);
 	});

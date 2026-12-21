@@ -18,7 +18,7 @@ import { createSession, addFactors } from '../auth/sessions.ts';
 import { createAppPassword } from '../auth/factors.ts';
 
 const rt = testRt({
-	'idp.yaml': `
+	'keytag.yaml': `
 version: 1
 groups:
   admins: { permissions: [admin] }

@@ -35,14 +35,15 @@
 	// Kept in step when you travel or change the system time zone.
 	onMount(() => {
 		const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-		const saved = /(?:^|;\s*)idp_tz=([^;]*)/.exec(document.cookie)?.[1];
+		const saved = /(?:^|;\s*)keytag_tz=([^;]*)/.exec(document.cookie)?.[1];
 		if (!saved || decodeURIComponent(saved) !== tz)
-			document.cookie = `idp_tz=${encodeURIComponent(tz)}; path=/; max-age=31536000; samesite=lax`;
+			document.cookie = `keytag_tz=${encodeURIComponent(tz)}; path=/; max-age=31536000; samesite=lax`;
 	});
 </script>
 
 <svelte:head>
 	<link rel="icon" href="/favicon.svg" />
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 	<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
 	<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)" />
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -- brand CSS is generated server-side from validated colours -->

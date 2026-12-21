@@ -42,7 +42,7 @@ import { nextStep, requestedScopes, targetOf, type Continuation, type Step } fro
 import { finish, saveConsent } from './finish.ts';
 import { signins } from '../metrics.ts';
 
-const LOGIN_COOKIE = 'idp_login';
+const LOGIN_COOKIE = 'keytag_login';
 
 /** The current flow page without the action key (`&/password`) or stage. */
 function here(event: RequestEvent): string {

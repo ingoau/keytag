@@ -3,10 +3,10 @@ import { app, http, passThrough, signInWithPassword } from './helpers';
 
 const GIT = app('git');
 
-test('Forgejo: sign in with idp creates the account from the OIDC claims', async ({ page }) => {
+test('Forgejo: sign in with keytag creates the account from the OIDC claims', async ({ page }) => {
 	await page.goto(`${GIT}/user/login`);
-	await page.getByRole('link', { name: /Sign in with idp/i }).click();
-	await expect(page).toHaveURL(/id\.idp\.localhost:18443\/interaction\//);
+	await page.getByRole('link', { name: /Sign in with keytag/i }).click();
+	await expect(page).toHaveURL(/id\.keytag\.localhost:18443\/interaction\//);
 	await signInWithPassword(page, 'carol');
 	await passThrough(page);
 	await expect(page).toHaveURL(new RegExp(`^${GIT}/`));

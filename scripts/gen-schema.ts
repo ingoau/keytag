@@ -20,7 +20,7 @@ export function schemaText(): string {
 	}) as Record<string, unknown>;
 	const doc = {
 		$schema: 'http://json-schema.org/draft-07/schema#',
-		title: 'idp config file (version 1)',
+		title: 'keytag config file (version 1)',
 		description:
 			'One file in config.d. Every key is optional; files are merged. Start each file with `version: 1`.',
 		...Object.fromEntries(Object.entries(schema).filter(([k]) => k !== '$schema'))

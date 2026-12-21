@@ -214,7 +214,7 @@
 				<DropdownMenu.Content
 					align="end"
 					sideOffset={6}
-					class="idp-menu z-50 w-56 rounded-[12px] border border-line bg-card p-1 shadow-xl"
+					class="keytag-menu z-50 w-56 rounded-[12px] border border-line bg-card p-1 shadow-xl"
 				>
 					<DropdownMenu.Item
 						class={item}
@@ -285,8 +285,8 @@
 <div class="mt-7 grid gap-7 md:grid-cols-2 md:gap-5">
 	<div class="min-w-0 space-y-7">
 		<section>
-			<h2 class="idp-section-title">Groups</h2>
-			<div class="idp-card idp-list">
+			<h2 class="keytag-section-title">Groups</h2>
+			<div class="keytag-card keytag-list">
 				{#each memberships as m (m.group)}
 					<div class="flex items-center gap-3 px-4 py-3">
 						<div class="min-w-0 flex-1">
@@ -340,12 +340,12 @@
 		{#if data.attributes.length}
 			<section>
 				<div class="flex items-baseline justify-between gap-3">
-					<h2 class="idp-section-title">Attributes</h2>
+					<h2 class="keytag-section-title">Attributes</h2>
 					{#if data.attrFile}<span class="truncate text-xs text-muted">
 							Fields come from <code>{data.attrFile}</code>
 						</span>{/if}
 				</div>
-				<div class="idp-card idp-list">
+				<div class="keytag-card keytag-list">
 					{#each data.attributes as a (a.key)}
 						<div class="flex items-center gap-3 px-4 py-3">
 							<div class="min-w-0 flex-1">
@@ -362,12 +362,12 @@
 									aria-label={a.label}
 								>
 									<Switch.Thumb
-										class="block size-5 rounded-full bg-card shadow transition-[translate] duration-200 ease-[var(--idp-spring)] data-[state=checked]:translate-x-3.5"
+										class="block size-5 rounded-full bg-card shadow transition-[translate] duration-200 ease-[var(--keytag-spring)] data-[state=checked]:translate-x-3.5"
 									/>
 								</Switch.Root>
 							{:else if a.type === 'enum'}
 								<select
-									class="idp-input !w-40 !py-1.5 text-sm"
+									class="keytag-input !w-40 !py-1.5 text-sm"
 									value={a.value ?? ''}
 									onchange={(e) => saveAttr(a.key, e.currentTarget.value)}
 								>
@@ -377,7 +377,7 @@
 							{:else}
 								<label class="relative w-40">
 									<input
-										class="idp-input !py-1.5 text-sm {a.unit ? '!pr-10' : ''}"
+										class="keytag-input !py-1.5 text-sm {a.unit ? '!pr-10' : ''}"
 										type={a.type === 'int' ? 'number' : 'text'}
 										value={Array.isArray(a.value) ? a.value.join(', ') : (a.value ?? '')}
 										placeholder={a.type === 'list' ? 'a, b, c' : '—'}
@@ -400,7 +400,7 @@
 
 	<div class="min-w-0 space-y-7">
 		<section>
-			<h2 class="idp-section-title">Can open</h2>
+			<h2 class="keytag-section-title">Can open</h2>
 			{#if data.apps.length}
 				<div class="flex flex-wrap gap-2">
 					{#each data.apps as a (a.key)}
@@ -420,8 +420,8 @@
 		</section>
 
 		<section>
-			<h2 class="idp-section-title">Sign-in</h2>
-			<div class="idp-card idp-list">
+			<h2 class="keytag-section-title">Sign-in</h2>
+			<div class="keytag-card keytag-list">
 				<div class="flex items-center gap-3 px-4 py-3">
 					<div class="min-w-0 flex-1">
 						<div class="text-sm font-semibold">Password</div>
@@ -486,10 +486,10 @@
 
 		<section>
 			<div class="flex items-baseline justify-between">
-				<h2 class="idp-section-title">Recent</h2>
+				<h2 class="keytag-section-title">Recent</h2>
 				<a href="/admin/activity?person={p.id}" class="text-sm text-muted hover:text-ink">All</a>
 			</div>
-			<div class="idp-card idp-list">
+			<div class="keytag-card keytag-list">
 				{#each data.recent as r (r.id)}
 					<a
 						href="/admin/activity?open={r.id}&person={p.id}"
@@ -520,9 +520,9 @@
 	}}
 >
 	<Dialog.Portal>
-		<Dialog.Overlay class="idp-overlay fixed inset-0 z-40 bg-black/25" />
+		<Dialog.Overlay class="keytag-overlay fixed inset-0 z-40 bg-black/25" />
 		<Dialog.Content
-			class="idp-dialog fixed top-[16vh] left-1/2 z-50 w-[min(440px,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-[18px] border border-line bg-card shadow-2xl"
+			class="keytag-dialog fixed top-[16vh] left-1/2 z-50 w-[min(440px,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-[18px] border border-line bg-card shadow-2xl"
 		>
 			{#if raise}
 				<div class="p-6">
@@ -589,16 +589,16 @@
 	disabled={!newName || newName === p.username}
 	onconfirm={() => run('rename', { username: newName }, () => (renameOpen = false))}
 >
-	<label class="idp-label mt-4" for="rename-username">New username</label>
+	<label class="keytag-label mt-4" for="rename-username">New username</label>
 	<input
 		id="rename-username"
-		class="idp-input font-mono"
+		class="keytag-input font-mono"
 		bind:value={newName}
 		autocapitalize="off"
 		spellcheck="false"
 		aria-describedby="rename-username-hint"
 	/>
-	<p id="rename-username-hint" class="idp-hint">
+	<p id="rename-username-hint" class="keytag-hint">
 		2–32 lowercase letters, digits, . _ -, starting with a letter. Apps that use OpenID Connect keep
 		working: they know {first} by a fixed ID, not the username.
 	</p>

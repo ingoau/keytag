@@ -96,7 +96,7 @@
 				if (e.key === 'Enter' && rows.length) goto(`/admin/people/${rows[Math.max(0, focus)].id}`);
 			}}
 			type="search"
-			class="idp-input !py-2 max-md:!pl-10 md:!pr-10"
+			class="keytag-input !py-2 max-md:!pl-10 md:!pr-10"
 			placeholder="Search name, username or email"
 		/>
 		<span class="absolute top-1/2 right-3 -translate-y-1/2 max-md:hidden"><kbd>/</kbd></span>
@@ -129,7 +129,7 @@
 </div>
 
 <!-- Desktop table -->
-<div class="idp-card mt-5 hidden overflow-hidden md:block">
+<div class="keytag-card mt-5 hidden overflow-hidden md:block">
 	<table class="w-full text-sm">
 		<thead>
 			<tr class="border-b border-line text-left text-xs text-muted">
@@ -146,7 +146,7 @@
 					data-row={i}
 					class="cursor-pointer border-b border-line-soft last:border-0 hover:bg-field/40 {focus ===
 					i
-						? 'bg-field/60 shadow-[inset_3px_0_0_var(--idp-ink)]'
+						? 'bg-field/60 shadow-[inset_3px_0_0_var(--keytag-ink)]'
 						: ''}"
 					onclick={() => goto(`/admin/people/${p.id}`)}
 				>
@@ -202,7 +202,7 @@
 </p>
 
 <!-- Mobile list -->
-<div class="idp-card idp-list mt-4 md:hidden">
+<div class="keytag-card keytag-list mt-4 md:hidden">
 	{#each rows as p (p.id)}
 		<a href="/admin/people/{p.id}" class="flex items-center gap-3 px-4 py-3.5">
 			<Avatar name={p.name} src={p.avatar} seed={p.username} size={40} />
@@ -230,23 +230,27 @@
 
 <Dialog.Root bind:open={importOpen}>
 	<Dialog.Portal>
-		<Dialog.Overlay class="idp-overlay fixed inset-0 z-40 bg-black/25" />
+		<Dialog.Overlay class="keytag-overlay fixed inset-0 z-40 bg-black/25" />
 		<Dialog.Content
-			class="idp-dialog fixed top-1/2 left-1/2 z-50 w-[min(520px,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-[20px] border border-line bg-card p-6 shadow-2xl"
+			class="keytag-dialog fixed top-1/2 left-1/2 z-50 w-[min(520px,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-[20px] border border-line bg-card p-6 shadow-2xl"
 		>
-			<Dialog.Title class="idp-script text-[2rem]">Bring people over</Dialog.Title>
+			<Dialog.Title class="keytag-script text-[2rem]">Bring people over</Dialog.Title>
 			<Dialog.Description class="mt-1 text-sm leading-relaxed text-ink-2">
 				Imports run from the command line inside the container. They bring over usernames, names,
 				emails and group memberships. Passwords and passkeys can’t move, so everyone gets a setup
 				link instead (shown here per person, as a CSV, or emailed).
 			</Dialog.Description>
 			<div class="mt-5 space-y-2.5">
-				<CopyField boxed={false} size="sm" value="idp import authelia /config/users_database.yml" />
-				<CopyField boxed={false} size="sm" value="idp import lldap --url http://lldap:17170" />
 				<CopyField
 					boxed={false}
 					size="sm"
-					value="idp import authentik --url https://authentik.example --token …"
+					value="keytag import authelia /config/users_database.yml"
+				/>
+				<CopyField boxed={false} size="sm" value="keytag import lldap --url http://lldap:17170" />
+				<CopyField
+					boxed={false}
+					size="sm"
+					value="keytag import authentik --url https://authentik.example --token …"
 				/>
 			</div>
 			<p class="mt-4 text-xs text-muted">

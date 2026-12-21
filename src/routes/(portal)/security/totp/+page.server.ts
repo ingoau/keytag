@@ -9,7 +9,7 @@ import { signToken, verifyToken } from '#lib/server/crypto.ts';
 import { actorOf } from '#lib/server/web/guard.ts';
 import { requireFactorChange, returnTo } from '../factor.server.ts';
 
-const COOKIE = 'idp_totp_setup';
+const COOKIE = 'keytag_totp_setup';
 
 /** The secret being set up lives in a short-lived signed cookie, so a wrong code keeps the same QR. */
 function pendingSecret(event: RequestEvent, userId: string): string {

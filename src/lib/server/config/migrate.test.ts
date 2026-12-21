@@ -1,4 +1,4 @@
-// `idp config migrate` plumbing, exercised with a made-up v1 → v2 step.
+// `keytag config migrate` plumbing, exercised with a made-up v1 → v2 step.
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -24,7 +24,7 @@ const renameServer: MigrationStep = {
 };
 const V1 = `# yaml-language-server: $schema=https://id.example/schema/v1.json
 version: 1
-# where idp lives
+# where keytag lives
 server:
   url: https://id.example # public
 `;

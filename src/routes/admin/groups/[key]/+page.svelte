@@ -137,7 +137,7 @@
 
 {#if g.synced.length}
 	<div
-		class="idp-card mt-5 flex flex-col gap-2 px-4 py-3 text-sm md:flex-row md:items-center md:gap-3"
+		class="keytag-card mt-5 flex flex-col gap-2 px-4 py-3 text-sm md:flex-row md:items-center md:gap-3"
 	>
 		<Pill>{g.synced.join(', ')} sync</Pill>
 		<span class="flex-1">
@@ -151,8 +151,8 @@
 
 <div class="mt-7 grid gap-7 md:grid-cols-2 md:gap-5">
 	<section class="min-w-0">
-		<h2 class="idp-section-title">Members · {members.length}</h2>
-		<div class="idp-card idp-list">
+		<h2 class="keytag-section-title">Members · {members.length}</h2>
+		<div class="keytag-card keytag-list">
 			{#each requests as r (r.id)}
 				<div class="flex flex-wrap items-center gap-3 bg-tint/30 px-4 py-3">
 					<Avatar name={r.name} seed={r.username} size={32} />
@@ -211,8 +211,8 @@
 
 	<div class="min-w-0 space-y-7">
 		<section>
-			<h2 class="idp-section-title">Opens</h2>
-			<div class="idp-card idp-list">
+			<h2 class="keytag-section-title">Opens</h2>
+			<div class="keytag-card keytag-list">
 				{#if g.isAdmin}
 					<div class="px-4 py-3 text-sm">Everything, including this admin area.</div>
 				{/if}
@@ -238,10 +238,10 @@
 
 		<section>
 			<div class="flex items-baseline justify-between gap-3">
-				<h2 class="idp-section-title">Rules</h2>
+				<h2 class="keytag-section-title">Rules</h2>
 				<SourceRef source={g.source} />
 			</div>
-			<div class="idp-card idp-list">
+			<div class="keytag-card keytag-list">
 				<div class="flex items-center gap-3 px-4 py-3">
 					<div class="min-w-0 flex-1">
 						<div class="text-sm font-semibold">Managers</div>
@@ -319,9 +319,9 @@
 	}}
 >
 	<Dialog.Portal>
-		<Dialog.Overlay class="idp-overlay fixed inset-0 z-40 bg-black/25" />
+		<Dialog.Overlay class="keytag-overlay fixed inset-0 z-40 bg-black/25" />
 		<Dialog.Content
-			class="idp-dialog fixed top-[14vh] left-1/2 z-50 w-[min(460px,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-[18px] border border-line bg-card shadow-2xl"
+			class="keytag-dialog fixed top-[14vh] left-1/2 z-50 w-[min(460px,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-[18px] border border-line bg-card shadow-2xl"
 		>
 			{#if raises}
 				<div class="p-6">

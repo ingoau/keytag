@@ -6,7 +6,7 @@ import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { FetchLimiter, iconHeaders, MissCache } from '#lib/server/icons.ts';
 
-const BASE = process.env.IDP_ICON_BASE ?? 'https://cdn.jsdelivr.net/gh/selfhst/icons';
+const BASE = process.env.KEYTAG_ICON_BASE ?? 'https://cdn.jsdelivr.net/gh/selfhst/icons';
 // Misses stay in memory (bounded), not as files: random names can't fill the disk.
 const misses = new MissCache(2000);
 const limiter = new FetchLimiter(60);

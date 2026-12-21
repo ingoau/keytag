@@ -1,5 +1,5 @@
-// The idp command line: "pnpm idp <command>" in the repo, "idp <command>" in the container.
-// Uses the same config and data directories as the server (IDP_CONFIG_DIR, IDP_DATA_DIR;
+// The keytag command line: "pnpm keytag <command>" in the repo, "keytag <command>" in the container.
+// Uses the same config and data directories as the server (KEYTAG_CONFIG_DIR, KEYTAG_DATA_DIR;
 // /config/config.d and /data by default) and is safe to run while the server is up.
 import './env.ts';
 import fs from 'node:fs';
@@ -29,15 +29,15 @@ import {
 	redirectSnippet
 } from '../lib/server/config/writer.ts';
 import { closest } from '../lib/server/util/text.ts';
-import { idpVersion } from '../lib/server/version.ts';
+import { keytagVersion } from '../lib/server/version.ts';
 import { removalWarning } from '../lib/server/migration/index.ts';
 import type { ImportReport, SourceResult } from '../lib/server/importers/common.ts';
 
 const program = new Command();
 program
-	.name('idp')
+	.name('keytag')
 	.description(
-		'Manage idp from the shell. Config: $IDP_CONFIG_DIR (/config/config.d), data: $IDP_DATA_DIR (/data).'
+		'Manage keytag from the shell. Config: $KEYTAG_CONFIG_DIR (/config/config.d), data: $KEYTAG_DATA_DIR (/data).'
 	)
 	.showHelpAfterError()
 	.configureHelp({ sortSubcommands: true });
@@ -52,9 +52,9 @@ const err = (s = '') => process.stderr.write(s + '\n');
 // version ------------------------------------------------------------------------------
 program
 	.command('version')
-	.description('Print the idp version')
+	.description('Print the keytag version')
 	.action(() => {
-		out(idpVersion());
+		out(keytagVersion());
 	});
 
 // validate -------------------------------------------------------------------------------
@@ -182,7 +182,7 @@ client
 		const opts = cliOptions();
 		const { config, problems } = loadConfig(opts);
 		if (problems.some((p) => p.severity === 'error'))
-			throw new CliError('Config has errors; run `idp validate` first.');
+			throw new CliError('Config has errors; run `keytag validate` first.');
 		const cl =
 			config.clients.get(id) ?? [...config.clients.values()].find((x) => x.ids.includes(id));
 		if (!cl) {
@@ -244,7 +244,7 @@ client
 		}
 		commitWrites([w]);
 		out(
-			`${c.green('✓')} Added ${uri} to ${cl.key} in ${w.rel}. A running idp picks it up in a second.`
+			`${c.green('✓')} Added ${uri} to ${cl.key} in ${w.rel}. A running keytag picks it up in a second.`
 		);
 	});
 
@@ -424,7 +424,7 @@ function printImport(r: ImportReport, o: ImportFlags) {
 		out();
 		out(
 			c.yellow(
-				`! ${r.admins.join(', ')} ${o.dryRun ? 'would join' : 'joined'} an admin group, so ${r.admins.length === 1 ? 'they get' : 'they all get'} full admin access in idp.`
+				`! ${r.admins.join(', ')} ${o.dryRun ? 'would join' : 'joined'} an admin group, so ${r.admins.length === 1 ? 'they get' : 'they all get'} full admin access in keytag.`
 			)
 		);
 	}
@@ -504,14 +504,14 @@ program
 		const target = o.out ?? defaultBackupPath(opts.dataDir);
 		let res;
 		try {
-			res = await backup(opts.dataDir, target, process.env, idpVersion());
+			res = await backup(opts.dataDir, target, process.env, keytagVersion());
 		} catch (e) {
 			const code = (e as NodeJS.ErrnoException).code;
 			if (code === 'EACCES' || code === 'EPERM' || code === 'EROFS')
 				throw new CliError(
 					`Can't write the backup to ${target} (${code === 'EROFS' ? 'read-only file system' : 'permission denied'}).\n` +
-						`Give a place idp can write with --out, for example --out ${path.join(opts.dataDir, 'backups')}/, ` +
-						'or --out - to stream it to stdout (docker exec … idp backup --out - > idp-backup.tar.gz).'
+						`Give a place keytag can write with --out, for example --out ${path.join(opts.dataDir, 'backups')}/, ` +
+						'or --out - to stream it to stdout (docker exec … keytag backup --out - > keytag-backup.tar.gz).'
 				);
 			if ((e as Error).message?.startsWith('No database at'))
 				throw new CliError((e as Error).message);
@@ -533,7 +533,7 @@ program
 // restore ---------------------------------------------------------------------------------------------
 program
 	.command('restore')
-	.description('Put a backup (from idp backup) into the data dir; stop idp first')
+	.description('Put a backup (from keytag backup) into the data dir; stop keytag first')
 	.argument('<backup>', 'a .tar.gz / .tar file or a backup directory')
 	.option('--force', 'replace the database (and master.key) in a data dir that isn’t empty')
 	.action(async (src: string, o: { force?: boolean }) => {
@@ -552,7 +552,7 @@ program
 			)
 		);
 		out(c.dim(res.keyNote));
-		out(c.dim('Start idp; it applies any newer migrations on start.'));
+		out(c.dim('Start keytag; it applies any newer migrations on start.'));
 	});
 
 // keys rotate -----------------------------------------------------------------------------------------
@@ -579,7 +579,7 @@ program
 					`  ${k.jwk.kid} retires ${k.retire_at ? new Date(k.retire_at).toLocaleString() : 'never'}`
 				)
 			);
-		out(c.dim('A running idp starts using it on its next restart or config change.'));
+		out(c.dim('A running keytag starts using it on its next restart or config change.'));
 	});
 
 // users list ------------------------------------------------------------------------------------------

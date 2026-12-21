@@ -1,9 +1,9 @@
-# yaml-language-server: $schema=https://id.idp.localhost:18443/schema/v1.json
+# yaml-language-server: $schema=https://id.keytag.localhost:18443/schema/v1.json
 # Test stack config: mounted read-only, as in production.
 version: 1
 server:
-  url: https://id.idp.localhost:18443
-  # Caddy and the apps reach idp over the stack's Docker network.
+  url: https://id.keytag.localhost:18443
+  # Caddy and the apps reach keytag over the stack's Docker network.
   trusted_proxies: [private]
 branding:
   name: Test Stack
@@ -14,7 +14,7 @@ auth:
 smtp:
   host: mailpit
   port: 1025
-  from: idp@test.example
+  from: keytag@test.example
 ldap:
   enabled: true
   base_dn: dc=test,dc=example

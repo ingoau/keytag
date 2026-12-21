@@ -1,4 +1,4 @@
-// Admin → Migration: moving idp to a new address. Who has a passkey for the new address,
+// Admin → Migration: moving keytag to a new address. Who has a passkey for the new address,
 // which OIDC clients still talk to the old issuer, setup links and reminders for the rest.
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';

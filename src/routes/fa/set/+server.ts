@@ -1,4 +1,4 @@
-// Sets the forward-auth cookie for another domain, served from idp's host under it. Takes a
+// Sets the forward-auth cookie for another domain, served from keytag's host under it. Takes a
 // single-use, short-lived handoff code (never the cookie value itself), bound to the browser
 // that finished signing in by a nonce cookie: seen here directly when sign-in ran on this
 // host, otherwise confirmed by a round trip through /fa/confirm on the main host.

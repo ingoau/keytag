@@ -33,18 +33,18 @@
 	}}
 >
 	<Dialog.Portal>
-		<Dialog.Overlay class="idp-overlay fixed inset-0 z-[60] bg-black/25" />
+		<Dialog.Overlay class="keytag-overlay fixed inset-0 z-[60] bg-black/25" />
 		<Dialog.Content
 			onCloseAutoFocus={(e) => {
 				e.preventDefault();
 				returnSudoFocus();
 			}}
-			class="idp-dialog fixed top-1/2 left-1/2 z-[70] w-[min(380px,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-[20px] border border-line bg-card px-7 pt-7 pb-6 text-center shadow-2xl"
+			class="keytag-dialog fixed top-1/2 left-1/2 z-[70] w-[min(380px,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-[20px] border border-line bg-card px-7 pt-7 pb-6 text-center shadow-2xl"
 		>
 			<div class="mx-auto flex size-12 items-center justify-center rounded-full bg-ink text-page">
 				<KeyRound class="size-5" />
 			</div>
-			<Dialog.Title class="idp-script mt-4 text-[2rem]">Quick check, {first}</Dialog.Title>
+			<Dialog.Title class="keytag-script mt-4 text-[2rem]">Quick check, {first}</Dialog.Title>
 			<Dialog.Description class="mt-2 text-sm leading-relaxed text-ink-2">
 				{ui.sudo.reason} Use your passkey and you won’t be asked again for {ui.sudo.minutes ??
 					minutes} minutes.

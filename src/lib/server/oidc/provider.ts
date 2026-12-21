@@ -169,7 +169,7 @@ async function clientMetadata(rt: Runtime, c: ResolvedClient, id: string): Promi
 			)
 				? 'native'
 				: 'web',
-		'idp:key': c.key
+		'keytag:key': c.key
 	};
 	if (c.tokenAuthMethod !== 'none') md.client_secret = await clientSecret(rt, c);
 	if (c.backchannelLogoutUri) {
@@ -263,8 +263,8 @@ async function buildProvider(rt: Runtime, c: Config): Promise<Provider> {
 	// without UI by the silent prompt, which runs first.
 	login.checks.add(
 		new interactionPolicy.Check(
-			'idp_evaluate',
-			'idp evaluates every sign-in',
+			'keytag_evaluate',
+			'keytag evaluates every sign-in',
 			(ctx: KoaContextWithOIDC) =>
 				ctx.oidc.result?.login || isSilent(ctx)
 					? interactionPolicy.Check.NO_NEED_TO_PROMPT
@@ -289,9 +289,9 @@ async function buildProvider(rt: Runtime, c: Config): Promise<Provider> {
 			long: { signed: true, sameSite: https ? 'none' : 'lax' },
 			short: { signed: true, sameSite: 'lax' },
 			names: {
-				session: '_idp_oidc_session',
-				interaction: '_idp_interaction',
-				resume: '_idp_resume'
+				session: '_keytag_oidc_session',
+				interaction: '_keytag_interaction',
+				resume: '_keytag_resume'
 			}
 		},
 		routes: {

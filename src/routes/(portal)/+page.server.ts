@@ -42,7 +42,7 @@ export const load: PageServerLoad = async (event) => {
 		.map((name) => ({ name, apps: apps.filter((a) => a.category === name) }))
 		.filter((x) => x.apps.length);
 	const pinned = pins.map((p) => apps.find((a) => a.key === p.item)).filter(Boolean) as typeof apps;
-	const tz = event.cookies.get('idp_tz');
+	const tz = event.cookies.get('keytag_tz');
 	return {
 		pinned,
 		categories,

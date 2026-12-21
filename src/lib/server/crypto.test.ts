@@ -18,17 +18,17 @@ import {
 } from './crypto.ts';
 
 const MASTER = '00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff';
-const keys = loadKeys('/nonexistent', { IDP_MASTER_KEY: MASTER });
+const keys = loadKeys('/nonexistent', { KEYTAG_MASTER_KEY: MASTER });
 
 describe('master key', () => {
-	it('prefers IDP_MASTER_KEY_FILE, then IDP_MASTER_KEY, else creates data/master.key', () => {
-		const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'idp-keys-'));
+	it('prefers KEYTAG_MASTER_KEY_FILE, then KEYTAG_MASTER_KEY, else creates data/master.key', () => {
+		const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'keytag-keys-'));
 		onTestFinished(() => fs.rmSync(dir, { recursive: true, force: true }));
 		const file = path.join(dir, 'k');
 		fs.writeFileSync(file, MASTER + '\n');
-		expect(loadKeys(dir, { IDP_MASTER_KEY_FILE: file, IDP_MASTER_KEY: 'ignored' }).origin).toBe(
-			'file-env'
-		);
+		expect(
+			loadKeys(dir, { KEYTAG_MASTER_KEY_FILE: file, KEYTAG_MASTER_KEY: 'ignored' }).origin
+		).toBe('file-env');
 		expect(keys.origin).toBe('env');
 		const gen = loadKeys(dir, {});
 		expect(gen.origin).toBe('generated');
@@ -39,17 +39,17 @@ describe('master key', () => {
 	});
 
 	it('rejects short keys', () => {
-		expect(() => loadKeys('/x', { IDP_MASTER_KEY: 'abcd' })).toThrow(/32 bytes/);
+		expect(() => loadKeys('/x', { KEYTAG_MASTER_KEY: 'abcd' })).toThrow(/32 bytes/);
 	});
 });
 
 describe('derived client secrets', () => {
 	it('are stable for the same key, client and generation', () => {
 		const a = deriveClientSecret(keys, 'immich', 1);
-		expect(a).toBe(deriveClientSecret(loadKeys('/x', { IDP_MASTER_KEY: MASTER }), 'immich', 1));
+		expect(a).toBe(deriveClientSecret(loadKeys('/x', { KEYTAG_MASTER_KEY: MASTER }), 'immich', 1));
 		expect(a).toMatch(/^[A-Za-z0-9_-]{43}$/);
 		// Pinned so a refactor can't silently change every client's secret.
-		expect(a).toBe('N_WcjVpI2AmWl1kD3Ocz9cHkct-Bi731z4uTiI5HJJA');
+		expect(a).toBe('XBxDR6caJ1XX5BlTNzjcOhnLsYwQaokQc2eJftEorr4');
 	});
 
 	it('change with the generation, the client and the master key', () => {
@@ -58,16 +58,16 @@ describe('derived client secrets', () => {
 		expect(deriveClientSecret(keys, 'jellyfin', 1)).not.toBe(a);
 		expect(
 			deriveClientSecret(
-				loadKeys('/x', { IDP_MASTER_KEY: MASTER.replace(/^00/, '01') }),
+				loadKeys('/x', { KEYTAG_MASTER_KEY: MASTER.replace(/^00/, '01') }),
 				'immich',
 				1
 			)
 		).not.toBe(a);
 	});
 
-	it('optionally carry the idp_ prefix', () => {
+	it('optionally carry the keytag_ prefix', () => {
 		expect(deriveClientSecret(keys, 'immich', 1, true)).toBe(
-			'idp_' + deriveClientSecret(keys, 'immich', 1)
+			'keytag_' + deriveClientSecret(keys, 'immich', 1)
 		);
 	});
 });
@@ -88,7 +88,7 @@ describe('encryption', () => {
 		flipped[0] ^= 1;
 		expect(() => decrypt(keys, [v, iv, flipped.toString('base64url'), tag].join('.'))).toThrow();
 		expect(() =>
-			decrypt(loadKeys('/x', { IDP_MASTER_KEY: MASTER.replace(/ff$/, 'fe') }), box)
+			decrypt(loadKeys('/x', { KEYTAG_MASTER_KEY: MASTER.replace(/ff$/, 'fe') }), box)
 		).toThrow();
 		expect(() => decrypt(keys, 'v2.a.b.c')).toThrow(/version/);
 	});

@@ -37,7 +37,7 @@
 				? 'Keep signing in as usual; it takes over when we switch.'
 				: 'Use it from now on.'}
 		{/snippet}
-		<ul class="idp-card idp-list">
+		<ul class="keytag-card keytag-list">
 			{#each data.keys as k (k.created_at)}
 				<li class="flex items-center gap-3 px-4 py-3 text-sm">
 					<Check class="size-4 text-accent" />

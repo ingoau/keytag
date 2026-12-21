@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
-import { idp, virtualAuthenticator } from './helpers';
+import { keytag, virtualAuthenticator } from './helpers';
 
 test('setup link → create passkey → sign out → sign in with passkey', async ({ page, context }) => {
-	const link = /(https?:\/\/\S+\/setup\/\S+)/.exec(idp('admin', 'recover', 'kai'))![1];
+	const link = /(https?:\/\/\S+\/setup\/\S+)/.exec(keytag('admin', 'recover', 'kai'))![1];
 	await virtualAuthenticator(context, page);
 	await page.goto(link.replace(/^https?:\/\/[^/]+/, ''));
 	await page.waitForLoadState('networkidle');

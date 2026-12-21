@@ -9,7 +9,7 @@ import type { FactorUse } from '../auth/levels.ts';
 import type { Runtime } from '../runtime.ts';
 
 const CONFIG = {
-	'idp.yaml': `
+	'keytag.yaml': `
 version: 1
 groups:
   admins: { permissions: [admin] }

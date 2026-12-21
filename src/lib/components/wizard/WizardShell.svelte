@@ -3,6 +3,9 @@
 	import type { Snippet } from 'svelte';
 	import { Check } from '@lucide/svelte';
 	import Mark from '../Mark.svelte';
+	import { page } from '$app/state';
+	import KeytagLogo from '../KeytagLogo.svelte';
+	import PoweredBy from '../PoweredBy.svelte';
 
 	let {
 		steps,
@@ -11,7 +14,7 @@
 		lead,
 		note,
 		hue,
-		brand = 'idp',
+		brand = 'keytag',
 		children
 	}: {
 		steps: { key: string; label: string }[];
@@ -26,6 +29,10 @@
 		children: Snippet;
 	} = $props();
 	const idx = $derived(steps.findIndex((s) => s.key === current));
+	const poweredBy = $derived(
+		(page.data as { brand?: { poweredBy?: boolean } }).brand?.poweredBy ?? true
+	);
+	const logoHeader = $derived(poweredBy && brand === 'keytag');
 </script>
 
 <svelte:head><title>{title} · first-run setup</title></svelte:head>
@@ -35,8 +42,12 @@
 		class="flex shrink-0 flex-col gap-6 px-6 pt-8 pb-4 md:sticky md:top-0 md:h-dvh md:w-[220px] md:px-11 md:pt-10 md:pb-10"
 	>
 		<div>
-			<div class="text-[0.95rem] font-bold">{brand}</div>
-			<div class="idp-script -mt-0.5 text-[1.35rem] text-accent">first-run setup</div>
+			{#if logoHeader}
+				<KeytagLogo size={28} class="-ml-1" />
+			{:else}
+				<div class="text-[0.95rem] font-bold">{brand}</div>
+			{/if}
+			<div class="keytag-script -mt-0.5 text-[1.35rem] text-accent">first-run setup</div>
 		</div>
 		<ol class="flex flex-wrap gap-x-5 gap-y-2 text-[0.85rem] md:flex-col md:gap-y-3.5">
 			{#each steps as s, i (s.key)}
@@ -67,10 +78,13 @@
 				{@render note()}
 			</p>
 		{/if}
+		{#if poweredBy && !logoHeader}
+			<PoweredBy class="hidden md:inline-flex {note ? '-mt-2' : 'mt-auto'}" />
+		{/if}
 	</aside>
-	<main class="idp-page flex-1 px-6 pt-4 pb-16 md:px-4 md:pt-10">
+	<main class="keytag-page flex-1 px-6 pt-4 pb-16 md:px-4 md:pt-10">
 		<div class="max-w-[468px]">
-			<h1 class="idp-script text-[2.6rem] md:text-[2.9rem]">{title}</h1>
+			<h1 class="keytag-script text-[2.6rem] md:text-[2.9rem]">{title}</h1>
 			{#if lead}<p class="mt-3 max-w-[420px] text-[0.9rem] leading-relaxed text-ink-2">
 					{@render lead()}
 				</p>{/if}

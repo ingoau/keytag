@@ -133,7 +133,7 @@
 
 {#snippet attrField(a: (typeof data.editable)[number])}
 	<div>
-		<label class="idp-label" for="attr-{a.key}">{a.label}</label>
+		<label class="keytag-label" for="attr-{a.key}">{a.label}</label>
 		{#if a.type === 'bool'}
 			<label class="flex h-[46px] items-center gap-2.5 text-sm">
 				<input
@@ -141,11 +141,11 @@
 					type="checkbox"
 					name="attr.{a.key}"
 					checked={a.value === true}
-					class="size-4 accent-[var(--idp-ink)]"
+					class="size-4 accent-[var(--keytag-ink)]"
 				/> Yes
 			</label>
 		{:else if a.type === 'enum'}
-			<select id="attr-{a.key}" name="attr.{a.key}" class="idp-input">
+			<select id="attr-{a.key}" name="attr.{a.key}" class="keytag-input">
 				<option value="">Not set</option>
 				{#each a.values as v (v)}<option value={v} selected={a.value === v}>{v}</option>{/each}
 			</select>
@@ -153,7 +153,7 @@
 			<input
 				id="attr-{a.key}"
 				name="attr.{a.key}"
-				class="idp-input"
+				class="keytag-input"
 				inputmode={a.type === 'int' ? 'numeric' : undefined}
 				value={Array.isArray(a.value) ? a.value.join(', ') : (a.value ?? '')}
 				placeholder={a.type === 'list' ? 'Separate with commas' : 'Optional'}
@@ -165,7 +165,7 @@
 <div class="max-w-[640px]">
 	<h1 class="mb-8 text-[1.9rem] font-bold tracking-tight">Profile</h1>
 
-	<div class="idp-card p-5 sm:p-6">
+	<div class="keytag-card p-5 sm:p-6">
 		<div class="flex items-center gap-4">
 			<Avatar name={data.profile.name} src={data.profile.avatar} size={56} neutral />
 			<input
@@ -189,11 +189,11 @@
 		<form method="POST" action="?/save" use:enhance={save} class="mt-6">
 			<div class="grid gap-x-5 gap-y-4 sm:grid-cols-2">
 				<div>
-					<label class="idp-label" for="name">Display name</label>
+					<label class="keytag-label" for="name">Display name</label>
 					<input
 						id="name"
 						name="name"
-						class="idp-input"
+						class="keytag-input"
 						value={data.profile.name}
 						autocomplete="name"
 						required
@@ -203,18 +203,18 @@
 				</div>
 				{#if firstAttr}{@render attrField(firstAttr)}{/if}
 				<div>
-					<label class="idp-label" for="username">Username</label>
-					<input id="username" class="idp-input" value={data.profile.username} readonly />
-					<p class="idp-hint">Ask an admin to change this</p>
+					<label class="keytag-label" for="username">Username</label>
+					<input id="username" class="keytag-input" value={data.profile.username} readonly />
+					<p class="keytag-hint">Ask an admin to change this</p>
 				</div>
 				<div>
-					<label class="idp-label" for="email">Email</label>
+					<label class="keytag-label" for="email">Email</label>
 					<div class="relative">
 						<input
 							id="email"
 							name="email"
 							type="email"
-							class="idp-input !pr-24"
+							class="keytag-input !pr-24"
 							value={data.profile.email ?? ''}
 							placeholder="Optional"
 							readonly={!data.emailEditable}
@@ -236,9 +236,9 @@
 						{/if}
 					</div>
 					{#if err?.field === 'email'}<p class="mt-1.5 text-xs text-danger">{err.error}</p>
-					{:else if !data.emailEditable}<p class="idp-hint">Ask an admin to change this</p>
+					{:else if !data.emailEditable}<p class="keytag-hint">Ask an admin to change this</p>
 					{:else if data.profile.email && !data.profile.emailVerified && data.smtp && !pending}
-						<p class="idp-hint">
+						<p class="keytag-hint">
 							<button
 								type="submit"
 								formaction="?/sendCode"
@@ -248,7 +248,7 @@
 							</button> to confirm it’s yours
 						</p>
 						<span id="email-hint" hidden>For sign-in codes, resets and notices.</span>
-					{:else}<p id="email-hint" class="idp-hint">
+					{:else}<p id="email-hint" class="keytag-hint">
 							For sign-in codes, resets and notices. Optional.
 						</p>
 					{/if}
@@ -301,7 +301,7 @@
 
 	{#if data.setByAdmins.length}
 		<Section title="Set by your admins">
-			<div class="idp-card idp-list">
+			<div class="keytag-card keytag-list">
 				{#each data.setByAdmins as a (a.key)}
 					<div class="flex items-center justify-between gap-4 px-4 py-3 text-sm">
 						<span class="font-medium">{a.label}</span>
@@ -314,7 +314,7 @@
 
 	{#if data.upstreams.length}
 		<Section title="Linked accounts">
-			<div class="idp-card idp-list">
+			<div class="keytag-card keytag-list">
 				{#each data.upstreams as u (u.key)}
 					<div class="flex items-center gap-3 px-4 py-3.5">
 						<span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-field">
@@ -359,7 +359,7 @@
 
 	{#if data.selfDelete}
 		<Section title="Delete your account" id="delete">
-			<div class="idp-card p-5">
+			<div class="keytag-card p-5">
 				<p class="text-sm text-ink-2">
 					This removes your account, your passkeys and your group memberships. Apps you use keep
 					whatever they stored themselves. It can’t be undone.
@@ -368,7 +368,7 @@
 					<form method="POST" action="?/delete" class="mt-4 flex flex-col gap-3 sm:flex-row">
 						<input
 							name="confirm"
-							class="idp-input sm:max-w-[260px]"
+							class="keytag-input sm:max-w-[260px]"
 							placeholder="Type {data.profile.username} to confirm"
 							autocomplete="off"
 							aria-label="Type your username to confirm"

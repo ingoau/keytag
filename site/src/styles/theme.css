@@ -1,62 +1,62 @@
 /*
- * idp's look for Starlight: off-white page, white bordered cards, near-black buttons,
+ * keytag's look for Starlight: off-white page, white bordered cards, near-black buttons,
  * Lexend / Caveat / JetBrains Mono, warm yellow highlight. Tokens mirror src/routes/layout.css.
  * Unlayered, so it wins over Starlight's @layer starlight.* rules.
  */
 
 /* ---------- brand tokens ---------- */
 :root {
-	--idp-highlight: #ffcc59;
-	--idp-accent: #936e00;
-	--idp-ring: #eab532;
-	--idp-tint: #fef0d4;
-	--idp-todo: #f59e0b;
-	--idp-page: #fafafa;
-	--idp-card: #ffffff;
-	--idp-border: #e4e4e7;
-	--idp-border-soft: #f0f0f2;
-	--idp-ink: #18181b;
-	--idp-ink-2: #3f3f46;
-	--idp-muted: #71717a;
-	--idp-faint: #a1a1aa;
-	--idp-field: #f4f4f5;
-	--idp-ok: #16a34a;
-	--idp-danger: #dc2626;
-	--idp-btn: #18181b;
-	--idp-btn-ink: #fafafa;
-	--idp-radius: 14px;
-	--idp-font: 'Lexend Variable', 'Lexend', ui-sans-serif, system-ui, sans-serif;
-	--idp-script: 'Caveat', 'Lexend Variable', cursive;
-	--idp-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
-	--idp-shot-shadow: 0 1px 2px rgb(24 24 27 / 0.04), 0 12px 32px -12px rgb(24 24 27 / 0.12);
+	--keytag-highlight: #ffcc59;
+	--keytag-accent: #936e00;
+	--keytag-ring: #eab532;
+	--keytag-tint: #fef0d4;
+	--keytag-todo: #f59e0b;
+	--keytag-page: #fafafa;
+	--keytag-card: #ffffff;
+	--keytag-border: #e4e4e7;
+	--keytag-border-soft: #f0f0f2;
+	--keytag-ink: #18181b;
+	--keytag-ink-2: #3f3f46;
+	--keytag-muted: #71717a;
+	--keytag-faint: #a1a1aa;
+	--keytag-field: #f4f4f5;
+	--keytag-ok: #16a34a;
+	--keytag-danger: #dc2626;
+	--keytag-btn: #18181b;
+	--keytag-btn-ink: #fafafa;
+	--keytag-radius: 14px;
+	--keytag-font: 'Lexend Variable', 'Lexend', ui-sans-serif, system-ui, sans-serif;
+	--keytag-script: 'Caveat', 'Lexend Variable', cursive;
+	--keytag-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+	--keytag-shot-shadow: 0 1px 2px rgb(24 24 27 / 0.04), 0 12px 32px -12px rgb(24 24 27 / 0.12);
 }
 
 :root:not([data-theme='light']) {
-	--idp-highlight: #8a6a14;
-	--idp-accent: #f2c14e;
-	--idp-ring: #c99a2e;
-	--idp-tint: #2a2416;
-	--idp-todo: #fbbf24;
-	--idp-page: #111113;
-	--idp-card: #18181b;
-	--idp-border: #2a2a2e;
-	--idp-border-soft: #232327;
-	--idp-ink: #fafafa;
-	--idp-ink-2: #d4d4d8;
-	--idp-muted: #a1a1aa;
-	--idp-faint: #71717a;
-	--idp-field: #232327;
-	--idp-ok: #4ade80;
-	--idp-danger: #f87171;
-	--idp-btn: #fafafa;
-	--idp-btn-ink: #18181b;
-	--idp-shot-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px -16px rgb(0 0 0 / 0.6);
+	--keytag-highlight: #8a6a14;
+	--keytag-accent: #f2c14e;
+	--keytag-ring: #c99a2e;
+	--keytag-tint: #2a2416;
+	--keytag-todo: #fbbf24;
+	--keytag-page: #111113;
+	--keytag-card: #18181b;
+	--keytag-border: #2a2a2e;
+	--keytag-border-soft: #232327;
+	--keytag-ink: #fafafa;
+	--keytag-ink-2: #d4d4d8;
+	--keytag-muted: #a1a1aa;
+	--keytag-faint: #71717a;
+	--keytag-field: #232327;
+	--keytag-ok: #4ade80;
+	--keytag-danger: #f87171;
+	--keytag-btn: #fafafa;
+	--keytag-btn-ink: #18181b;
+	--keytag-shot-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px -16px rgb(0 0 0 / 0.6);
 }
 
 /* ---------- Starlight variables ---------- */
 :root {
-	--sl-font: var(--idp-font);
-	--sl-font-mono: var(--idp-mono);
+	--sl-font: var(--keytag-font);
+	--sl-font-mono: var(--keytag-mono);
 	--sl-line-height: 1.7;
 	--sl-content-width: 46rem;
 	--sl-sidebar-width: 17rem;
@@ -105,30 +105,30 @@
 }
 
 body {
-	background: var(--idp-page);
-	color: var(--idp-ink-2);
+	background: var(--keytag-page);
+	color: var(--keytag-ink-2);
 	-webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-	background: color-mix(in oklab, var(--idp-highlight) 70%, transparent);
-	color: var(--idp-ink);
+	background: color-mix(in oklab, var(--keytag-highlight) 70%, transparent);
+	color: var(--keytag-ink);
 }
 
 :focus-visible {
-	outline-color: var(--idp-ring);
+	outline-color: var(--keytag-ring);
 }
 
 /* ---------- header ---------- */
 .header {
 	border-bottom-color: transparent;
-	background: color-mix(in oklab, var(--idp-page) 88%, transparent);
+	background: color-mix(in oklab, var(--keytag-page) 88%, transparent);
 	backdrop-filter: blur(8px);
 }
 .site-title {
 	font-weight: 600;
 	letter-spacing: -0.01em;
-	color: var(--idp-ink);
+	color: var(--keytag-ink);
 	gap: 0.55rem;
 }
 .site-title img {
@@ -137,12 +137,12 @@ body {
 }
 site-search button[data-open-modal] {
 	border-radius: 12px;
-	border-color: var(--idp-border);
-	background: var(--idp-card);
+	border-color: var(--keytag-border);
+	background: var(--keytag-card);
 }
 site-search kbd {
 	border-radius: 6px;
-	font-family: var(--idp-font);
+	font-family: var(--keytag-font);
 }
 
 /* ---------- sidebar: a floating text list, current page highlighted by hand ---------- */
@@ -155,22 +155,22 @@ nav.sidebar summary .group-label > span {
 	font-weight: 600;
 	text-transform: uppercase;
 	letter-spacing: 0.08em;
-	color: var(--idp-faint);
+	color: var(--keytag-faint);
 }
 nav.sidebar a {
-	color: var(--idp-muted);
+	color: var(--keytag-muted);
 	font-size: 0.9rem;
 	border-radius: 8px;
 	padding-block: 0.28rem;
 }
 nav.sidebar a:hover {
-	color: var(--idp-ink);
+	color: var(--keytag-ink);
 }
 nav.sidebar a[aria-current='page'],
 nav.sidebar a[aria-current='page']:hover,
 nav.sidebar a[aria-current='page']:focus {
 	background: transparent;
-	color: var(--idp-ink);
+	color: var(--keytag-ink);
 	font-weight: 600;
 }
 nav.sidebar a[aria-current='page'] > span {
@@ -182,7 +182,7 @@ nav.sidebar .large {
 	font-size: 0.95rem;
 }
 nav.sidebar ul ul {
-	border-inline-start-color: var(--idp-border);
+	border-inline-start-color: var(--keytag-border);
 }
 
 /* ---------- page title and headings ---------- */
@@ -190,15 +190,15 @@ nav.sidebar ul ul {
 	border-top-color: transparent;
 }
 h1#_top {
-	font-family: var(--idp-script);
+	font-family: var(--keytag-script);
 	font-weight: 700;
 	font-size: clamp(2.6rem, 2rem + 2.4vw, 3.5rem);
 	line-height: 1.05;
 	letter-spacing: 0;
-	color: var(--idp-ink);
+	color: var(--keytag-ink);
 }
 .sl-markdown-content :is(h2, h3, h4, h5) {
-	color: var(--idp-ink);
+	color: var(--keytag-ink);
 	font-weight: 600;
 	letter-spacing: -0.015em;
 }
@@ -217,15 +217,15 @@ h1#_top {
 	font-size: 0.98rem;
 }
 .sl-markdown-content strong {
-	color: var(--idp-ink);
+	color: var(--keytag-ink);
 	font-weight: 600;
 }
 
 /* Links: ink with a highlighter underline. */
 .sl-markdown-content a:not(.sl-link-button, .card-link, .not-content a) {
-	color: var(--idp-ink);
+	color: var(--keytag-ink);
 	text-decoration-line: underline;
-	text-decoration-color: var(--idp-highlight);
+	text-decoration-color: var(--keytag-highlight);
 	text-decoration-thickness: 0.32em;
 	text-underline-offset: -0.12em;
 	text-decoration-skip-ink: none;
@@ -240,11 +240,11 @@ h1#_top {
 /* Inline code */
 .sl-markdown-content :not(pre) > code {
 	font-size: 0.85em;
-	border: 1px solid var(--idp-border-soft);
+	border: 1px solid var(--keytag-border-soft);
 	border-radius: 6px;
 	padding: 0.08em 0.36em;
-	background: var(--idp-field);
-	color: var(--idp-ink);
+	background: var(--keytag-field);
+	color: var(--keytag-ink);
 }
 
 /* Tables as cards */
@@ -253,14 +253,14 @@ h1#_top {
 	width: 100%;
 	border-collapse: separate;
 	border-spacing: 0;
-	border: 1px solid var(--idp-border);
-	border-radius: var(--idp-radius);
-	background: var(--idp-card);
+	border: 1px solid var(--keytag-border);
+	border-radius: var(--keytag-radius);
+	background: var(--keytag-card);
 	overflow: hidden;
 	font-size: 0.88rem;
 }
 .sl-markdown-content :is(th, td) {
-	border-bottom: 1px solid var(--idp-border-soft);
+	border-bottom: 1px solid var(--keytag-border-soft);
 	padding: 0.55rem 0.85rem;
 	vertical-align: top;
 }
@@ -269,10 +269,10 @@ h1#_top {
 }
 .sl-markdown-content th {
 	background: transparent;
-	color: var(--idp-muted);
+	color: var(--keytag-muted);
 	font-weight: 500;
 	font-size: 0.8rem;
-	border-bottom: 1px solid var(--idp-border);
+	border-bottom: 1px solid var(--keytag-border);
 }
 @media (max-width: 50rem) {
 	.sl-markdown-content table {
@@ -283,42 +283,42 @@ h1#_top {
 
 /* Asides: bordered cards with a tinted edge */
 .starlight-aside {
-	border: 1px solid var(--idp-border);
+	border: 1px solid var(--keytag-border);
 	border-inline-start-width: 4px;
 	border-radius: 12px;
-	background: var(--idp-card);
-	color: var(--idp-ink-2);
+	background: var(--keytag-card);
+	color: var(--keytag-ink-2);
 }
 .starlight-aside--note {
-	border-inline-start-color: var(--idp-faint);
+	border-inline-start-color: var(--keytag-faint);
 }
 .starlight-aside--tip {
-	border-inline-start-color: var(--idp-highlight);
+	border-inline-start-color: var(--keytag-highlight);
 }
 .starlight-aside--caution {
-	border-inline-start-color: var(--idp-todo);
+	border-inline-start-color: var(--keytag-todo);
 }
 .starlight-aside--danger {
-	border-inline-start-color: var(--idp-danger);
+	border-inline-start-color: var(--keytag-danger);
 }
 .starlight-aside__title {
-	color: var(--idp-ink);
+	color: var(--keytag-ink);
 	font-weight: 600;
 }
 .starlight-aside--note .starlight-aside__icon,
 .starlight-aside--tip .starlight-aside__icon {
-	color: var(--idp-accent);
+	color: var(--keytag-accent);
 }
 .starlight-aside--caution .starlight-aside__icon {
-	color: var(--idp-todo);
+	color: var(--keytag-todo);
 }
 
 /* Images in docs: framed like app screenshots */
 .sl-markdown-content img {
-	border: 1px solid var(--idp-border);
-	border-radius: var(--idp-radius);
-	box-shadow: var(--idp-shot-shadow);
-	background: var(--idp-card);
+	border: 1px solid var(--keytag-border);
+	border-radius: var(--keytag-radius);
+	box-shadow: var(--keytag-shot-shadow);
+	background: var(--keytag-card);
 }
 
 /* Code blocks */
@@ -334,80 +334,80 @@ h1#_top {
 	padding: 0.7rem 1.3rem;
 }
 .sl-link-button.primary {
-	background: var(--idp-btn);
-	border-color: var(--idp-btn);
-	color: var(--idp-btn-ink);
+	background: var(--keytag-btn);
+	border-color: var(--keytag-btn);
+	color: var(--keytag-btn-ink);
 }
 .sl-link-button.secondary {
-	background: var(--idp-card);
-	border: 1px solid var(--idp-border);
-	color: var(--idp-ink);
+	background: var(--keytag-card);
+	border: 1px solid var(--keytag-border);
+	color: var(--keytag-ink);
 }
 .sl-link-button.minimal {
-	color: var(--idp-ink);
+	color: var(--keytag-ink);
 }
 
 /* Cards / link cards */
 .card,
 .sl-link-card {
-	border: 1px solid var(--idp-border);
-	border-radius: var(--idp-radius);
-	background: var(--idp-card);
+	border: 1px solid var(--keytag-border);
+	border-radius: var(--keytag-radius);
+	background: var(--keytag-card);
 	box-shadow: none;
 }
 .sl-link-card:hover {
-	border-color: var(--idp-ink-2);
-	background: var(--idp-card);
+	border-color: var(--keytag-ink-2);
+	background: var(--keytag-card);
 }
 .sl-link-card .title {
-	color: var(--idp-ink);
+	color: var(--keytag-ink);
 }
 
 /* Pagination & right-hand TOC */
 .pagination-links a {
-	border-radius: var(--idp-radius);
-	border-color: var(--idp-border);
-	background: var(--idp-card);
+	border-radius: var(--keytag-radius);
+	border-color: var(--keytag-border);
+	background: var(--keytag-card);
 	box-shadow: none;
 }
 .pagination-links a:hover {
-	border-color: var(--idp-ink-2);
+	border-color: var(--keytag-ink-2);
 }
 .pagination-links .link-title {
-	color: var(--idp-ink);
+	color: var(--keytag-ink);
 }
 .right-sidebar {
 	border-inline-start-color: transparent;
 }
 starlight-toc a {
-	color: var(--idp-muted);
+	color: var(--keytag-muted);
 }
 starlight-toc a[aria-current='true'],
 starlight-toc a[aria-current='true']:hover {
-	color: var(--idp-ink);
+	color: var(--keytag-ink);
 	font-weight: 600;
 }
 starlight-toc h2,
 mobile-starlight-toc .toggle {
-	color: var(--idp-ink);
+	color: var(--keytag-ink);
 }
 
 /* Tabs */
 starlight-tabs [role='tab'][aria-selected='true'] {
-	border-color: var(--idp-ink);
-	color: var(--idp-ink);
+	border-color: var(--keytag-ink);
+	color: var(--keytag-ink);
 }
 
 /* kbd */
 kbd {
-	font-family: var(--idp-font);
+	font-family: var(--keytag-font);
 	font-size: 0.75em;
 	padding: 0.05em 0.4em;
-	border: 1px solid var(--idp-border);
+	border: 1px solid var(--keytag-border);
 	border-bottom-width: 2px;
 	border-radius: 6px;
-	background: var(--idp-card);
-	color: var(--idp-ink-2);
+	background: var(--keytag-card);
+	color: var(--keytag-ink-2);
 }
 
 /* ---------- marks (an SVG drawn at build time, see components/Mark.astro) ---------- */
@@ -421,10 +421,10 @@ kbd {
 
 /* Small "script" helper for hand-written notes inside docs */
 .script {
-	font-family: var(--idp-script);
+	font-family: var(--keytag-script);
 	font-size: 1.35em;
 	font-weight: 600;
-	color: var(--idp-ink);
+	color: var(--keytag-ink);
 }
 
 /* "required" pill in the configuration reference */
@@ -436,9 +436,9 @@ kbd {
 	font-weight: 600;
 	line-height: 1.5;
 	border-radius: 999px;
-	color: var(--idp-ink);
-	background: var(--idp-tint);
-	border: 1px solid var(--idp-ring);
+	color: var(--keytag-ink);
+	background: var(--keytag-tint);
+	border: 1px solid var(--keytag-ring);
 	vertical-align: 0.1em;
 	white-space: nowrap;
 }
@@ -448,20 +448,20 @@ kbd {
 
 /* File trees and steps */
 starlight-file-tree {
-	border: 1px solid var(--idp-border);
+	border: 1px solid var(--keytag-border);
 	border-radius: 12px;
-	background: var(--idp-card) !important;
+	background: var(--keytag-card) !important;
 }
 .sl-steps > li::before {
-	background: var(--idp-card) !important;
-	border-color: var(--idp-border) !important;
-	color: var(--idp-ink) !important;
-	font-family: var(--idp-script);
+	background: var(--keytag-card) !important;
+	border-color: var(--keytag-border) !important;
+	color: var(--keytag-ink) !important;
+	font-family: var(--keytag-script);
 	font-size: 1.15rem !important;
 	font-weight: 700;
 }
 .sl-steps > li::after {
-	background: var(--idp-border) !important;
+	background: var(--keytag-border) !important;
 }
 .sl-markdown-content :is(h2, h3) code {
 	background: transparent !important;
@@ -474,7 +474,7 @@ starlight-file-tree {
 	display: inline-block;
 	margin-top: 0.2rem;
 	font-size: 0.78rem;
-	color: var(--idp-muted);
+	color: var(--keytag-muted);
 	white-space: normal;
 }
 .opt-meta code {

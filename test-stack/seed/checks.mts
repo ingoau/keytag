@@ -1,5 +1,5 @@
-// Runs the setup wizard's plumbing checks from inside the idp container (as the wizard would).
-//   docker compose exec -T idp node --import tsx /stack/checks.mts <browser ip>
+// Runs the setup wizard's plumbing checks from inside the keytag container (as the wizard would).
+//   docker compose exec -T keytag node --import tsx /stack/checks.mts <browser ip>
 import { startRuntime } from '/app/src/lib/server/runtime.ts';
 import { optionsFromEnv } from '/app/src/lib/server/entry.ts';
 import { runChecks } from '/app/src/lib/server/services/checks.ts';

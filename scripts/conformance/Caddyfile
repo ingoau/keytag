@@ -2,7 +2,7 @@
 	admin off
 	skip_install_trust
 }
-idp.conf.test {
+keytag.conf.test {
 	tls internal
-	reverse_proxy {$IDP_UPSTREAM}
+	reverse_proxy {$KEYTAG_UPSTREAM}
 }

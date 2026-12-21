@@ -8,7 +8,7 @@ import type { Level } from '../config/schema.ts';
 import { audit, type Actor } from './audit.ts';
 
 export const USERNAME_RE = /^[a-z][a-z0-9._-]{1,31}$/;
-export const RESERVED_USERNAMES = new Set(['admin', 'root', 'system', 'idp', 'administrator']);
+export const RESERVED_USERNAMES = new Set(['admin', 'root', 'system', 'keytag', 'administrator']);
 
 export function validateUsername(u: string): string | null {
 	if (!USERNAME_RE.test(u))
@@ -290,7 +290,7 @@ export async function removeMember(
 					.execute()
 			: [];
 		if (!others.length && !otherAdmins.length)
-			throw new DirectoryError(`${group} needs at least one member, or nobody could run idp`);
+			throw new DirectoryError(`${group} needs at least one member, or nobody could run keytag`);
 	}
 	const res = await rt.db
 		.deleteFrom('memberships')

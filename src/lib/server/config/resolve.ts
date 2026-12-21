@@ -152,6 +152,8 @@ export interface Config {
 		radius?: string;
 		spacing?: string;
 		font?: string;
+		/** Show the keytag logo / "Powered by keytag" on sign-in and onboarding pages. */
+		poweredBy: boolean;
 		palette: Palette;
 	};
 	portal: { categories: string[] };
@@ -222,7 +224,7 @@ export function resolveConfig(
 	if (!m.server?.url && !opts.devUrl)
 		warn(
 			'server',
-			'server.url is not set, so idp assumes http://localhost:8080',
+			'server.url is not set, so keytag assumes http://localhost:8080',
 			'Set server.url to the public address, e.g. https://id.home.example'
 		);
 
@@ -326,7 +328,7 @@ export function resolveConfig(
 		});
 	if (![...groups.values()].some((g) => g.isAdmin))
 		problems.push({
-			message: 'No group has the admin permission, so nobody could run idp',
+			message: 'No group has the admin permission, so nobody could run keytag',
 			hint: 'Add a group with `permissions: [admin]`',
 			severity: 'error',
 			...(raw.files[0] ? { file: raw.files[0].rel, line: 1 } : {})
@@ -612,13 +614,14 @@ export function resolveConfig(
 			absoluteMs: durationMs(m.sessions?.absolute, 90 * DAY)
 		},
 		branding: {
-			name: m.branding?.name ?? 'idp',
+			name: m.branding?.name ?? 'keytag',
 			hue,
 			logo: m.branding?.logo,
 			css: m.branding?.css,
 			radius: m.branding?.radius,
 			spacing: m.branding?.spacing,
 			font: m.branding?.font,
+			poweredBy: m.branding?.powered_by ?? true,
 			palette: palette(hue)
 		},
 		portal: { categories },

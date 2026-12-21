@@ -18,7 +18,7 @@ import { testRt } from '../web/test-rt.ts';
 import type { Runtime } from '../runtime.ts';
 
 beforeAll(() => {
-	process.env.IDP_TEMPLATES_DIR = '/nonexistent';
+	process.env.KEYTAG_TEMPLATES_DIR = '/nonexistent';
 });
 
 const SMTP = `
@@ -27,7 +27,7 @@ groups:
   admins: { permissions: [admin] }
 smtp:
   host: 127.0.0.1
-  from: idp@home.example
+  from: keytag@home.example
 `;
 
 function fake(rt: Runtime) {
@@ -52,7 +52,7 @@ describe('email outbox', () => {
 	});
 
 	it('queues without waiting for the mail server, then sends', async () => {
-		const rt = testRt({ 'idp.yaml': SMTP });
+		const rt = testRt({ 'keytag.yaml': SMTP });
 		const f = fake(rt);
 		let release!: () => void;
 		const gate = new Promise<void>((r) => (release = r));
@@ -82,7 +82,7 @@ describe('email outbox', () => {
 	});
 
 	it('keeps notices (not sensitive) and has no expiry for them', async () => {
-		const rt = testRt({ 'idp.yaml': SMTP });
+		const rt = testRt({ 'keytag.yaml': SMTP });
 		fake(rt);
 		await sendMail(rt, 'a@x', 'join-request', { requester: 'Bo', group: 'g', link: 'x' });
 		await deliverEmails(rt);
@@ -92,7 +92,7 @@ describe('email outbox', () => {
 	});
 
 	it('backs off exponentially, then gives up after 24 hours', async () => {
-		const rt = testRt({ 'idp.yaml': SMTP });
+		const rt = testRt({ 'keytag.yaml': SMTP });
 		const f = fake(rt);
 		f.fail = 'connect ECONNREFUSED';
 		await sendMail(rt, 'a@x', 'join-request', { requester: 'Bo' });
@@ -132,7 +132,7 @@ describe('email outbox', () => {
 	});
 
 	it('drops codes that expire before they can be sent, and clears them', async () => {
-		const rt = testRt({ 'idp.yaml': SMTP });
+		const rt = testRt({ 'keytag.yaml': SMTP });
 		const f = fake(rt);
 		f.fail = 'greeting never received';
 		await sendMail(rt, 'a@x', 'login-code', { code: '999999' });
@@ -154,7 +154,7 @@ describe('email outbox', () => {
 	});
 
 	it('expires pending mail whose link ran out while the server was away', async () => {
-		const rt = testRt({ 'idp.yaml': SMTP });
+		const rt = testRt({ 'keytag.yaml': SMTP });
 		fake(rt);
 		const now = Date.now();
 		// Caller-provided expiry (setup links): already past by the time the worker runs.
@@ -167,7 +167,7 @@ describe('email outbox', () => {
 	});
 
 	it('leaves mail pending while smtp is gone from config', async () => {
-		const rt = testRt({ 'idp.yaml': SMTP });
+		const rt = testRt({ 'keytag.yaml': SMTP });
 		await sendMail(rt, 'a@x', 'join-request', { requester: 'Bo' });
 		setTransportForTests(rt, null);
 		(rt.config as { smtp: unknown }).smtp = undefined;
@@ -176,7 +176,7 @@ describe('email outbox', () => {
 	});
 
 	it('prunes old finished rows', async () => {
-		const rt = testRt({ 'idp.yaml': SMTP });
+		const rt = testRt({ 'keytag.yaml': SMTP });
 		fake(rt);
 		await sendMail(rt, 'a@x', 'join-request', { requester: 'Bo' });
 		await deliverEmails(rt);
@@ -185,7 +185,7 @@ describe('email outbox', () => {
 	});
 
 	it('encrypts codes and links while they wait, and caps how long they wait', async () => {
-		const rt = testRt({ 'idp.yaml': SMTP });
+		const rt = testRt({ 'keytag.yaml': SMTP });
 		const f = fake(rt);
 		const now = Date.now();
 		await sendMail(rt, 'a@x', 'login-code', { code: '424242' });
@@ -209,7 +209,7 @@ describe('email outbox', () => {
 	});
 
 	it('only queues from the CLI: no send, so the database can close', async () => {
-		const rt = testRt({ 'idp.yaml': SMTP });
+		const rt = testRt({ 'keytag.yaml': SMTP });
 		const f = fake(rt);
 		(rt as { opts: unknown }).opts = { services: false };
 		await sendMail(rt, 'a@x', 'join-request', { requester: 'Bo' });
@@ -219,7 +219,7 @@ describe('email outbox', () => {
 	});
 
 	it('takes back a send whose worker died, once its lease runs out', async () => {
-		const rt = testRt({ 'idp.yaml': SMTP });
+		const rt = testRt({ 'keytag.yaml': SMTP });
 		const f = fake(rt);
 		await sendMail(rt, 'a@x', 'join-request', { requester: 'Bo' });
 		const t = Date.now();
@@ -231,7 +231,7 @@ describe('email outbox', () => {
 	});
 
 	it('pauses the whole queue when the server is down, and sends soonest-expiring first', async () => {
-		const rt = testRt({ 'idp.yaml': SMTP });
+		const rt = testRt({ 'keytag.yaml': SMTP });
 		let calls = 0;
 		const sent: string[] = [];
 		let down = true;
@@ -260,7 +260,7 @@ describe('email outbox', () => {
 	});
 
 	it('gives up on mail that waited a day, even while smtp is gone', async () => {
-		const rt = testRt({ 'idp.yaml': SMTP });
+		const rt = testRt({ 'keytag.yaml': SMTP });
 		await sendMail(rt, 'a@x', 'join-request', { requester: 'Bo' });
 		setTransportForTests(rt, null);
 		(rt.config as { smtp: unknown }).smtp = undefined;
@@ -269,7 +269,7 @@ describe('email outbox', () => {
 	});
 
 	it('waits for a send in flight when stopping', async () => {
-		const rt = testRt({ 'idp.yaml': SMTP });
+		const rt = testRt({ 'keytag.yaml': SMTP });
 		(rt as { startedAt: number }).startedAt = Date.now();
 		const sent: string[] = [];
 		setTransportForTests(rt, {
@@ -287,12 +287,12 @@ describe('email outbox', () => {
 	});
 
 	it('makes a new transporter when the password file is rotated', async () => {
-		const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'idp-smtp-'));
+		const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'keytag-smtp-'));
 		try {
 			const file = path.join(dir, 'pw');
 			fs.writeFileSync(file, 'one');
 			const rt = testRt({
-				'idp.yaml': SMTP + `  username: u\n  password: { file: ${file} }\n`
+				'keytag.yaml': SMTP + `  username: u\n  password: { file: ${file} }\n`
 			});
 			const a = transporter(rt);
 			expect(transporter(rt)).toBe(a);

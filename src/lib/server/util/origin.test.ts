@@ -11,7 +11,7 @@ groups:
   admins: { permissions: [admin] }
 `;
 const cfg = (server: string, extra = '') =>
-	load({ 'idp.yaml': `version: 1\nserver:\n${server}\n${ADMINS}${extra}` });
+	load({ 'keytag.yaml': `version: 1\nserver:\n${server}\n${ADMINS}${extra}` });
 
 describe('trusted_proxies', () => {
 	it('defaults to trusting nobody', () => {
@@ -75,14 +75,14 @@ describe('public origin', () => {
 	it('lets a trusted proxy select, never invent, a host', () => {
 		expect(
 			selectOrigin(config, {
-				host: 'idp:8080',
+				host: 'keytag:8080',
 				forwardedHost: 'login.example',
 				forwardedProto: 'http'
 			}).origin
 		).toBe('https://login.example');
-		expect(selectOrigin(config, { host: 'idp:8080', forwardedHost: 'evil.example' }).origin).toBe(
-			'https://id.example'
-		);
+		expect(
+			selectOrigin(config, { host: 'keytag:8080', forwardedHost: 'evil.example' }).origin
+		).toBe('https://id.example');
 	});
 	it('keeps any host on the dev server', () => {
 		const dev = cfg('  url: http://localhost:5173').config;
@@ -113,7 +113,7 @@ function fakeReq(peer: string, headers: Record<string, string>, url = '/signin')
 
 describe('raw layer', () => {
 	const files = (proxies: string) => ({
-		'idp.yaml': `version: 1\nserver:\n  url: https://id.example\n  next_url: https://login.example\n${proxies}${ADMINS}`
+		'keytag.yaml': `version: 1\nserver:\n  url: https://id.example\n  next_url: https://login.example\n${proxies}${ADMINS}`
 	});
 
 	it('gives SvelteKit the configured origin even when the proxy isn’t trusted', async () => {
@@ -156,7 +156,7 @@ describe('raw layer', () => {
 	it('lets a trusted proxy select next_url', async () => {
 		const rt = testRt(files('  trusted_proxies: [172.18.0.0/16]\n'));
 		const { req, res } = fakeReq('172.18.0.5', {
-			host: 'idp:8080',
+			host: 'keytag:8080',
 			'x-forwarded-for': '198.51.100.7',
 			'x-forwarded-host': 'login.example',
 			'x-forwarded-proto': 'https'
@@ -219,8 +219,8 @@ describe('raw layer', () => {
 		const rt = testRt(files(''));
 		const { req, res } = fakeReq('203.0.113.9', {
 			host: 'id.example',
-			'x-idp-host': 'evil.example',
-			'x-idp-proto': 'http'
+			'x-keytag-host': 'evil.example',
+			'x-keytag-proto': 'http'
 		});
 		await handleRaw(rt, req, res);
 		expect(req.headers[INTERNAL.host]).toBe('id.example');

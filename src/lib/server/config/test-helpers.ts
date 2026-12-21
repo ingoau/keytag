@@ -13,7 +13,7 @@ afterAll(() => {
 });
 
 export function tmpConfig(files: Record<string, string>): string {
-	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'idp-cfg-'));
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'keytag-cfg-'));
 	made.push(dir);
 	for (const [rel, text] of Object.entries(files)) {
 		fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });

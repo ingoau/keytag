@@ -1,7 +1,7 @@
 // A tiny OIDC relying party that records back-channel logout tokens. No dependencies.
-//   GET  /login        start a sign-in at idp (client "bcl")
+//   GET  /login        start a sign-in at keytag (client "bcl")
 //   GET  /callback     finish it (code → tokens), remember sub + sid
-//   POST /backchannel  idp's back-channel logout (logout_token), verified against the JWKS
+//   POST /backchannel  keytag's back-channel logout (logout_token), verified against the JWKS
 //   GET  /events       what happened, as JSON (the tests poll this)
 import http from 'node:http';
 import crypto from 'node:crypto';
