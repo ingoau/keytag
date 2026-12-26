@@ -7,7 +7,7 @@ import Provider, {
 	type KoaContextWithOIDC,
 	type ClientMetadata
 } from 'oidc-provider';
-import { compactVerify, exportJWK, generateKeyPair, importJWK, type JWK } from 'jose';
+import { compactVerify, decodeJwt, exportJWK, generateKeyPair, importJWK, type JWK } from 'jose';
 import type { Runtime } from '../runtime.ts';
 import { levelIndex, type Config, type ResolvedClient } from '../config/resolve.ts';
 import { deriveClientSecret, decrypt, encrypt, randomId, refCode, safeEqual } from '../crypto.ts';
@@ -413,7 +413,20 @@ async function buildProvider(rt: Runtime, c: Config): Promise<Provider> {
 				`/error?ref=${encodeURIComponent(ref)}${client ? `&client=${encodeURIComponent(client.clientId)}` : ''}`
 			);
 		},
-		extraParams: [],
+		extraParams: {
+			// oidc-provider drops offline_access unless the app also sends prompt=consent. Our own
+			// consent step asks for it once and remembers, so put it back when the client may have
+			// it. Not for prompt=none, which can't ask.
+			scope: (ctx, scope, client) => {
+				const { params, prompts, body, entities } = ctx.oidc;
+				const pushed = entities.PushedAuthorizationRequest;
+				const sent = pushed ? decodeJwt(pushed.request) : ctx.method === 'POST' ? body : ctx.query;
+				const offline = (s: unknown) => `${s}`.split(' ').includes('offline_access');
+				if (!scope || offline(scope) || prompts.has('none')) return;
+				if (offline(sent?.scope) && offline(client.scope))
+					params!.scope = `${scope} offline_access`;
+			}
+		},
 		clientBasedCORS: (_ctx, origin, client) => {
 			const cl = clientByOidcId(rt.config, client.clientId);
 			return (
