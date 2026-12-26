@@ -360,7 +360,8 @@ export async function consentInfo(
 			.filter(() => !!prior)
 			.map((k) => ({ key: k, label: label(k), value: valueOf(k) })),
 		scopes,
-		claims: itemKeys
+		// Keeps what was agreed before: an app may ask for less on one device than on another.
+		claims: [...new Set([...priorClaims, ...itemKeys])]
 	};
 }
 

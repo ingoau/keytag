@@ -688,7 +688,7 @@
 						{cs.host}
 					</code>{/if}. It will get:
 			{:else}
-				Since you last signed in, your admin let {appName} read {cs.newItems.length === 1
+				This time, {appName} is asking for {cs.newItems.length === 1
 					? 'one more thing'
 					: 'a few more things'}.
 			{/if}

@@ -420,7 +420,7 @@ async function buildProvider(rt: Runtime, c: Config): Promise<Provider> {
 			scope: (ctx, scope, client) => {
 				const { params, prompts, body, entities } = ctx.oidc;
 				const pushed = entities.PushedAuthorizationRequest;
-				const sent = pushed ? decodeJwt(pushed.request) : ctx.method === 'POST' ? body : ctx.query;
+				const sent = pushed ? decodeJwt(pushed.request) : (body ?? ctx.query);
 				const offline = (s: unknown) => `${s}`.split(' ').includes('offline_access');
 				if (!scope || offline(scope) || prompts.has('none')) return;
 				if (offline(sent?.scope) && offline(client.scope))

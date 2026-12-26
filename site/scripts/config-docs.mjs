@@ -150,7 +150,7 @@ export const options = {
 	'clients.<id>.secret': { d: 'Use an external secret instead of the derived one: `{ file: … }`, `{ env: … }` or `{ hash: … }`. The UI then shows "managed externally".' },
 	'clients.<id>.secret_prefix': { d: 'Prefix the derived secret with `keytag_` (helps secret scanners).', def: '`false`' },
 	'clients.<id>.token_auth_method': { d: 'How the app authenticates at the token endpoint.', def: '`client_secret_basic`' },
-	'clients.<id>.scopes': { d: 'Scopes the app may request.', def: '`[openid, profile, email, groups]`' },
+	'clients.<id>.scopes': { d: 'Scopes the app may request.', def: '`[openid, profile, email, groups, offline_access]`' },
 	'clients.<id>.claims': { d: 'Extra claims to include.' },
 	'clients.<id>.groups_claim': { d: '`relevant` sends only the groups listed in `allowed_groups`; `all` sends every group the person is in.', def: '`relevant` (all groups when `allowed_groups: ["*"]`)' },
 	'clients.<id>.allowed_groups': { d: '**Required.** Groups whose members may use the app. `["*"]` means anyone with an account. Leaving it out is an error, so an app can\'t be exposed by accident.' },
