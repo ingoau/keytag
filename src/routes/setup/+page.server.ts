@@ -22,6 +22,7 @@ import { setSetupCookie } from '#lib/server/web/setup.ts';
 import { needsSudo, requireAdminLevel } from '#lib/server/web/guard.ts';
 import { audit } from '#lib/server/services/audit.ts';
 import { sha256 } from '#lib/server/crypto.ts';
+import type { Runtime } from '#lib/server/runtime.ts';
 import {
 	addItemEdit,
 	checkWrites,
@@ -184,6 +185,14 @@ function str(fd: FormData, k: string) {
 	return String(fd.get(k) ?? '').trim();
 }
 
+async function hasPasskey(rt: Runtime, userId: string) {
+	return !!(await rt.db
+		.selectFrom('passkeys')
+		.select('id')
+		.where('user_id', '=', userId)
+		.executeTakeFirst());
+}
+
 function identityError(e: DirectoryError) {
 	return { error: e.message, field: /email/i.test(e.message) ? 'email' : 'username' };
 }
@@ -217,7 +226,10 @@ export const actions: Actions = {
 	account: async (event) => {
 		const { rt } = event.locals;
 		const access = await requireWizard(event);
-		if (access.adminDone) redirect(303, '/setup?step=passkey');
+		const { uid } = access.claim;
+		// With a passkey saved the account is claimed, so its details can't change here.
+		if (access.adminDone || (uid && (await hasPasskey(rt, uid))))
+			redirect(303, '/setup?step=passkey');
 		const fd = await event.request.formData();
 		const name = str(fd, 'name');
 		if (!name) return fail(400, { error: 'Add your name', field: 'name' });
@@ -230,7 +242,7 @@ export const actions: Actions = {
 			who = await checkIdentity(
 				rt,
 				{ username: str(fd, 'username'), email: str(fd, 'email') },
-				access.claim.uid
+				uid
 			);
 		} catch (e) {
 			if (e instanceof DirectoryError) return fail(400, identityError(e));
@@ -250,12 +262,9 @@ export const actions: Actions = {
 		let uid = access.claim.uid;
 		try {
 			if (uid && (await getUser(rt, uid))) {
-				const hasPasskey = await rt.db
-					.selectFrom('passkeys')
-					.select('id')
-					.where('user_id', '=', uid)
-					.executeTakeFirst();
-				if (!hasPasskey) await updateUnclaimedUser(rt, uid, input);
+				if (!(await hasPasskey(rt, uid))) await updateUnclaimedUser(rt, uid, input);
+				// Saved, but finishing didn't go through: skip the ceremony, this device would refuse.
+				else if (event.locals.session?.user.id === uid) return { ok: true, saved: true };
 			} else {
 				// No groups yet: admin access is granted only once the passkey exists.
 				uid = await createUser(rt, input, {
@@ -280,12 +289,7 @@ export const actions: Actions = {
 		const uid = access.claim.uid;
 		const s = event.locals.session;
 		if (!uid || s?.user.id !== uid) return fail(400, { error: 'Create your passkey first' });
-		const pk = await rt.db
-			.selectFrom('passkeys')
-			.select('id')
-			.where('user_id', '=', uid)
-			.executeTakeFirst();
-		if (!pk) return fail(400, { error: 'Create your passkey first' });
+		if (!(await hasPasskey(rt, uid))) return fail(400, { error: 'Create your passkey first' });
 		const group = adminGroupKey(rt);
 		if (!group)
 			return fail(500, {

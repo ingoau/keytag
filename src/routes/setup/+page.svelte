@@ -101,12 +101,15 @@
 	let usernameTouched = $state(false);
 	let accSaving = $state(false);
 	$effect.pre(() => {
+		// Each time the step opens, show what's kept, not edits that were never continued.
+		if (!acc) inited.account = false;
 		if (!acc || inited.account) return;
 		inited.account = true;
-		username = acc.user?.username ?? '';
-		fullName = acc.user?.name ?? '';
-		email = acc.user?.email ?? '';
-		usernameTouched = !!acc.user;
+		if (!acc.user) return;
+		username = acc.user.username;
+		fullName = acc.user.name;
+		email = acc.user.email ?? '';
+		usernameTouched = true;
 	});
 	/** Why the account step's "Continue" is greyed out, if it is. */
 	const accBlocked = $derived(
@@ -141,12 +144,13 @@
 		busy = true;
 		pkErr = null;
 		try {
-			const r = await postAction<{ error?: string }>('startPasskey');
+			const r = await postAction<{ error?: string; saved?: boolean }>('startPasskey');
 			if (!r.ok) {
 				pkErr = r.data.error ?? 'That didn’t work. Try again.';
 				return;
 			}
-			await createPasskey({ uv: 'required' });
+			// Already saved when an earlier try got this far but couldn't finish.
+			if (!r.data.saved) await createPasskey({ uv: 'required' });
 			const f = await postAction<{ error?: string }>('finishAccount');
 			if (!f.ok) {
 				pkErr = f.data.error ?? 'That didn’t work. Try again.';
@@ -576,7 +580,7 @@
 			{/if}
 			<form
 				method="POST"
-				action="?/account"
+				action="?/account&step=account"
 				use:enhance={() => {
 					accSaving = true;
 					return async ({ update }) => {

@@ -29,6 +29,9 @@ function users(): { username: string; name: string; passkeys: number }[] {
 	}
 }
 
+// A fresh dev instance can reload a page under the test (dependency optimisation); one retry.
+test.describe.configure({ retries: 1 });
+
 test.beforeAll(async () => {
 	test.setTimeout(120_000);
 	dir = fs.mkdtempSync(path.join(os.tmpdir(), 'keytag-e2e-wizard-'));
@@ -93,7 +96,7 @@ test('welcome → account → passkey → checks', async ({ page, context }) => 
 	await expect(title('Make your passkey')).toBeVisible(slow);
 	await expect(page.getByText('@robin')).toBeVisible();
 	await expect(page.getByRole('button', { name: 'Continue' })).toBeDisabled();
-	// The account is made with its passkey, not before.
+	// The account is made on this step, not before.
 	expect(users()).toEqual([]);
 
 	// The details survive a reload, and can still change.
@@ -101,6 +104,12 @@ test('welcome → account → passkey → checks', async ({ page, context }) => 
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('link', { name: 'Back' }).click();
 	await expect(page.locator('#fullname')).toHaveValue('Robin Hill');
+	// A rejected edit stays here with its error, even though there are details to go on with.
+	await page.fill('#username', 'x');
+	await page.getByRole('button', { name: 'Continue' }).click();
+	await expect(page.getByRole('alert')).toBeVisible();
+	await expect(title('Now, you')).toBeVisible();
+	await expect(page.locator('#username')).toHaveValue('x');
 	await page.fill('#username', 'rob');
 	await page.getByRole('button', { name: 'Continue' }).click();
 	await expect(page.getByText('@rob', { exact: true })).toBeVisible();
@@ -109,6 +118,10 @@ test('welcome → account → passkey → checks', async ({ page, context }) => 
 	await gotoOk(page, `${BASE}/setup`);
 	await page.waitForLoadState('networkidle');
 
+	// The passkey is saved but the last request fails: trying again finishes, without a second one.
+	await page.route(/\/finishAccount/, (r) => r.abort(), { times: 1 });
+	await page.getByRole('button', { name: 'Create passkey' }).click();
+	await expect(page.getByRole('alert')).toBeVisible(slow);
 	await page.getByRole('button', { name: 'Create passkey' }).click();
 	await expect(page.getByText('Passkey saved')).toBeVisible(slow);
 	expect(users()).toEqual([{ username: 'rob', name: 'Robin Hill', passkeys: 1 }]);
