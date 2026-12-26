@@ -17,7 +17,7 @@ import {
 	type WizardClaim
 } from '#lib/server/web/wizard.ts';
 import { adminUsers, addMember, getUser, DirectoryError } from '#lib/server/services/directory.ts';
-import { createUser, updateUnclaimedUser } from '#lib/server/services/accounts.ts';
+import { checkIdentity, createUser, updateUnclaimedUser } from '#lib/server/services/accounts.ts';
 import { setSetupCookie } from '#lib/server/web/setup.ts';
 import { needsSudo, requireAdminLevel } from '#lib/server/web/guard.ts';
 import { audit } from '#lib/server/services/audit.ts';
@@ -29,19 +29,21 @@ import {
 	ConfigWriteError
 } from '#lib/server/config/writer.ts';
 
-type Step = 'welcome' | 'account' | 'checks' | 'app' | 'done';
+type Step = 'welcome' | 'account' | 'passkey' | 'checks' | 'app' | 'done';
 
 function stepsFor(full: boolean): { key: Step; label: string }[] {
 	return full
 		? [
 				{ key: 'welcome', label: 'Welcome' },
 				{ key: 'account', label: 'Your account' },
+				{ key: 'passkey', label: 'Passkey' },
 				{ key: 'checks', label: 'Checks' },
 				{ key: 'app', label: 'First app' },
 				{ key: 'done', label: 'Done' }
 			]
 		: [
 				{ key: 'account', label: 'Your account' },
+				{ key: 'passkey', label: 'Passkey' },
 				{ key: 'checks', label: 'Checks' },
 				{ key: 'done', label: 'Done' }
 			];
@@ -60,6 +62,7 @@ export const load: PageServerLoad = async (event) => {
 				t: token,
 				full: same ? prev.full : !configuredUrl(rt),
 				wrote: same ? prev.wrote : false,
+				draft: same ? prev.draft : undefined,
 				uid: same ? prev.uid : undefined,
 				until: b.expires
 			});
@@ -75,15 +78,27 @@ export const load: PageServerLoad = async (event) => {
 	const urlSet = !!configuredUrl(rt);
 	const steps = stepsFor(claim.full);
 	const keys = steps.map((s) => s.key);
-	const max: Step = claim.full && !urlSet ? 'welcome' : !adminDone ? 'account' : 'done';
-	const fallback: Step = claim.full && !urlSet ? 'welcome' : !adminDone ? 'account' : 'checks';
+	// Passkeys are tied to the public address; they can't be made anywhere else. The wizard's
+	// cookie doesn't follow you there either, so move before filling in the account.
+	const moveTo =
+		event.url.origin !== c.url && access.bootstrap
+			? `${c.url}/setup?token=${encodeURIComponent(claim.t)}`
+			: null;
+	const max: Step =
+		claim.full && !urlSet
+			? 'welcome'
+			: adminDone
+				? 'done'
+				: claim.draft && !moveTo
+					? 'passkey'
+					: 'account';
+	const fallback: Step = max === 'done' ? 'checks' : max;
 	let step = (event.url.searchParams.get('step') as Step | null) ?? fallback;
 	if (!keys.includes(step)) step = fallback;
 	if (keys.indexOf(step) > keys.indexOf(max)) redirect(303, `/setup?step=${max}`);
 
 	const expiresIn = access.bootstrap ? access.bootstrap.expires - Date.now() : null;
 	const s = event.locals.session;
-	const pending = claim.uid ? await getUser(rt, claim.uid) : undefined;
 	const base = {
 		view: 'wizard' as const,
 		step,
@@ -115,15 +130,9 @@ export const load: PageServerLoad = async (event) => {
 					user:
 						adminDone && s
 							? { username: s.user.username, name: s.user.name, email: s.user.email }
-							: pending
-								? { username: pending.username, name: pending.name, email: pending.email }
-								: null,
+							: (claim.draft ?? null),
 					url: c.url,
-					// Passkeys are tied to the public address; they can't be made anywhere else.
-					moveTo:
-						event.url.origin !== c.url && access.bootstrap
-							? `${c.url}/setup?token=${encodeURIComponent(claim.t)}`
-							: null,
+					moveTo,
 					found: claim.full
 						? null
 						: {
@@ -135,6 +144,11 @@ export const load: PageServerLoad = async (event) => {
 								upstreams: [...c.upstreams.values()].map((u) => u.displayName)
 							}
 				}
+			};
+		case 'passkey':
+			return {
+				...base,
+				passkey: { username: (adminDone && s ? s.user.username : claim.draft?.username) ?? '' }
 			};
 		case 'checks':
 			return { ...base };
@@ -170,6 +184,10 @@ function str(fd: FormData, k: string) {
 	return String(fd.get(k) ?? '').trim();
 }
 
+function identityError(e: DirectoryError) {
+	return { error: e.message, field: /email/i.test(e.message) ? 'email' : 'username' };
+}
+
 export const actions: Actions = {
 	welcome: async (event) => {
 		const { rt } = event.locals;
@@ -195,18 +213,40 @@ export const actions: Actions = {
 		redirect(303, '/setup?step=account');
 	},
 
-	/** Create (or fix) the first admin's account, then let the browser register a passkey for it. */
+	/** Check the first admin's details and keep them for the passkey step. */
 	account: async (event) => {
 		const { rt } = event.locals;
 		const access = await requireWizard(event);
-		if (access.adminDone) return { ok: true };
+		if (access.adminDone) redirect(303, '/setup?step=passkey');
 		const fd = await event.request.formData();
-		const input = {
-			username: str(fd, 'username').toLowerCase(),
-			name: str(fd, 'name'),
-			email: str(fd, 'email') || null
-		};
-		if (!input.name) return fail(400, { error: 'Add your name', field: 'name' });
+		const name = str(fd, 'name');
+		if (!name) return fail(400, { error: 'Add your name', field: 'name' });
+		if (name.length > 80) return fail(400, { error: 'That name is a bit long', field: 'name' });
+		// The details travel in a cookie, which browsers drop when it's too big.
+		if (str(fd, 'email').length > 254)
+			return fail(400, { error: 'That email doesn’t look right', field: 'email' });
+		let who;
+		try {
+			who = await checkIdentity(
+				rt,
+				{ username: str(fd, 'username'), email: str(fd, 'email') },
+				access.claim.uid
+			);
+		} catch (e) {
+			if (e instanceof DirectoryError) return fail(400, identityError(e));
+			throw e;
+		}
+		setWizardClaim(rt, event, { ...access.claim, draft: { ...who, name } });
+		redirect(303, '/setup?step=passkey');
+	},
+
+	/** Create (or fix) the first admin's account, then let the browser register a passkey for it. */
+	startPasskey: async (event) => {
+		const { rt } = event.locals;
+		const access = await requireWizard(event);
+		if (access.adminDone) return { ok: true };
+		const input = access.claim.draft;
+		if (!input) return fail(400, { error: 'Fill in your account first' });
 		let uid = access.claim.uid;
 		try {
 			if (uid && (await getUser(rt, uid))) {
@@ -224,11 +264,7 @@ export const actions: Actions = {
 				});
 			}
 		} catch (e) {
-			if (e instanceof DirectoryError)
-				return fail(400, {
-					error: e.message,
-					field: /email/i.test(e.message) ? 'email' : 'username'
-				});
+			if (e instanceof DirectoryError) return fail(400, identityError(e));
 			throw e;
 		}
 		setWizardClaim(rt, event, { ...access.claim, uid });

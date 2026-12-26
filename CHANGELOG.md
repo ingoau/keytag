@@ -15,6 +15,7 @@ How to upgrade: [Upgrading](https://ingoau.github.io/keytag/getting-started/upgr
   the rename:** the data file, environment variables (`KEYTAG_*`), cookies, request headers, metrics,
   key-derivation labels and client-secret prefix all changed. There is no in-place upgrade: start from
   a fresh data directory, re-enrol authenticator apps and re-issue client secrets.
+- **First-run wizard**: creating the first admin's passkey is now its own step, after the account details.
 
 ### Added
 
