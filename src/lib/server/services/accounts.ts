@@ -112,11 +112,15 @@ export interface NewUserInput {
 	attributes?: Record<string, unknown>;
 }
 
-export async function createUser(
+/**
+ * Tidy and check a username and email for a new account, or for `userId` changing its own.
+ * Throws a DirectoryError when they're not valid or someone else has them.
+ */
+export async function checkIdentity(
 	rt: Runtime,
-	input: NewUserInput,
-	opts: { actor?: Actor; invited?: boolean; source?: string } = {}
-) {
+	input: { username: string; email?: string | null },
+	userId?: string
+): Promise<{ username: string; email: string | null }> {
 	const username = input.username.trim().toLowerCase();
 	const bad = validateUsername(username);
 	if (bad) throw new DirectoryError(bad);
@@ -126,6 +130,7 @@ export async function createUser(
 	const taken = await rt.db
 		.selectFrom('users')
 		.select(['username', 'email'])
+		.$if(!!userId, (q) => q.where('id', '!=', userId!))
 		.where((eb) =>
 			eb.or([eb('username', '=', username), ...(email ? [eb('email', '=', email)] : [])])
 		)
@@ -136,6 +141,15 @@ export async function createUser(
 				? `@${username} is taken`
 				: `${email} is already on another account`
 		);
+	return { username, email };
+}
+
+export async function createUser(
+	rt: Runtime,
+	input: NewUserInput,
+	opts: { actor?: Actor; invited?: boolean; source?: string } = {}
+) {
+	const { username, email } = await checkIdentity(rt, input);
 	const id = crypto.randomUUID();
 	await rt.db
 		.insertInto('users')
@@ -440,26 +454,7 @@ export async function updateUnclaimedUser(
 		.where('user_id', '=', userId)
 		.executeTakeFirst();
 	if (pk) return false;
-	const username = input.username.trim().toLowerCase();
-	const bad = validateUsername(username);
-	if (bad) throw new DirectoryError(bad);
-	const email = input.email?.trim().toLowerCase() || null;
-	if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))
-		throw new DirectoryError('That email doesn’t look right');
-	const taken = await rt.db
-		.selectFrom('users')
-		.select(['username', 'email'])
-		.where('id', '!=', userId)
-		.where((eb) =>
-			eb.or([eb('username', '=', username), ...(email ? [eb('email', '=', email)] : [])])
-		)
-		.executeTakeFirst();
-	if (taken)
-		throw new DirectoryError(
-			taken.username === username
-				? `@${username} is taken`
-				: `${email} is already on another account`
-		);
+	const { username, email } = await checkIdentity(rt, input, userId);
 	await rt.db
 		.updateTable('users')
 		.set({ username, name: input.name.trim() || username, email })

@@ -17,6 +17,8 @@ export interface WizardClaim {
 	full: boolean;
 	/** We wrote config.d/keytag.yaml. */
 	wrote?: boolean;
+	/** The admin's details from the account step. The account itself is made on the passkey step. */
+	draft?: { username: string; name: string; email: string | null };
 	/** The admin account being set up. */
 	uid?: string;
 	/** Bootstrap token expiry. */

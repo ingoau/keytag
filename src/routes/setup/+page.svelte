@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { signInWithPasskey } from '#lib/passkey.ts';
 	import { enhance } from '$app/forms';
-	import { goto, invalidateAll } from '$app/navigation';
+	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { toast } from 'svelte-sonner';
 	import { ArrowLeft, Check, FileText, KeyRound, Minus } from '@lucide/svelte';
@@ -99,21 +99,20 @@
 	let fullName = $state('');
 	let email = $state('');
 	let usernameTouched = $state(false);
-	let busy = $state(false);
-	let accErr = $state<string | null>(null);
-	let accField = $state<string | null>(null);
-	let passkeyDone = $state(false);
+	let accSaving = $state(false);
 	$effect.pre(() => {
+		// Each time the step opens, show what's kept, not edits that were never continued.
+		if (!acc) inited.account = false;
 		if (!acc || inited.account) return;
 		inited.account = true;
-		username = acc.user?.username ?? '';
-		fullName = acc.user?.name ?? '';
-		email = acc.user?.email ?? '';
-		usernameTouched = !!acc.user;
-		passkeyDone = data.view === 'wizard' && data.adminDone;
+		if (!acc.user) return;
+		username = acc.user.username;
+		fullName = acc.user.name;
+		email = acc.user.email ?? '';
+		usernameTouched = true;
 	});
-	/** Why "Create passkey" is greyed out, if it is. */
-	const passkeyBlocked = $derived(
+	/** Why the account step's "Continue" is greyed out, if it is. */
+	const accBlocked = $derived(
 		acc?.moveTo
 			? `Open the wizard at ${acc.url} first`
 			: !fullName.trim()
@@ -130,31 +129,37 @@
 			.replace(/[^a-z0-9._-]/g, '')
 			.slice(0, 32);
 	}
+
+	// Passkey ---------------------------------------------------------------------------
+	const pk = $derived(data.view === 'wizard' && data.step === 'passkey' ? data.passkey : null);
+	/** The passkey exists and they're the admin: the account can't change here any more. */
+	const passkeyDone = $derived(data.view === 'wizard' && data.adminDone);
+	let busy = $state(false);
+	let pkErr = $state<string | null>(null);
+	$effect(() => {
+		// Gone back to change the account: an old error no longer applies.
+		if (!pk) pkErr = null;
+	});
 	async function makeAdmin() {
 		busy = true;
-		accErr = null;
-		accField = null;
+		pkErr = null;
 		try {
-			const r = await postAction<{ error?: string; field?: string }>('account', {
-				username,
-				name: fullName,
-				email
-			});
+			const r = await postAction<{ error?: string; saved?: boolean }>('startPasskey');
 			if (!r.ok) {
-				accErr = r.data.error ?? 'That didn’t work. Try again.';
-				accField = r.data.field ?? null;
+				pkErr = r.data.error ?? 'That didn’t work. Try again.';
 				return;
 			}
-			await createPasskey({ uv: 'required' });
+			// Already saved when an earlier try got this far but couldn't finish.
+			if (!r.data.saved) await createPasskey({ uv: 'required' });
 			const f = await postAction<{ error?: string }>('finishAccount');
 			if (!f.ok) {
-				accErr = f.data.error ?? 'That didn’t work. Try again.';
+				pkErr = f.data.error ?? 'That didn’t work. Try again.';
 				return;
 			}
-			passkeyDone = true;
-			await invalidateAll();
+			// Name the step: plain /setup would move on to the checks now there's an admin.
+			await goto('?step=passkey', { replace: true, reset: false, refreshAll: true });
 		} catch (e) {
-			accErr = (e as Error).message;
+			pkErr = (e as Error).message;
 		} finally {
 			busy = false;
 		}
@@ -573,50 +578,102 @@
 					</div>
 				</div>
 			{/if}
-			<div class="grid gap-x-3 sm:grid-cols-2">
-				<div>
-					<label class="keytag-label" for="fullname">Display name</label>
-					<input
-						id="fullname"
-						class="keytag-input"
-						bind:value={fullName}
-						oninput={suggestUsername}
-						autocomplete="name"
-						readonly={passkeyDone}
-						aria-invalid={accField === 'name'}
-					/>
+			<form
+				method="POST"
+				action="?/account&step=account"
+				use:enhance={() => {
+					accSaving = true;
+					return async ({ update }) => {
+						await update({ reset: false });
+						accSaving = false;
+					};
+				}}
+			>
+				<div class="grid gap-x-3 sm:grid-cols-2">
+					<div>
+						<label class="keytag-label" for="fullname">Display name</label>
+						<input
+							id="fullname"
+							name="name"
+							class="keytag-input"
+							bind:value={fullName}
+							oninput={suggestUsername}
+							autocomplete="name"
+							readonly={passkeyDone}
+							aria-invalid={form?.field === 'name'}
+						/>
+					</div>
+					<div class="mt-4 sm:mt-0">
+						<label class="keytag-label" for="username">Username</label>
+						<input
+							id="username"
+							name="username"
+							class="keytag-input font-mono !text-[0.9rem]"
+							bind:value={username}
+							oninput={() => (usernameTouched = true)}
+							autocapitalize="none"
+							spellcheck="false"
+							autocomplete="username"
+							readonly={passkeyDone}
+							aria-invalid={form?.field === 'username'}
+							aria-describedby="username-hint"
+						/>
+					</div>
 				</div>
-				<div class="mt-4 sm:mt-0">
-					<label class="keytag-label" for="username">Username</label>
-					<input
-						id="username"
-						class="keytag-input font-mono !text-[0.9rem]"
-						bind:value={username}
-						oninput={() => (usernameTouched = true)}
-						autocapitalize="none"
-						spellcheck="false"
-						autocomplete="username"
-						readonly={passkeyDone}
-						aria-invalid={accField === 'username'}
-						aria-describedby="username-hint"
-					/>
-				</div>
-			</div>
-			<p id="username-hint" class="keytag-hint">{USERNAME_HINT}</p>
-			<label class="keytag-label mt-5" for="email">Email</label>
-			<input
-				id="email"
-				type="email"
-				class="keytag-input"
-				bind:value={email}
-				autocomplete="email"
-				readonly={passkeyDone}
-				aria-invalid={accField === 'email'}
-				aria-describedby="email-hint"
-			/>
-			<p id="email-hint" class="keytag-hint">{EMAIL_HINT}</p>
+				<p id="username-hint" class="keytag-hint">{USERNAME_HINT}</p>
+				<label class="keytag-label mt-5" for="email">Email</label>
+				<input
+					id="email"
+					name="email"
+					type="email"
+					class="keytag-input"
+					bind:value={email}
+					autocomplete="email"
+					readonly={passkeyDone}
+					aria-invalid={form?.field === 'email'}
+					aria-describedby="email-hint"
+				/>
+				<p id="email-hint" class="keytag-hint">{EMAIL_HINT}</p>
+				{#if form?.error}<p class="mt-3 text-sm text-danger" role="alert">{form.error}</p>{/if}
 
-			<div class="keytag-card mt-6 flex flex-wrap items-center gap-4 px-4 py-4 sm:flex-nowrap">
+				<div class="mt-8 flex items-center gap-3">
+					{#if prev(step) && !passkeyDone}
+						<a href={prev(step)} class="keytag-link flex items-center gap-1 text-sm">
+							<ArrowLeft class="size-3.5" />Back
+						</a>
+					{/if}
+					<span class="flex-1"></span>
+					{#if passkeyDone}
+						<Button href={next(step)} variant="primary" size="lg">Continue</Button>
+					{:else}
+						{#if accBlocked}<span id="account-why" class="text-[0.75rem] text-muted">
+								{accBlocked}
+							</span>{/if}
+						<Button
+							type="submit"
+							variant="primary"
+							size="lg"
+							loading={accSaving}
+							disabled={!!accBlocked}
+							aria-describedby={accBlocked ? 'account-why' : undefined}
+						>
+							Continue
+						</Button>
+					{/if}
+				</div>
+			</form>
+		</WizardShell>
+	{:else if step === 'passkey' && pk}
+		<WizardShell
+			steps={data.steps}
+			current={step}
+			title="Make your passkey"
+			brand={data.brandName}
+			{note}
+		>
+			{#snippet lead()}You’ll sign in as <span class="font-semibold">@{pk.username}</span> with your fingerprint,
+				face or PIN. No password to remember.{/snippet}
+			<div class="keytag-card flex flex-wrap items-center gap-4 px-4 py-4 sm:flex-nowrap">
 				<span
 					class="flex size-10 shrink-0 items-center justify-center rounded-full {passkeyDone
 						? 'bg-green-100 text-green-700 dark:bg-green-500/15 dark:text-green-300'
@@ -637,26 +694,13 @@
 					</div>
 				</div>
 				{#if !passkeyDone}
-					<div class="flex shrink-0 flex-col items-start gap-1 sm:items-end">
-						<Button
-							variant="primary"
-							loading={busy}
-							disabled={!!passkeyBlocked}
-							aria-describedby={passkeyBlocked ? 'passkey-why' : undefined}
-							onclick={makeAdmin}
-						>
-							Create passkey
-						</Button>
-						{#if passkeyBlocked}<span id="passkey-why" class="text-[0.75rem] text-muted">
-								{passkeyBlocked}
-							</span>{/if}
-					</div>
+					<Button variant="primary" loading={busy} onclick={makeAdmin}>Create passkey</Button>
 				{/if}
 			</div>
-			{#if accErr}<p class="mt-3 text-sm text-danger" role="alert">{accErr}</p>{/if}
+			{#if pkErr}<p class="mt-3 text-sm text-danger" role="alert">{pkErr}</p>{/if}
 
 			<div class="mt-8 flex items-center gap-3">
-				{#if prev(step) && !passkeyDone}
+				{#if !passkeyDone}
 					<a href={prev(step)} class="keytag-link flex items-center gap-1 text-sm">
 						<ArrowLeft class="size-3.5" />Back
 					</a>

@@ -7,6 +7,7 @@ import { Steps } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import welcome from '@screenshots/60-wizard-welcome.png';
 import account from '@screenshots/61-wizard-account.png';
+import passkey from '@screenshots/62-wizard-passkey.png';
 
 On first start with an empty database, keytag prints a one-time **bootstrap link** to the container log.
 It works once and expires after 24 hours; a fresh one is printed on every restart until the first admin
@@ -21,13 +22,18 @@ exists. Nothing is saved until you finish a step.
    [writable mode](/concepts/config-as-code/#writable-mode). If the folder is mounted read-only, it shows
    the file to save and waits until it appears.
 
-2. **Your admin account.** Pick a username, add your name and (optionally) an email, then create a
-   passkey. The first admin always has a passkey, so the admin UI's `mfa` requirement is met from the
-   start.
+2. **Your account.** Add your name, pick a username and (optionally) add an email. This becomes the
+   first admin account.
 
-   <Image src={account} alt="Creating the first admin account with a passkey." />
+   <Image src={account} alt="The account step: display name, username and email." />
 
-3. **Checks.** The wizard tests what usually goes wrong with a self-hosted identity provider:
+3. **Passkey.** Create the passkey you'll sign in with. Your account is made here too, when you press
+   the button. The first admin always has a passkey, so the admin UI's `mfa` requirement is met from
+   the start.
+
+   <Image src={passkey} alt="The passkey step: a button to create the first admin's passkey." />
+
+4. **Checks.** The wizard tests what usually goes wrong with a self-hosted identity provider:
 
    | Check | What it means when it fails |
    | --- | --- |
@@ -38,15 +44,15 @@ exists. Nothing is saved until you finish a step.
    | Forward-auth domain | Which parent domain the forward-auth cookie covers |
    | Clock and email | Clock skew, and whether SMTP works (if configured) |
 
-4. **First app.** Pick an app; the wizard shows the client snippet to add to config, notices when the
+5. **First app.** Pick an app; the wizard shows the client snippet to add to config, notices when the
    file appears, and offers a test sign-in.
 
-5. **Done.** Next steps, including the one that matters most: <span class="mark" data-mark="underline">back up `/data`</span>.
+6. **Done.** Next steps, including the one that matters most: <span class="mark" data-mark="underline">back up `/data`</span>.
 
 </Steps>
 
-If your config already sets `server.url`, the wizard skips straight to the admin account, then the
-checks: people are the only thing config can't hold.
+If your config already sets `server.url`, the wizard skips straight to your account and passkey, then
+the checks: people are the only thing config can't hold.
 
 ## Check it works
 
