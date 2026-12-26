@@ -12,6 +12,10 @@ declare global {
 		interface Locals {
 			rt: Runtime;
 			ip: string;
+			/** Who opened the connection: the proxy when there is one, else the same as `ip`. */
+			peer: string;
+			/** The connection came from a trusted proxy. */
+			viaProxy: boolean;
 			userAgent: string | null;
 			session: SessionWithUser | null;
 			sessionToken: string | null;

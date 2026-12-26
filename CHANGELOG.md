@@ -29,6 +29,11 @@ How to upgrade: [Upgrading](https://ingoau.github.io/keytag/getting-started/upgr
 - **Phone menus are drawers**: the account menu and admin's "More" are now drawers you can swipe down to
   close.
 
+### Fixed
+
+- **Setup checks**: the wizard no longer says "Requests skip the proxy" when you set keytag up through a
+  trusted proxy from a different network than the server's.
+
 ## [0.1.0] - unreleased
 
 The first release. One container, one SQLite file: clients, groups, permissions, attributes, auth policy
