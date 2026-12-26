@@ -82,8 +82,9 @@ Public clients must use PKCE with S256. Confidential clients may use it too, and
 
 ## Refresh tokens
 
-Requested with the `offline_access` scope. They last 30 days; access and
-ID tokens last 10 minutes.
+Requested with the `offline_access` scope; `prompt=consent` isn't needed. If the client sets `scopes:`,
+include it there too. People agree to it once, on the consent screen (unless the client has
+`consent: false`). They last 30 days; access and ID tokens last 10 minutes.
 
 ## Secrets
 

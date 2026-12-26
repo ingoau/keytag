@@ -206,7 +206,7 @@ clients:
 | `<id>.secret`<br/><span class="opt-meta">secret ref `{file}` \| `{env}` \| `{hash}`</span> | Use an external secret instead of the derived one: `{ file: … }`, `{ env: … }` or `{ hash: … }`. The UI then shows "managed externally". |
 | `<id>.secret_prefix`<br/><span class="opt-meta">boolean · default `false`</span> | Prefix the derived secret with `keytag_` (helps secret scanners). |
 | `<id>.token_auth_method`<br/><span class="opt-meta">`client_secret_basic` \| `client_secret_post` \| `none` · default `client_secret_basic`</span> | How the app authenticates at the token endpoint. |
-| `<id>.scopes`<br/><span class="opt-meta">list of strings · default `[openid, profile, email, groups]`</span> | Scopes the app may request. |
+| `<id>.scopes`<br/><span class="opt-meta">list of strings · default `[openid, profile, email, groups, offline_access]`</span> | Scopes the app may request. |
 | `<id>.claims`<br/><span class="opt-meta">list of strings</span> | Extra claims to include. |
 | `<id>.groups_claim`<br/><span class="opt-meta">`all` \| `relevant` · default `relevant` (all groups when `allowed_groups: ["*"]`)</span> | `relevant` sends only the groups listed in `allowed_groups`; `all` sends every group the person is in. |
 | `<id>.allowed_groups` <span class="req">required</span><br/><span class="opt-meta">list of strings</span> | Groups whose members may use the app. `["*"]` means anyone with an account. Leaving it out is an error, so an app can't be exposed by accident. |

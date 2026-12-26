@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { isRedirect } from '@sveltejs/kit';
-import { finish } from './finish.ts';
+import { finish, saveConsent } from './finish.ts';
 import { nextStep, stepUpInfo, requestedScopes, targetOf, type Continuation } from './flow.ts';
 import { testRt, addUser } from './test-rt.ts';
 import { addMember } from '../services/directory.ts';
@@ -143,6 +143,23 @@ describe('consent covers claims asked for with the claims parameter', () => {
 		expect(step.kind).toBe('consent');
 		if (step.kind === 'consent')
 			expect(step.info.claims).toEqual(expect.arrayContaining(['email', 'groups']));
+	});
+});
+
+describe('consent to something new', () => {
+	it('asks once for offline_access and keeps what was agreed before', async () => {
+		const rt = testRt(CONFIG);
+		const u = await addUser(rt, { password_hash: 'x' });
+		const s = await session(rt, u, [{ m: 'password', at: Date.now() }]);
+		const web = interaction(rt, 'open-app', { scope: 'openid profile groups' });
+		const mobile = interaction(rt, 'open-app', { scope: 'openid profile offline_access' });
+		await saveConsent(rt, u, 'open-app', [], ['name', 'username', 'groups']);
+		const step = await nextStep(rt, s, [], mobile);
+		if (step.kind !== 'consent') throw new Error(`expected consent, got ${step.kind}`);
+		expect(step.info.newItems.map((i) => i.key)).toEqual(['offline']);
+		await saveConsent(rt, u, 'open-app', [], step.info.claims);
+		expect((await nextStep(rt, s, [], mobile)).kind).toBe('done');
+		expect((await nextStep(rt, s, [], web)).kind).toBe('done');
 	});
 });
 

@@ -32,6 +32,11 @@ How to upgrade: [Upgrading](https://ingoau.github.io/keytag/getting-started/upgr
 
 ### Fixed
 
+- **Refresh tokens**: apps that ask for `offline_access` without `prompt=consent` now get a refresh token.
+  The scope was silently dropped before. People see "Stay connected" on the consent screen once, unless
+  the client has `consent: false`.
+- **Consent**: agreeing to something new no longer forgets what you agreed to before, so an app that asks
+  for different things on different devices doesn't keep asking.
 - **Setup checks**: the wizard no longer says "Requests skip the proxy" when you set keytag up through a
   trusted proxy from a different network than the server's.
 

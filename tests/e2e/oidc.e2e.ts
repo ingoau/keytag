@@ -9,7 +9,7 @@ test('authorization code flow: sign in, consent, tokens, userinfo', async ({ pag
 	const challenge = Buffer.from(
 		await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))
 	).toString('base64url');
-	const auth = `/oidc/auth?client_id=immich&response_type=code&scope=openid%20profile%20email%20groups&redirect_uri=${encodeURIComponent(REDIRECT)}&state=s1&nonce=n1&code_challenge=${challenge}&code_challenge_method=S256`;
+	const auth = `/oidc/auth?client_id=immich&response_type=code&scope=openid%20profile%20email%20groups%20offline_access&redirect_uri=${encodeURIComponent(REDIRECT)}&state=s1&nonce=n1&code_challenge=${challenge}&code_challenge_method=S256`;
 
 	let code: string | null = null;
 	// The app isn't running; catch the browser heading to its callback.
@@ -36,6 +36,8 @@ test('authorization code flow: sign in, consent, tokens, userinfo', async ({ pag
 	const idToken = JSON.parse(Buffer.from(tokens.id_token.split('.')[1], 'base64url').toString());
 	expect(idToken.acr).toBe('basic');
 	expect(idToken.amr).toContain('pwd');
+	// offline_access without prompt=consent still gets one.
+	expect(tokens.refresh_token).toBeTruthy();
 
 	const me = await (
 		await request.get('/oidc/me', { headers: { authorization: `Bearer ${tokens.access_token}` } })
