@@ -4,7 +4,6 @@ import dns from 'node:dns/promises';
 import net from 'node:net';
 import tls from 'node:tls';
 import type { Runtime } from '../runtime.ts';
-import type { ClientAddress } from '../util/net.ts';
 import { blockList, isTrusted } from '../util/net.ts';
 import { trustSuggestion, untrustedForward } from '../http.ts';
 
@@ -25,6 +24,9 @@ export interface CheckInput {
 	/** Origin the browser used to reach us. */
 	origin: string;
 	ip: string;
+	/** The socket's address: the proxy's, when there is one. */
+	peer: string;
+	viaProxy: boolean;
 	untrustedForward: boolean;
 	/** Browser's clock at the time of the request (ms). */
 	browserNow?: number;
@@ -182,28 +184,28 @@ async function checkHttps(url: URL, local: boolean): Promise<Check> {
 
 function checkClientIp(rt: Runtime, input: CheckInput): Check {
 	const title = 'Your real IP comes through';
-	const last = rt.state.get('http.lastAddress') as { value: ClientAddress } | undefined;
-	const addr = last?.value.ip === input.ip ? last.value : undefined;
-	const peer = addr?.peer;
-	const un = untrustedForward(rt);
-	if (input.untrustedForward || un) {
-		const s = trustSuggestion(un?.peer ?? peer ?? '');
-		return {
-			key: 'ip',
-			state: 'warn',
-			title: 'Your proxy isn’t trusted yet',
-			detail: `${un?.header ?? 'Forwarding headers'} came from ${un?.peer ?? peer ?? 'an address'}, which isn’t in trusted_proxies${un ? ` (${un.count} request${un.count === 1 ? '' : 's'})` : ''}`,
-			help: `keytag trusts no proxy until you say so, and ignores X-Forwarded-For from anyone else, so every request looks like it comes from the proxy. If that address is your reverse proxy, add it to server.trusted_proxies${s.wider ? ` (or ${s.wider.entry}: ${s.wider.why})` : ''}.`,
-			code: s.snippet
-		};
-	}
-	if (addr?.viaProxy) {
-		const proxy = peer ? ` · proxy ${peer} is trusted` : '';
+	// Judged on the wizard's own request: others (the hairpin fetch, health checks, visitors)
+	// arrive while the checks run.
+	if (input.viaProxy)
 		return {
 			key: 'ip',
 			state: 'ok',
 			title,
-			detail: `We see ${input.ip}${isPrivate(input.ip) ? ' (your local network)' : ''}${proxy}`
+			detail: `We see ${input.ip}${isPrivate(input.ip) ? ' (your local network)' : ''} · proxy ${input.peer} is trusted`
+		};
+	// Opened directly, an untrusted proxy seen on other requests is still worth a warning.
+	const seen = untrustedForward(rt);
+	const un = input.untrustedForward && seen?.peer !== input.peer ? null : seen;
+	if (input.untrustedForward || un) {
+		const peer = un?.peer ?? input.peer;
+		const s = trustSuggestion(peer);
+		return {
+			key: 'ip',
+			state: 'warn',
+			title: 'Your proxy isn’t trusted yet',
+			detail: `${un?.header ?? 'Forwarding headers'} came from ${peer}, which isn’t in trusted_proxies${un ? ` (${un.count} request${un.count === 1 ? '' : 's'})` : ''}`,
+			help: `keytag trusts no proxy until you say so, and ignores X-Forwarded-For from anyone else, so every request looks like it comes from the proxy. If that address is your reverse proxy, add it to server.trusted_proxies${s.wider ? ` (or ${s.wider.entry}: ${s.wider.why})` : ''}.`,
+			code: s.snippet
 		};
 	}
 	if (isPrivate(input.ip))

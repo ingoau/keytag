@@ -10,6 +10,8 @@ export async function locals(rt: Runtime, event: RequestEvent) {
 	const l = event.locals;
 	l.rt = rt;
 	l.ip = h.get(INTERNAL.ip) ?? event.getClientAddress();
+	l.peer = h.get(INTERNAL.peer) ?? l.ip;
+	l.viaProxy = h.get(INTERNAL.viaProxy) === '1';
 	l.userAgent = h.get('user-agent');
 	l.untrustedForward = h.get(INTERNAL.untrusted) === '1';
 	const token = event.cookies.get(sessionCookieName(rt)) ?? null;

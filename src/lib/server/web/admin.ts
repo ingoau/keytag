@@ -69,9 +69,6 @@ export async function adminLayout(event: ServerLoadEvent) {
 		.where('join_requests.status', '=', 'pending')
 		.where('join_requests.expires_at', '>', Date.now())
 		.execute();
-	const addr = rt.feature('http.lastAddress', () => ({
-		value: null as null | { untrustedHeaders: boolean; peer: string; viaProxy: boolean }
-	})).value;
 	const untrusted = untrustedForward(rt);
 	return {
 		admin: {
@@ -87,7 +84,7 @@ export async function adminLayout(event: ServerLoadEvent) {
 		migration: !!(c.nextUrl || c.previousUrls.length),
 		configOk: rt.configs.latest?.ok !== false,
 		writable: c.writable,
-		untrustedForward: event.locals.untrustedForward || !!addr?.untrustedHeaders || !!untrusted,
+		untrustedForward: event.locals.untrustedForward || !!untrusted,
 		untrustedProxy: untrusted
 			? {
 					peer: untrusted.peer,

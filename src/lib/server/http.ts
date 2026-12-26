@@ -12,6 +12,9 @@ import { handoffRaw, graceRedirect } from './migration/handoff.ts';
 
 export const INTERNAL = {
 	ip: 'x-keytag-client-ip',
+	/** The socket's own address, and whether that's a trusted proxy (`1`). */
+	peer: 'x-keytag-peer',
+	viaProxy: 'x-keytag-via-proxy',
 	interaction: 'x-keytag-interaction',
 	interactionError: 'x-keytag-interaction-error',
 	untrusted: 'x-keytag-untrusted-forward',
@@ -170,7 +173,8 @@ export async function handleRaw(
 	// The dev server builds the URL from Host (and its own http scheme).
 	if (dev) req.headers.host = origin.host;
 	req.headers[INTERNAL.ip] = addr.ip;
-	rt.feature('http.lastAddress', () => ({ value: addr })).value = addr;
+	req.headers[INTERNAL.peer] = addr.peer;
+	if (addr.viaProxy) req.headers[INTERNAL.viaProxy] = '1';
 
 	const url = new URL(req.url ?? '/', 'http://x');
 	const path = url.pathname;

@@ -13,6 +13,8 @@ export const GET: RequestHandler = async (event) => {
 	const checks = await runChecks(rt, {
 		origin,
 		ip: event.locals.ip,
+		peer: event.locals.peer,
+		viaProxy: event.locals.viaProxy,
 		untrustedForward: event.locals.untrustedForward,
 		browserNow: now
 	});
